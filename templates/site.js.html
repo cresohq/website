@@ -1,28 +1,23 @@
 const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
-const os=root.dataset.os, menu=one('.menu');
+const os=root.dataset.os, appearance=one('.appearance');
 if(os==='linux' && one('.platforms'))one('.platforms').prepend(one('#linux'));
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && menu.open){
-    menu.open=false;
-    menu.querySelector('summary').focus();
-  }
-});
-for(const event of ['click','focusin'])document.addEventListener(event,e=>{
-  if(menu.open && !menu.contains(e.target))menu.open=false;
-});
+for(const menu of [one('.menu'),appearance]){
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && menu.open){
+      menu.open=false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+    if(menu.open && !menu.contains(e.target))menu.open=false;
+  });
+}
 if(os!=='other'){
   all('.direct').forEach(a=>{
     a.href=a.dataset[os];
     a.lastElementChild.textContent=os==='mac'?' for Mac (Apple Silicon)':' for Linux';
   });
 }
-const selector=one('footer select');
-selector.hidden=false;
-selector.value=root.dataset.theme||'';
-selector.onchange=()=>{
-  root.dataset.theme=selector.value;
-  try {if(selector.value)localStorage.appearance=selector.value;else localStorage.removeItem('appearance')} catch {}
-};
 if(navigator.clipboard)all('.copy').forEach(b=>{
   b.hidden=false;
   b.onclick=async()=>{
@@ -32,25 +27,3 @@ if(navigator.clipboard)all('.copy').forEach(b=>{
     setTimeout(()=>delete b.dataset.result,2000);
   }
 });
-const video=one('video'),control=one('.play');
-if(video){
-  let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  control.hidden=false;
-  const sync=()=>{
-    control.dataset.playing=!video.paused;
-    control.setAttribute('aria-label',video.paused?'Play tour':'Pause tour');
-  };
-  video.onplay=video.onpause=sync;
-  sync();
-  function play(){
-    if(!video.src){
-      const path=video.canPlayType('video/webm; codecs="av01.0.08M.08"')?'/media/tour.webm':'/demo.mp4';
-      video.src=path+'?v='+video.dataset.version;
-    }
-    video.play().catch(sync);
-  }
-  control.onclick=()=>{auto=video.paused;if(auto)play();else video.pause()};
-  new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting)video.pause();else if(auto)play();
-  }).observe(video);
-}

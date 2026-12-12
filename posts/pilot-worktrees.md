@@ -2,20 +2,30 @@
 From issue label to pull request
 How Creso Pilot handles dependencies, provider limits and decisions that need a person.
 
-Imagine two issues. One adds a configuration option. The second exposes it in Settings. Mark both with `agent:ready` and put `Depends on #42` in the second issue, where 42 is the first issue’s number. Even if the Settings work has priority, it waits until the dependency closes.
+Take a small command-line tool with four open issues. One marks tasks as done, another rejects empty task titles, a third adds JSON output. The fourth adds a summary line to the task list, and it only makes sense once tasks can be done. Label all four `agent:ready` and write `Depends on #1` in the fourth. Creso Pilot works through the first three and holds the fourth back until issue #1 is closed.
 
-![Creso Pilot showing a blocked dependency](/media/creso-pilot.webp)
+![Creso Pilot working on issue #3 while issue #4 waits for #1, with manual test notes from two finished issues](/media/creso-pilot.webp)
+
+## Which issue comes next
+
+Pilot runs one issue at a time. It loads the open issues with the pickup label, takes those labeled `priority` first and then the oldest. A dependency outranks priority. An urgent issue still waits for the issue it depends on. Issues labeled `platform:linux` or `platform:macos` wait in the queue for a Pilot running on that system.
 
 ## A clean starting point
 
-Each issue gets its own Git worktree. The agent can edit and test its changes while you keep your current checkout open. Pilot runs one issue at a time. Within the ready set it takes priority issues first, then the oldest issue. Open its chat to follow progress.
+Before the agent starts, the issue changes from `agent:ready` to `agent:working`. Pilot fetches the base branch and creates a Git worktree on a new branch such as `pilot/3-add-json-output-to-tally-list`, outside your project folder. The agent edits, tests and commits there while your checkout and open editors stay untouched. Open the chat named “Pilot #3: …” to follow along, or leave and wait for the desktop notification.
 
 ## Two kinds of interruption
 
-An exhausted usage allowance is a scheduling problem. If another provider is configured, Pilot can continue the same issue there. If all providers are unavailable it waits and retries.
+A usage limit is a scheduling problem. When a provider stops, the next one in your list continues the same issue in the same worktree and learns what happened, so the work done so far is kept. If every provider is unavailable, Pilot waits until a provider’s reported reset time, or five minutes by default, and tries again.
 
-An unspecified default value needs a product decision. The agent asks on the issue and applies `agent:blocked`. Other ready issues can proceed while you decide.
+A missing product decision is a different matter. If the issue doesn’t say what a new option should default to, the agent asks in a comment and applies `agent:blocked`. Pilot moves on to the next ready issue while you decide. An issue that can’t be finished gets `agent:failed` and a comment with the reason. Put the pickup label back to retry it.
 
 ## Keep the review step
 
-Start with the pull request option. It leaves a diff, checks and manual test notes to inspect. Try the setting yourself, then merge. Once the first issue closes, the dependent issue can run against the updated base. [Configure your first queue](/docs/pilot/).
+Pilot runs agents in full-auto mode. Commands, edits and pushes need no approval, which is why the default finish is a pull request. Each one arrives with a diff, check results and manual test notes that Pilot collects in a checklist. Try the change yourself, then merge. Once #1 closes, the dependent summary line runs against the updated base branch.
+
+## Pilot on CresoEdit
+
+CresoEdit runs Pilot on its own repository. [Issue #170](https://github.com/cresohq/cresoedit/issues/170) asked for selected text to be wrapped when you type a quote or bracket. It was opened on December 9, and [pull request #171](https://github.com/cresohq/cresoedit/pull/171) was merged two and a half hours later: 569 added lines across 13 files, 14 new tests, a setting to turn the behavior off and seven manual test steps. The description also noted that the change hadn’t been tried by hand yet. That’s the kind of note you want before you merge.
+
+Merging straight into the base branch is available too. Start with pull requests until you trust the issues you write. [Configure your first queue](/docs/pilot/).

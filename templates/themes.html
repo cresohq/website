@@ -1,3 +1,4 @@
+<p hidden class="theme-help">Choose a theme for this website. Light uses Creso Sand. <button data-apply="">Use system setting</button></p>
 <fieldset><legend>Filter themes</legend>
 {% for name in ["All","Dark","Light","Matte","High contrast"] %}<label><input name="filter" type="radio" value="{{ loop.index }}" {% if loop.first %}checked{% endif %}>{{ name }}</label>{% endfor %}
 <div class="themes">{% for theme in themes %}
@@ -6,4 +7,6 @@
 {% else %}<pre><span>fn</span> main() {
     <span>println!</span>("Hello");
 }</pre>{% endif %}
-<h2>{{ theme.name }}<i></i></h2></div>{% endfor %}</div></fieldset>
+<h2>{{ theme.name }}<i></i></h2>
+<button hidden data-apply="{% if theme.name=="Sand" %}light{% else %}{{ theme.name | slugify }}{% endif %}" aria-label="Use {{ theme.name }} on this website">Use on website</button>
+</div>{% endfor %}</div></fieldset>
