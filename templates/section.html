@@ -3,9 +3,27 @@
 <div class="wrap interior"><article>
 <a class="label" href="atom.xml">Subscribe via Atom</a><h1>{{ section.title }}</h1>
 {% for p in section.pages %}
-<section class="entry" id="{{ p.slug }}"><small>{{ p.date | date(format="%B %d, %Y") }}</small>
-{% if key=="blog" %}<h2><a href="{{ p.path }}">{{ p.title }}</a></h2><p>{{ p.description }}</p>
-{% else %}<h2><a href="#{{ p.slug }}">{{ p.title }}</a></h2><div class="prose">{{ p.content | safe }}</div>{% endif %}
+{% if key=="blog" %}<section class="entry"><small>{{ p.date | date(format="%B %d, %Y") }}</small>
+<h2><a href="{{ p.path }}">{{ p.title }}</a></h2><p>{{ p.description }}</p>
 </section>
-{% endfor %}</article></div>
+{% else %}
+{% set prefix=' id="' ~ p.slug ~ '-' %}
+<details class="release" id="{{ p.slug }}" {% if loop.first %}open{% endif %}>
+<summary>{{ p.title }} <time datetime="{{ p.date }}">{{ p.date | date(format="%b %d, %Y") }}</time></summary>
+<a href="{{ p.path }}">Release notes for {{ p.title }}</a>
+<div class="prose">{{ p.content | replace(from=' id="',to=prefix) | safe }}</div>
+</details>
+{% endif %}
+{% endfor %}
+{% if key=="changelog" %}
+<script>
+function openRelease(){
+  const target=document.getElementById(location.hash.slice(1));
+  const release=target?.closest('.release');
+  if(release){release.open=true;target.scrollIntoView()}
+}
+addEventListener('hashchange',openRelease);
+addEventListener('DOMContentLoaded',openRelease);
+</script>
+{% endif %}</article></div>
 {% endblock %}

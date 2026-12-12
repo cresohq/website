@@ -5,8 +5,9 @@
 <h3>Install manually</h3><ol><li>Download and unzip the archive.</li><li>Move CresoEdit.app to Applications.</li><li>Open it from Finder. Apple notarizes each Developer ID signed release.</li></ol>
 <p>Choose <strong>CresoEdit → Install “cresoedit” Command…</strong> to open a project with <code>cresoedit .</code></p></section>
 <section id="linux"><h2>Linux</h2><p>Wayland or X11 · glibc 2.39+ · Vulkan or OpenGL ES</p>
-<div class="packages">{% for arch in r.linux %}<div><h3>{{ arch.arch }}</h3>
-{% for pkg in arch.packages %}<div class="package"><a href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="{{ arch.arch }} {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}</div>{% endfor %}</div>
+<p>Run <code>uname -m</code> in a terminal to check your architecture. Choose one package below.</p>
+<div class="packages">{% for arch in r.linux %}<div><h3>{% if loop.first %}Intel / AMD{% else %}ARM64{% endif %} <code>{{ arch.arch }}</code></h3>
+{% for pkg in arch.packages %}<div class="package"><a aria-label="{{ arch.arch }} {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="{{ arch.arch }} {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}</div>{% endfor %}</div>
 <h3>AppImage</h3><p>Make the download executable, then run it.</p>{{ ui::command(text="chmod +x CresoEdit-*.AppImage") }}
 <h3>Debian / Ubuntu</h3>{{ ui::command(text="sudo apt install ./cresoedit_*.deb") }}
 <h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}

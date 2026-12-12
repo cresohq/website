@@ -1,25 +1,49 @@
-const search=document.querySelector('input[type=search]'),results=search.nextElementSibling;
+const guides=document.querySelector('.guides');
+const narrow=matchMedia('(max-width:760px)');
+function resizeGuides(){guides.open=!narrow.matches}
+resizeGuides();
+narrow.addEventListener('change',resizeGuides);
+
+const search=document.querySelector('input[type=search]');
+const results=search.nextElementSibling;
 search.hidden=false;
-let index;
-search.onfocus=async()=>{
-  if(index)return;
+let index,loading=false;
+search.onfocus=loadIndex;
+async function loadIndex(){
+  if(index||loading)return;
+  loading=true;
   try {
-    let script=document.createElement('script');
+    const script=document.createElement('script');
     script.src='/elasticlunr.min.js';
     await new Promise((ok,fail)=>{script.onload=ok;script.onerror=fail;document.head.append(script)});
-    index=elasticlunr.Index.load(await (await fetch('/search_index.en.json')).json());
+    const response=await fetch('/search_index.en.json');
+    index=elasticlunr.Index.load(await response.json());
     search.oninput();
   } catch {results.textContent='Search unavailable. Browse the guides below.'}
-};
+  finally {loading=false}
+}
 search.oninput=()=>{
   results.replaceChildren();
-  if(!search.value.trim())return;
-  if(!index){results.textContent='Loading…';return}
-  for(const match of index.search(search.value,{expand:true}).slice(0,5)){
-    let a=document.createElement('a');
-    a.href=new URL(match.ref,location.href).pathname;
-    a.textContent=index.documentStore.getDoc(match.ref).title;
-    results.append(a);
+  const q=search.value.trim().toLowerCase().replace(/\barm64\b/g,'aarch64').replace(/\bamd64\b/g,'x86_64');
+  if(!q)return;
+  if(!index){results.textContent='Loading…';loadIndex();return}
+  const matches=index.search(q,{expand:true,fields:{title:{boost:12},body:{boost:1}}});
+  for(const match of matches.slice(0,5)){
+    const {title,body}=index.documentStore.getDoc(match.ref);
+    if(!title)continue;
+    const link=document.createElement('a');
+    link.href=new URL(match.ref,location.href).pathname;
+    link.textContent=title;
+    const snippet=document.createElement('span');
+    const text=body.replace(/\s+/g,' ');
+    const start=Math.max(0,text.toLowerCase().indexOf(q)-26);
+    snippet.textContent=(start?'…':'')+text.slice(start,start+90)+(text.length>start+90?'…':'');
+    link.append(snippet);
+    results.append(link);
   }
   if(!results.children.length)results.textContent='No matches';
+};
+search.onkeydown=e=>{
+  if(e.key==='Escape'){search.value='';search.oninput()}
+  if(e.key==='Enter')results.querySelector('a')?.click();
 };

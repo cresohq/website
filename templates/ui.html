@@ -15,11 +15,11 @@
 
 {% macro install(release,brew) %}
 <div class="install">
-<a class="button direct" href="/download/" data-mac="{{ release.mac.url }}" data-linux="{{ release.linux.0.packages.0.url }}">{{ self::icon(name="download") }} Download<span></span></a>
+<a class="button direct" href="/download/" data-mac="{{ release.mac.url }}" data-linux="/download/#linux">{{ self::icon(name="download") }} Download<span> for Mac &amp; Linux</span></a>
 <div class="mac">{{ self::command(text=brew) }}</div>
-<div class="linux">{{ self::command(text="chmod +x CresoEdit-*.AppImage") }}</div>
+<div class="linux"><span>AppImage</span><a class="package-link" href="{{ release.linux.0.packages.0.url }}">Intel / AMD</a><a class="package-link" href="{{ release.linux.1.packages.0.url }}">ARM64</a></div>
 </div>
-<div class="meta"><span class="mac">Apple Silicon · macOS 13+ · {{ release.mac.size }}</span><span class="linux">AppImage · x86_64 · {{ release.linux.0.packages.0.size }}</span><span class="unknown">macOS &amp; Linux</span> <b>·</b> <a href="/download/">Other platforms</a></div>
+<div class="meta"><span class="mac">Apple Silicon · macOS 13+ · {{ release.mac.size }}</span><span class="linux">Also available as .deb and .tar.gz</span> <b>·</b> <a href="/download/">All downloads</a></div>
 {% endmacro %}
 
 {% macro brand() %}
@@ -29,5 +29,5 @@
 {% macro picture(file,alt) %}
 {% set meta=get_image_metadata(path="static/media/" ~ file ~ ".webp") %}
 {% set thumb=resize_image(path="static/media/" ~ file ~ ".webp", width=640, op="fit_width", format="webp",quality=84) %}
-<img loading="lazy" src="/media/{{ file }}.webp" srcset="{{ thumb.url | replace(from=config.base_url,to='') }} 640w, /media/{{ file }}.webp {{ meta.width }}w" sizes="(max-width:760px) 94vw, 600px" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}">
+<a href="/media/{{ file }}.webp"><img loading="lazy" src="/media/{{ file }}.webp" srcset="{{ thumb.url | replace(from=config.base_url,to='') }} 640w, /media/{{ file }}.webp {{ meta.width }}w" sizes="(max-width:760px) 94vw, 600px" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}"></a>
 {% endmacro %}

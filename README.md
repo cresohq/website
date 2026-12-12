@@ -15,11 +15,13 @@ python3 -m http.server 8432 --bind 127.0.0.1 --directory public
 
 Open [the local site](http://127.0.0.1:8432/). Use `zola serve` for live template changes. For an audit, stop the local server and run `bash scripts/lighthouse.sh` with Chrome, Node.js and npm installed.
 
+The browser checks use the same local server. Run `node scripts/browser.cjs` with `playwright-core` available, or set `TEST_SITE` to an existing deployment. Set `CHROME_PATH` to your Chrome executable if it differs from the default. CI runs these tests before Lighthouse.
+
 ## Editing
 
 - Edit templates, styles, `copy/` and `posts/`. The sync step replaces `content/` and writes generated files under `data/`, `static/media/` and `static/og/`. Never store original content in these generated directories.
 - In a post, put the ISO date, title and description on the first three lines, followed by Markdown. The blog and changelog each have an Atom feed.
-- Run the sync step again after changing copy or the app checkout. The four-view tour uses the latest screenshots. Release sync rejects missing packages and checksum links. Cached GitHub metadata is used when the API is unavailable.
+- Run the sync step again after changing copy or the app checkout. The tour is a screen recording of CresoEdit with a scripted local ACP example. Replace static/demo.mp4 and its first frame static/demo.webp together. The sync script encodes AV1 for browsers that support it. Release sync rejects missing packages and checksum links. Cached GitHub metadata is used when the API is unavailable.
 - The check validates local references, feeds, inline script and media budgets, and builds Cloudflare headers with script hashes. Test the download controls, docs search, theme filters, reduced motion and keyboard navigation before release.
 
 ## Deployment

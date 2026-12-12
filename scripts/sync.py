@@ -1,4 +1,5 @@
 """Translate the app's public release, documentation and themes into Zola content."""
+import html
 import json
 import posixpath
 import re
@@ -70,7 +71,21 @@ save("data/themes.json", themes)
 
 
 def section(name, level="##"):
-    return readme.split(f"\n{level} {name}\n", 1)[1].split(f"\n{level} ", 1)[0].strip()
+    body = readme.split(f"\n{level} {name}\n", 1)[1]
+    return re.split(rf"^#{{1,{len(level)}}} ", body, maxsplit=1, flags=re.M)[0].strip()
+
+
+def gallery(match):
+    """Turn the README's row of phone screenshots into a responsive gallery."""
+    labels = match[1].strip("|").split("|")
+    images = re.findall(r"!\[([^]]*)\]\((/media/remote-mobile-[\w-]+\.webp)\)", match[2])
+    if len(labels) != len(images):
+        raise ValueError("Unexpected mobile screenshot table")
+    cards = []
+    for label, (alt, src) in zip(labels, images):
+        cards.append(f'<figure><a href="{src}"><img loading="lazy" src="{src}" '
+                     f'alt="{html.escape(alt)}"></a><figcaption>{html.escape(label.strip())}</figcaption></figure>')
+    return '<div class="gallery">' + "".join(cards) + '</div>'
 
 
 def rewrite(md, folder=""):
@@ -87,6 +102,8 @@ def rewrite(md, folder=""):
 
     md = re.sub(r"\]\((?!https?://|/|#)([^)]+)\)", link, md)
     md = md.replace('src="docs/media/linux/editor.png"', 'src="/media/linux/editor.webp"')
+    md = re.sub(r"^(\|.+\|)\n\|[ :|-]+\|\n(\| !\[.*?/media/remote-mobile-.*\|)$",
+                gallery, md, flags=re.M)
     return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
 
 
@@ -114,6 +131,8 @@ def page(path, title, description, body="", **extra):
     front = dict(title=title, description=description, in_search_index=path.startswith("docs"))
     if path == "docs":
         front["template"] = "page.html"
+    if path.startswith("blog/"):
+        front["authors"] = ["CresoEdit"]
     if "date" in extra:
         front["date"] = extra.pop("date")
     meta = {**front, "[extra]": None, "key": key, **extra}
@@ -153,6 +172,7 @@ for slug, title, intro, name in [
         body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
         body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
     if slug == "linux":
+        body = body.replace("#### Mac keyboards", "## Mac keyboards")
         body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
     if slug == "remote":
         body += "\n\n![Desktop Companion](/media/remote-desktop.webp)"
@@ -169,7 +189,7 @@ page("themes", f"{len(themes)} built-in themes", "Preview a palette with ⌘⇧K
 agents = []
 aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",
            "xAI Grok Build": "Grok", "GitHub Copilot": "GitHub Copilot"}
-supported = section("Supported agents", "###").split("\n## ")[0]
+supported = section("Supported agents", "###")
 for row in supported.split("| --- | --- | :---: | --- |")[1].strip().split("\n\n")[0].splitlines():
     provider, cli, profiles, notes = [part.strip() for part in row.strip("|").split("|")]
     name = aliases.get(provider, provider)
@@ -188,6 +208,10 @@ page("agents", "Coding agents", "Keep your accounts and switch providers without
      rewrite(section("Agents").split("### Supported agents")[0]) + "\n## Supported agents\n" + supported +
      "\n\n![Agent chat on Linux](/media/linux/agent-chat.webp)")
 page("docs", "Documentation", "From your first project to a custom extension.", Path("copy/start.md").read_text())
+page("docs/git", "Git and branches", "Review changes, switch branches and publish your work.",
+     Path("copy/git.md").read_text())
+page("docs/downloads", "Install CresoEdit", "Choose the right package for your computer.",
+     Path("copy/packages.md").read_text())
 page("docs/agents", "Set up an agent", "Install a CLI and connect your account.", supported)
 for slug, title, source, intro in [
     ("pilot", "Creso Pilot", "docs/creso-pilot.md", "Configure the queue, fallback providers and pull request review."),
@@ -220,6 +244,6 @@ for version, changes in zip(entries[1::2], entries[2::2]):
         continue
     path = content / "changelog" / (version.replace(".", "-") + ".md")
     date = "date = " + dates[version] if version in dates else ""
-    path.write_text(f'+++\ntitle = "{version}"\n{date}\nin_search_index = false\n+++\n' + rewrite(changes))
+    path.write_text(f'+++\ntitle = "{version}"\nauthors = ["CresoEdit"]\n{date}\nin_search_index = false\n+++\n' + rewrite(changes))
 og("changelog", "Changelog")
 og("blog", "Engineering notes")
