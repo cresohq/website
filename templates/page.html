@@ -11,11 +11,12 @@
 {% for item in load_data(path="data/docs.json") %}<a {% if item.path==page.path %}aria-current="page"{% endif %} href="{{ item.path }}">{{ item.title }}</a>{% endfor %}</details></aside>
 <script>{% include "search.js.html" %}</script>{% endif %}
 <article>
+{% if key=="changelog" %}<a href="/changelog/">← All releases</a>{% endif %}
 <div class="label">{% if docs %}Documentation{% elif page.date %}CresoEdit · {{ page.date | date(format="%b %d, %Y") }} · {{ page.reading_time }} min read{% elif key=="download" %}{{ r.tag }} · {{ r.date }}{% else %}CresoEdit{% endif %}</div>
 <h1>{{ page.title }}</h1><p class="lead">{{ page.description }}</p>
 {% if key=="download" %}{% include "download.html" %}{% elif key=="themes" %}{% include "themes.html" %}{% endif %}
 <div class="prose page-{{ key }}">{{ page.content | safe }}</div>
-{% if not docs and not key is starting_with("legal") and key!="download" %}<a class="button" href="/download/">{{ ui::icon(name="download") }} Download CresoEdit</a>{% endif %}
+{% if not docs and not key is starting_with("legal") and key!="download" %}<div class="page-download"><a class="button" href="/download/">{{ ui::icon(name="download") }} Download CresoEdit</a></div>{% endif %}
 </article>
 </div>
 {% endblock %}

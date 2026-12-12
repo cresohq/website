@@ -1,9 +1,9 @@
 const root=document.documentElement;
-const themeNames=['light','dark','sand',{% for theme in themes %}'{{ theme.name | slugify }}',{% endfor %}];
+const themeNames=['light','dark',{% for theme in themes %}'{{ theme.name | slugify }}',{% endfor %}];
 const previewTheme=new URLSearchParams(location.search).get('theme');
 let theme='';
 try {theme=localStorage.appearance} catch {}
 if(themeNames.includes(previewTheme))theme=previewTheme;
-if(themeNames.includes(theme))root.dataset.theme=theme==='sand'?'light':theme;
+if(themeNames.includes(theme))root.dataset.theme=theme==='linen'?'light':theme;
 const ua=navigator.userAgentData?.platform||navigator.userAgent;
 root.dataset.os=/Android|Mobile|iPhone|iPad/.test(navigator.userAgent)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?'other':/mac/i.test(ua)?'mac':/Linux/.test(ua)?'linux':'other';

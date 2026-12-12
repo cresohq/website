@@ -3,6 +3,29 @@
   const choices=Array.from(appearance.querySelectorAll('button'));
   const cards=all('[data-apply]');
   const systemLight=matchMedia('(prefers-color-scheme: light)');
+  const picker=one('.picker');
+  const slides=Array.from(all('.deck a'));
+  const dots=all('.colors button');
+  let current=0;
+  function drawPicker(folder){
+    current=slides.findIndex(a=>a.dataset.value===(folder==='linen'?'light':folder));
+    if(current<0)current=0;
+    const count=slides.length;
+    slides.forEach((slide,i)=>{
+      let step=i-current;
+      if(step>count/2)step-=count;
+      if(step< -count/2)step+=count;
+      slide.dataset.step=Math.max(-3,Math.min(3,step));
+      slide.tabIndex=step===0?0:-1;
+      slide.setAttribute('aria-hidden',step!==0);
+      const img=slide.firstElementChild;
+      if(Math.abs(step)<=2&&!img.src)img.src=img.dataset.src;
+      dots[i].setAttribute('aria-pressed',step===0);
+      dots[i].tabIndex=step===0?0:-1;
+    });
+    one('.picker-controls strong').textContent=slides[current].dataset.name;
+    one('.picker-controls span').textContent=(current+1)+' / '+count;
+  }
   const screens=all('img[src^="/captures/espresso/"]:not(.swatch img)');
   const video=one('.screen video');
   const control=one('.play');
@@ -13,8 +36,9 @@
   }
   function updateMedia(){
     const mode=root.dataset.theme||(systemLight.matches?'light':'dark');
-    const folder=mode==='light'?'sand':mode==='dark'?'espresso':mode;
+    const folder=mode==='light'?'linen':mode==='dark'?'espresso':mode;
     const base='/captures/'+folder+'/';
+    if(picker)drawPicker(folder);
     for(const image of screens){
       const path=new URL(image.src).pathname.replace(/^\/captures\/[^/]+\//,base);
       if(image.getAttribute('src')===path)continue;
@@ -78,5 +102,49 @@
     button.hidden=false;
     button.onclick=()=>applyTheme(button.dataset.apply);
   }
-  if(one('.theme-help'))one('.theme-help').hidden=false;
+  if(picker){
+    const deck=one('.deck');
+    const choose=i=>applyTheme(slides[(i+slides.length)%slides.length].dataset.value);
+    const [prev,next]=all('.picker-controls button');
+    prev.onclick=()=>choose(current-1);
+    next.onclick=()=>choose(current+1);
+    dots.forEach((dot,i)=>dot.onclick=()=>choose(i));
+    picker.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      choose(e.key==='Home'?0:e.key==='End'?slides.length-1:current+(e.key==='ArrowRight'?1:-1));
+      if(e.target.closest('.colors'))dots[current].focus({preventScroll:true});
+      if(e.target.closest('.deck'))slides[current].focus({preventScroll:true});
+    };
+    let start,dragged=false;
+    deck.ondragstart=e=>e.preventDefault();
+    deck.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      start=e.clientX;
+      dragged=false;
+      e.target.setPointerCapture(e.pointerId);
+    };
+    deck.onpointermove=e=>{
+      if(start===undefined||!e.isPrimary)return;
+      const dx=e.clientX-start;
+      if(Math.abs(dx)>8)dragged=true;
+      if(dragged)deck.style.setProperty('--drag',Math.max(-90,Math.min(90,dx*.55))+'px');
+    };
+    deck.onpointerup=deck.onpointercancel=e=>{
+      if(start===undefined||!e.isPrimary)return;
+      const dx=e.clientX-start;
+      start=undefined;
+      deck.style.removeProperty('--drag');
+      if(e.type==='pointerup'&&Math.abs(dx)>35)choose(current+(dx<0?1:-1));
+    };
+    deck.addEventListener('click',e=>{
+      const i=slides.indexOf(e.target.closest('a'));
+      const swipe=dragged&&e.detail>0;
+      if(i<0||(!swipe&&i===current))return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(!swipe)choose(i);
+    },true);
+    picker.hidden=false;
+  }
 }

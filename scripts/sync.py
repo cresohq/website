@@ -79,7 +79,7 @@ def gallery(match):
         raise ValueError("Unexpected mobile screenshot table")
     cards = []
     for label, (alt, src) in zip(labels, images):
-        cards.append(f'<figure><a href="{src}"><img loading="lazy" src="{src}" '
+        cards.append(f'<figure><a href="{src}"><img loading="lazy" width="780" height="1688" src="{src}" '
                      f'alt="{html.escape(alt)}"></a><figcaption>{html.escape(label.strip())}</figcaption></figure>')
     return '<div class="gallery">' + "".join(cards) + '</div>'
 
@@ -130,7 +130,8 @@ scenes = {
 }
 
 
-def desktop_shots(body):
+def themed_shots(body):
+    body = body.replace("/media/remote-mobile-", "/captures/espresso/remote-mobile-")
     for scene, alt in scenes.items():
         src = f"/media/{scene}.webp"
         if src not in body:
@@ -160,8 +161,11 @@ def page(path, title, description, body="", **extra):
     lines = [k if val is None else k + " = " + json.dumps(val, ensure_ascii=False)
              for k, val in meta.items()]
     if path in ("docs/shortcuts", "features"):
-        body = re.sub(r"`([⌘⌥⇧][^`]*|F12)`", r"<kbd>\1</kbd>", body)
-    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + desktop_shots(body) + "\n")
+        # A trailing backslash in Markdown would escape the closing tag.
+        body = re.sub(r"`([⌘⌥⇧][^`]*|F12)`",
+                      lambda m: "<kbd>" + html.escape(m[1]).replace("\\", "&#92;") + "</kbd>", body)
+        body = body.replace("<kbd>⌘⇧K</kbd>", "macOS <kbd>⌘⇧K</kbd><br>Linux <kbd>Ctrl+Shift+K</kbd>")
+    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + themed_shots(body) + "\n")
 
 
 def feed_section(path, title):
@@ -196,6 +200,11 @@ for slug, title, intro, name in [
         body = body.replace("#### Mac keyboards", "## Mac keyboards")
         body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
     if slug == "remote":
+        body += ("\n\n## Choose a theme on your phone\n\n"
+                 "Open **App Settings → Appearance**. Select **Desktop** to follow CresoEdit, "
+                 "**System** to follow your phone, or **Choose** to pick a theme just for this device."
+                 "\n\n![Theme selection in Remote Companion on a phone](/media/remote-mobile-themes.webp)")
+        body += "\n\n## Desktop settings"
         body += "\n\n![Desktop Companion](/media/remote-desktop.webp)"
     if slug == "pilot":
         body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
@@ -206,7 +215,7 @@ for slug, title, intro, name in [
     page(slug, title, intro, body)
 
 custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))
-page("themes", f"{len(themes)} built-in themes", "Preview a palette with ⌘⇧K. The editor and terminal switch together.", custom)
+page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press ⌘⇧K on macOS or Ctrl+Shift+K on Linux to change the editor and terminal together.", custom)
 agents = []
 aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",
            "xAI Grok Build": "Grok", "GitHub Copilot": "GitHub Copilot"}

@@ -25,23 +25,39 @@ async function mobile(p) {
   assert(await p.locator('video').evaluate(v => v.paused));
   const toggle = p.locator('.menu summary');
   await toggle.click();
+  assert(await p.locator('.menu a[href="/changelog/"]').isVisible());
   await p.keyboard.press('Escape');
   assert(await toggle.evaluate(el => el === document.activeElement && !el.parentElement.open));
   await toggle.click();
   await p.touchscreen.tap(12,420);
   assert.equal(await p.locator('.menu nav').isVisible(),false);
+  assert.equal(await p.locator('.picker strong').innerText(),'Linen');
+  const deck=p.locator('.deck');
+  await deck.scrollIntoViewIfNeeded();
+  const area=await deck.boundingBox();
+  const touch=await p.context().newCDPSession(p);
+  for(const [type,x] of [['touchStart',.8],['touchMove',.5],['touchMove',.2],['touchEnd',0]]){
+    const touchPoints=x?[{x:area.x+x*area.width,y:area.y+area.height/2}]:[];
+    await touch.send('Input.dispatchTouchEvent',{type,touchPoints});
+  }
+  assert.equal(await p.locator('.picker strong').innerText(),'Matcha Light');
+  assert.equal(await p.locator('dialog[open]').count(),0);
+  await p.locator('.picker-links button').click();
+  await p.waitForFunction(()=>document.querySelector('.picker strong').textContent==='Linen');
   await visit(p,'/agents/');
   assert.equal(await p.locator('tbody td').first().evaluate(td => getComputedStyle(td).display),'block');
   await p.locator('.copy-cli').first().scrollIntoViewIfNeeded();
   assert.equal((await p.locator('header').boundingBox()).y,0);
   await visit(p,'/remote/');
   const gallery = p.locator('.gallery');
+  assert.equal(await gallery.locator('img[src^="/captures/linen/remote-mobile-"]').count(),4);
   assert((await gallery.locator('img').first().boundingBox()).width > 145);
   await p.getByText('Next',{exact:true}).click();
   await p.waitForFunction(() => document.querySelector('.gallery').scrollLeft > 120);
   await gallery.locator('a').nth(1).click();
   assert(await p.locator('dialog').isVisible());
   const image=p.locator('dialog img');
+  assert(await image.evaluate(img=>img.src.endsWith('/linen/remote-mobile-chats.webp')));
   await image.click();
   assert(await image.evaluate(img=>img.classList.contains('actual')));
   await p.keyboard.press('Escape');
@@ -55,7 +71,12 @@ async function mobile(p) {
     await p.waitForSelector('.results a span');
     assert.equal(await p.locator('.results a').first().getAttribute('href'),route,query);
   }
-  await visit(p,'/changelog/');
+  await visit(p,'/');
+  const latest = p.locator('.updates > a').first();
+  const notes = await latest.getAttribute('href');
+  await latest.click();
+  assert.equal(p.url(),site+notes);
+  await p.locator('article a[href="/changelog/"]').first().click();
   assert.equal(await p.locator('.release[open]').count(),1);
   const old = await p.locator('.release').nth(1).getAttribute('id');
   await p.goto(site+'/changelog/#'+old);
@@ -91,6 +112,7 @@ async function desktop(p) {
   assert.equal(await p.locator('html').getAttribute('data-theme'),'light');
   await p.reload();
   assert.equal(await appearance.innerText(),'Light');
+  assert.equal(await p.locator('.picker strong').innerText(),'Linen');
   await appearance.click();
   await p.keyboard.press('Escape');
   assert(await light.isHidden());
@@ -99,19 +121,30 @@ async function desktop(p) {
   assert.equal(await appearance.innerText(),'Forest');
   await visit(p,'/');
   assert.equal(await p.locator('html').getAttribute('data-theme'),'forest');
-  assert.equal(await p.locator('.palette img').getAttribute('src'),'/captures/forest/workspace.webp');
+  const selected=p.locator('.deck [data-step="0"]');
+  assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
   assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
   assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/creso-pilot.webp');
-  assert.equal(await p.locator('.visual img[src^="/media/remote-mobile-"]').count(),2);
+  assert.equal(await p.locator('.visual img[src^="/captures/forest/remote-mobile-"]').count(),2);
+  await p.getByRole('button',{name:'Next theme'}).click();
+  assert.equal(await appearance.innerText(),'Graphite');
+  await p.keyboard.press('ArrowLeft');
+  assert.equal(await appearance.innerText(),'Forest');
+  await p.locator('.colors [title="Sand"]').click();
+  assert.equal(await p.locator('.remote-preview a[href^="/captures/sand/remote-mobile-"]').count(),2);
+  assert.equal(await p.locator('video').getAttribute('poster'),'/captures/sand/poster.webp');
+  await selected.click();
+  assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/workspace.webp')));
+  await p.keyboard.press('Escape');
   await appearance.click();
   await p.getByRole('button',{name:'System',exact:true}).click();
   assert.equal(await p.locator('html').getAttribute('data-theme'),'');
-  assert.equal(await p.locator('.palette img').getAttribute('src'),'/captures/espresso/workspace.webp');
+  assert.equal(await selected.getAttribute('href'),'/captures/espresso/workspace.webp');
   await p.emulateMedia({colorScheme:'light'});
-  await p.waitForFunction(()=>document.querySelector('video').poster.endsWith('/sand/poster.webp'));
+  await p.waitForFunction(()=>document.querySelector('video').poster.endsWith('/linen/poster.webp'));
   await visit(p,'/linux/');
   await p.locator('.prose img').first().click();
-  assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/linux/editor.webp')));
+  assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/linen/linux/editor.webp')));
 }
 
 (async()=>{
