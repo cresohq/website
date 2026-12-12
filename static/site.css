@@ -205,6 +205,8 @@ fieldset label:has(:checked){background:var(--primary);color:var(--on)}
 fieldset label:focus-within{outline:2px solid var(--link);outline-offset:3px}
 .themes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .swatch{border-radius:10px;background:var(--panel);border:1px solid var(--border);overflow:hidden}
+/* Reserve space while the script selects the initial theme. */
+html[data-os] .picker[hidden]{display:block!important;visibility:hidden}
 .picker{scroll-margin-top:82px;text-align:center;padding-bottom:38px;border-bottom:1px solid var(--border)}
 .partners+.picker{padding:52px 0 28px}
 .interior .picker{margin-bottom:32px}
@@ -225,7 +227,7 @@ fieldset label:focus-within{outline:2px solid var(--link);outline-offset:3px}
 .deck [data-step="3"]{--x:90%}
 .deck a:hover{filter:none}
 .picker-controls,.colors,.picker-links{display:flex;align-items:center;justify-content:center}
-.picker-controls div{width:clamp(185px,24vw,260px)}
+.picker-controls div{width:clamp(185px,24vw,260px);min-height:3.125rem}
 .picker-controls strong{display:block;font-size:1.22rem;line-height:1.2}
 .picker-controls span{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--muted)}
 .picker-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--panel)}

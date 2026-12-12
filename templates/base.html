@@ -41,6 +41,7 @@
 {% endif %}{% endfor %}
 </style>
 <script>{% include "platform.js.html" %}</script>
+<script defer src="/appearance.js"></script>
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -76,7 +77,6 @@
 <small>{% for agent in agents %}{{ agent.name }}{% if not loop.last %}, {% endif %}{% endfor %} are trademarks of their respective owners. CresoEdit is an independent open-source project.</small>
 </div></footer>
 <script>{% include "site.js.html" %}</script>
-<script defer src="/appearance.js"></script>
 {% if key=="home" or key=="docs" or page %}<script defer src="/viewer.js"></script>{% endif %}
 {% if page %}<script defer src="/tables.js"></script>{% endif %}
 </body></html>
