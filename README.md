@@ -21,8 +21,10 @@ The browser checks use the same local server. Run `node scripts/browser.cjs` wit
 
 - Edit templates, styles, `copy/` and `posts/`. The sync step replaces `content/` and writes generated files under `data/`, `static/media/` and `static/og/`. Never store original content in these generated directories.
 - In a post, put the ISO date, title and description on the first three lines, followed by Markdown. The blog and changelog each have an Atom feed.
+- The homepage previews the three newest releases from the app changelog. Optionally add a short summary keyed by version without the leading `v` in `copy/release-highlights.json`. Otherwise the preview uses the first bullet or an excerpt from the notes.
 - Run the sync step again after changing copy or the app checkout. Release sync rejects missing packages and checksum links. Cached GitHub metadata is used when the API is unavailable.
-- Desktop captures live in `static/captures/<theme>/`. The system light and dark defaults use Sand and Espresso. The recordings use a local sample project, scripted ACP chat and sample GitHub data. Mobile Companion images stay in `static/media/`.
+- Desktop and mobile captures live in `static/captures/<theme>/`. The system light and dark defaults use Linen and Espresso. The recordings use a local sample project, scripted ACP chat and sample GitHub data.
+- Run `node scripts/capture-mobile.cjs ../cresoedit` with Playwright Core, Chrome and ImageMagick to capture the Remote Companion UI with local sample data. Append theme slugs to refresh individual themes. The script uses a 390 × 844 phone viewport at 2× scale and does not pair with a real device.
 - Run `bash scripts/import-captures.sh /path/to/sessions` to import recordings. Each completed theme folder contains a `done` marker, 1440×810 PNGs named after the scenes in the script and an H.264 `take.mp4`. Partial sessions can update individual scenes. The importer creates WebP images, the first frame poster, MP4 and AV1 WebM. Rebuild and run `python3 scripts/check.py` to verify every theme.
 - The check validates local references, feeds, inline script and media budgets, and builds Cloudflare headers with script hashes. Test the download controls, docs search, theme filters, reduced motion and keyboard navigation before release.
 

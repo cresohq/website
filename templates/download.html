@@ -13,3 +13,5 @@
 <h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}
 <p><a href="/linux/">Linux keyboard shortcuts and port notes</a></p></section>
 </div>
+{% set history=get_section(path="changelog/_index.md") %}
+<p><a href="{{ history.pages.0.path }}">What’s new in v{{ history.pages.0.title }} →</a></p>

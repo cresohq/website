@@ -6,7 +6,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CresoEdit","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13+ (Apple Silicon), Linux (x86_64, aarch64)","softwareVersion":"{{ r.tag }}","downloadUrl":"{{ config.base_url | safe }}/download/","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{ config.base_url | safe }}/og/home.png","sameAs":["{{ repo | safe }}"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for pair in faq %}{"@type":"Question","name":{{ pair.0 | json_encode | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ pair.1 | json_encode | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for pair in faq %}{"@type":"Question","name":{{ pair.0 | json_encode | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ pair.1 | markdown(inline=true) | striptags | json_encode | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
 </script>
 {% endblock %}
 {% block body %}
@@ -27,6 +27,8 @@
 </section>
 <div class="wrap">
 <section class="partners"><h2>Works with</h2><div class="chips">{% for a in agents %}<a href="/agents/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}</div></section>
+{% include "theme-slider.html" %}
+<noscript><a href="/themes/">Browse all themes</a></noscript>
 <section class="why"><h2>Why CresoEdit?</h2>
 <div class="grid">
 {% for cell in load_data(path="copy/why.json") %}
@@ -39,9 +41,20 @@
 <section class="stats"><h2>Release budgets</h2>
 <div>{% for s in load_data(path="copy/stats.json") %}<p><strong>{{ s.0 }}</strong>{{ s.1 }}</p>{% endfor %}</div>
 <a href="/performance/">How we measure</a></section>
-<section class="palette"><h2><a href="/themes/">{{ themes | length }} built-in themes</a></h2><p>From Obsidian to Paper, including matte lights and high contrast. Or make your own with one JSON file.</p>
-{{ ui::picture(file="workspace",alt="Editor and agent chat in the selected theme") }}</section>
-<section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 }} {% if loop.index == 3 %}<a href="/privacy-first/">Editor privacy</a>{% endif %}</p></details>{% endfor %}</section>
+{% set history=get_section(path="changelog/_index.md") %}
+{% set highlights=load_data(path="copy/release-highlights.json") %}
+<section class="updates">
+<div><h2>What’s new</h2><a href="{{ history.path }}">Full changelog →</a></div>
+{% for item in history.pages | slice(end=3) %}
+<a href="{{ item.path }}">
+<span>v{{ item.title }}<time datetime="{{ item.date }}">{{ item.date | date(format="%b %d, %Y") }}</time></span>
+{% set bullets=item.content | split(pat="<li>") %}
+{% set excerpt=bullets.1 | default(value=item.content) | split(pat="</li>") | first %}
+<p>{{ highlights[item.title] | default(value=excerpt | striptags | trim | truncate(length=145)) }}</p>
+</a>
+{% endfor %}
+</section>
+<section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 | markdown(inline=true) | safe }}</p></details>{% endfor %}</section>
 <section class="closer"><h2>Try it on your next change.</h2>{{ ui::install(release=r,brew=config.extra.brew) }}
 <p><a href="{{ repo }}">Star on GitHub</a> · <a href="{{ repo }}/discussions">Join the discussion</a></p></section>
 </div>

@@ -4,7 +4,7 @@
 {% set themes=load_data(path="data/themes.json") %}
 {% set faq=load_data(path="copy/faq.json") %}
 {% set repo=config.extra.repo %}
-{% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Blog"] %}
+{% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Changelog","Blog"] %}
 {% set title="CresoEdit – Native code editor for Mac and Linux with AI coding agents" %}
 {% set desc="A GPU-rendered Rust editor for Mac and Linux. Work with Codex, Claude Code and more, or let Creso Pilot turn issues into pull requests. Free and open source." %}
 {% set key="home" %}
@@ -36,7 +36,7 @@
 {% for feed in ["blog","changelog"] %}<link rel="alternate" type="application/atom+xml" title="{{ feed | capitalize }}" href="/{{ feed }}/atom.xml">{% endfor %}
 <link rel="stylesheet" href="/site.css?v={{ get_hash(path='static/site.css',sha_type=256) | truncate(length=12,end='') }}">
 <style>
-{% for theme in themes %}{% if theme.name != "Sand" %}
+{% for theme in themes %}{% if theme.name != "Linen" %}
 :root[data-theme="{{ theme.name | slugify }}"]{color-scheme:{{ theme.mode }};--bg:{{ theme.bg }};--fg:{{ theme.fg }};--accent:{{ theme.accent }};--mountains:{% if theme.mode=="dark" %}normal;--veil:var(--bg){% else %}multiply;--veil:white{% endif %}}
 {% endif %}{% endfor %}
 </style>
@@ -63,7 +63,7 @@
 <button value="">System</button>
 <button value="dark">Dark</button>
 <button value="light">Light</button>
-{% for theme in themes %}{% if theme.name != "Sand" %}
+{% for theme in themes %}{% if theme.name != "Linen" %}
 <button value="{{ theme.name | slugify }}" style="--chip:{{ theme.accent }}">{{ theme.name }}</button>
 {% endif %}{% endfor %}
 </div>

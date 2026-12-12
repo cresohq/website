@@ -1,14 +1,17 @@
 // Keep direct image links and touch scrolling usable without the dialog.
-const shots=document.querySelectorAll('.prose img,.visual img,.palette img,.swatch a img');
+const shots=document.querySelectorAll('.prose img,.visual img,.deck img,.swatch a img');
 if(shots.length){
   const dialog=document.createElement('dialog');
   dialog.className='viewer';
   dialog.setAttribute('aria-label','Screenshot');
   const close=document.createElement('button');
-  close.textContent='Close';
+  close.setAttribute('aria-label','Close screenshot');
+  close.title='Close';
   close.onclick=()=>dialog.close();
   const full=document.createElement('img');
-  dialog.append(close,full);
+  const viewport=document.createElement('div');
+  viewport.append(full);
+  dialog.append(close,viewport);
   document.body.append(dialog);
   dialog.onclick=e=>{
     if(e.target===dialog)dialog.close();
@@ -31,7 +34,7 @@ if(shots.length){
       full.src=link.href;
       full.alt=shot.alt;
       dialog.showModal();
-      dialog.scrollTo(0,0);
+      viewport.scrollTo(0,0);
     };
   }
 }

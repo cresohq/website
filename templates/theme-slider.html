@@ -1,0 +1,21 @@
+<section id="theme-picker" class="picker" hidden aria-label="Choose a theme" aria-roledescription="carousel">
+{% if key=="home" %}<h2>Choose your theme</h2>{% endif %}
+<div class="deck">
+{% for theme in themes %}
+{% set slug=theme.name | slugify %}
+{% set thumb=resize_image(path="static/captures/" ~ slug ~ "/workspace.webp", width=680, op="fit_width",format="webp",quality=84) %}
+<a href="/captures/{{ slug }}/workspace.webp" data-value="{% if slug=='linen' %}light{% else %}{{ slug }}{% endif %}" data-name="{{ theme.name }}" tabindex="-1">
+<img loading="lazy" draggable="false" data-src="{{ thumb.url | replace(from=config.base_url,to='') }}" width="680" height="383" alt="View {{ theme.name }} screenshot">
+</a>
+{% endfor %}
+</div>
+<div class="picker-controls">
+<button aria-label="Previous theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+<button aria-label="Next theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="colors" role="group" aria-label="Theme colors">
+{% for theme in themes %}<button title="{{ theme.name }}" aria-label="{{ theme.name }}" style="--paper:{{ theme.bg }};--ink:{{ theme.fg }};--paint:{{ theme.accent }}"></button>{% endfor %}
+</div>
+<div class="picker-links"><button data-apply="">Use system setting</button>{% if key=="home" %}<a href="/themes/">Browse all themes →</a>{% endif %}</div>
+</section>
