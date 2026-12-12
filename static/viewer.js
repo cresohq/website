@@ -1,5 +1,5 @@
 // Keep direct image links and touch scrolling usable without the dialog.
-const shots=document.querySelectorAll('.prose img,.visual img,.deck img,.swatch a img');
+const shots=document.querySelectorAll('.prose img,.visual img,.deck img,.swatch a img,.icon-grid img');
 if(shots.length){
   const dialog=document.createElement('dialog');
   dialog.className='viewer';
@@ -33,6 +33,8 @@ if(shots.length){
       full.classList.remove('actual');
       full.src=link.href;
       full.alt=shot.alt;
+      dialog.setAttribute('aria-label',shot.alt||'Screenshot');
+      close.setAttribute('aria-label',shot.closest('.icon-grid')?'Close icon':'Close screenshot');
       dialog.showModal();
       viewport.scrollTo(0,0);
     };

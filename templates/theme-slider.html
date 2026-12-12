@@ -17,5 +17,5 @@
 <div class="colors" role="group" aria-label="Theme colors">
 {% for theme in themes %}<button title="{{ theme.name }}" aria-label="{{ theme.name }}" style="--paper:{{ theme.bg }};--ink:{{ theme.fg }};--paint:{{ theme.accent }}"></button>{% endfor %}
 </div>
-<div class="picker-links"><button data-apply="">Use system setting</button>{% if key=="home" %}<a href="/themes/">Browse all themes →</a>{% endif %}</div>
+<div class="picker-links"><button data-apply="">Use system setting</button>{% if key=="home" %}<a href="/themes/">Browse all themes →</a>{% elif icons %}<a href="#app-icons">Browse app icons ↓</a>{% endif %}</div>
 </section>

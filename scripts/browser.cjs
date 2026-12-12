@@ -101,6 +101,7 @@ async function desktop(p) {
   await p.locator('.prose img').first().click();
   await p.locator('dialog button').click();
   await visit(p,'/themes/');
+  assert.equal(await p.locator('.icon-grid img').count(),await p.locator('.swatch').count()+1);
   await p.getByText('Matte',{exact:true}).click();
   assert(await p.locator('.swatch:visible').count() > 0);
   const appearance=p.locator('.appearance summary');
@@ -113,6 +114,7 @@ async function desktop(p) {
   await p.reload();
   assert.equal(await appearance.innerText(),'Light');
   assert.equal(await p.locator('.picker strong').innerText(),'Linen');
+  assert.equal(await p.locator('link[rel=icon]').getAttribute('href'),'/media/icons/creso-linen.webp');
   await appearance.click();
   await p.keyboard.press('Escape');
   assert(await light.isHidden());
@@ -121,6 +123,7 @@ async function desktop(p) {
   assert.equal(await appearance.innerText(),'Forest');
   await visit(p,'/');
   assert.equal(await p.locator('html').getAttribute('data-theme'),'forest');
+  assert.equal(await p.locator('.brand img[src="/media/icons/creso-forest.webp"]').count(),2);
   const selected=p.locator('.deck [data-step="0"]');
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
   assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
