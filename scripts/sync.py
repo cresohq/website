@@ -1,4 +1,5 @@
 """Translate the app's public release, documentation and themes into Zola content."""
+import hashlib
 import html
 import json
 import posixpath
@@ -76,7 +77,12 @@ icons.sort(key=lambda icon: icon["file"] != "creso-sand.webp")
 if "legacy.webp" in icon_sources:
     icons.append(dict(name="Legacy", file="legacy.webp"))
 for icon in icons:
-    shutil.copyfile(icon_sources[icon["file"]], icon_out / icon["file"])
+    source = icon_sources[icon["file"]]
+    shutil.copyfile(source, icon_out / icon["file"])
+    png = subprocess.check_output([shutil.which("magick") or "convert", str(source),
+                                   "-resize", "64x64", "-strip", "PNG32:-"])
+    icon["favicon"] = f'{source.stem}-{hashlib.sha256(png).hexdigest()[:12]}.png'
+    (icon_out / icon["favicon"]).write_bytes(png)
 save("data/icons.json", icons)
 
 
