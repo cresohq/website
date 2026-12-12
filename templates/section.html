@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap interior"><article>
+<a class="label" href="atom.xml">Subscribe via Atom</a><h1>{{ section.title }}</h1>
+{% for p in section.pages %}
+<section class="entry" id="{{ p.slug }}"><small>{{ p.date | date(format="%B %d, %Y") }}</small>
+{% if key=="blog" %}<h2><a href="{{ p.path }}">{{ p.title }}</a></h2><p>{{ p.description }}</p>
+{% else %}<h2><a href="#{{ p.slug }}">{{ p.title }}</a></h2><div class="prose">{{ p.content | safe }}</div>{% endif %}
+</section>
+{% endfor %}</article></div>
+{% endblock %}

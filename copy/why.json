@@ -1,0 +1,27 @@
+[
+  [
+    "features",
+    "Native from the start",
+    "Rust and GPUI draw the editor directly on the GPU. No Electron or WebView."
+  ],
+  [
+    "agents",
+    "COUNT agents in one chat",
+    "Switch provider or account mid-conversation. Keep the subscriptions you already have."
+  ],
+  [
+    "pilot",
+    "Agents that ship",
+    "Queue an issue, review the pull request and ask an agent to resolve conflicts."
+  ],
+  [
+    "performance",
+    "Stays responsive",
+    "Indexing, search, file operations and Git run in the background while you edit."
+  ],
+  [
+    "privacy-first",
+    "Local and open source",
+    "No telemetry. The optional Remote Companion runs on your network. Licensed under GPL-3.0."
+  ]
+]

@@ -1,0 +1,10 @@
+/_app/
+/.cache/
+/content/
+/data/
+/static/media/
+/static/og/
+/static/processed_images/
+/public/
+/.sass-cache/
+__pycache__/

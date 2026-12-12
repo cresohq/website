@@ -1,0 +1,31 @@
+# CresoEdit website
+
+A static Zola site for [CresoEdit](https://github.com/cresohq/cresoedit). The build uses the public app checkout for documentation, screenshots, release notes, provider setup and theme colors. GitHub supplies the version, dates, package URLs, checksums and star count.
+
+## Local development
+
+Use Zola **0.21.0**, Python 3.11+, ImageMagick with WebP and Liberation Sans Bold, FFmpeg with libx264 and libaom-av1, and an authenticated GitHub CLI. The CI workflow pins the Linux build tools. Use a sibling checkout of the app or pass another checkout path.
+
+```sh
+./scripts/sync-from-app.sh ../cresoedit
+zola build
+python3 scripts/check.py
+python3 -m http.server 8432 --bind 127.0.0.1 --directory public
+```
+
+Open [the local site](http://127.0.0.1:8432/). Use `zola serve` for live template changes. For an audit, stop the local server and run `bash scripts/lighthouse.sh` with Chrome, Node.js and npm installed.
+
+## Editing
+
+- Edit templates, styles, `copy/` and `posts/`. The sync step replaces `content/` and writes generated files under `data/`, `static/media/` and `static/og/`. Never store original content in these generated directories.
+- In a post, put the ISO date, title and description on the first three lines, followed by Markdown. The blog and changelog each have an Atom feed.
+- Run the sync step again after changing copy or the app checkout. The four-view tour uses the latest screenshots. Release sync rejects missing packages and checksum links. Cached GitHub metadata is used when the API is unavailable.
+- The check validates local references, feeds, inline script and media budgets, and builds Cloudflare headers with script hashes. Test the download controls, docs search, theme filters, reduced motion and keyboard navigation before release.
+
+## Deployment
+
+The workflow builds on main, pull requests, manual runs, a daily schedule and the `app-release` repository dispatch event. Without a dispatch sender the daily build picks up new app releases. The site uses the versioned release assets directly.
+
+Public deployment starts disabled. Confirm the production URL in `config.toml`, complete and review both legal pages, and create the Cloudflare Pages direct-upload project `cresoedit` with production branch `main`. Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then set the Actions variable `PAGES_ENABLED` to `true`. Dispatch the workflow. Same-repository pull requests use preview branches. Configure custom domains, redirects and search engine verification after DNS is available. The site ships without an analytics beacon.
+
+The editor screenshots, icon and synchronized content come from the [GPL-3.0 CresoEdit project](https://github.com/cresohq/cresoedit/blob/main/LICENSE). Agent names belong to their respective owners.
