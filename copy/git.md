@@ -4,7 +4,7 @@ Open a folder with a Git repository and select **Git** in the sidebar. Pick a ch
 
 ## Switch branches
 
-Press `⌘⇧B` to open the branch switcher. On Linux, use Ctrl or Super in place of ⌘. Search for a local or remote branch, or choose **New branch**.
+Press `⌘⇧B` (`Ctrl+Shift+B` on Linux) to open the branch switcher. Search for a local or remote branch, or choose **New branch**.
 
 ![Local and remote branches](/media/git-branch-switcher.webp)
 

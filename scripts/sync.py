@@ -182,9 +182,8 @@ def page(path, title, description, body="", **extra):
              for k, val in meta.items()]
     if path in ("docs/shortcuts", "features"):
         # A trailing backslash in Markdown would escape the closing tag.
-        body = re.sub(r"`([⌘⌥⇧][^`]*|F12)`",
+        body = re.sub(r"`([⌘⌥⇧][^`]*|Ctrl[^`]*|F12)`",
                       lambda m: "<kbd>" + html.escape(m[1]).replace("\\", "&#92;") + "</kbd>", body)
-        body = body.replace("<kbd>⌘⇧K</kbd>", "macOS <kbd>⌘⇧K</kbd><br>Linux <kbd>Ctrl+Shift+K</kbd>")
     dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + themed_shots(body) + "\n")
 
 
