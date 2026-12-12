@@ -114,7 +114,7 @@ async function desktop(p) {
   await p.reload();
   assert.equal(await appearance.innerText(),'Light');
   assert.equal(await p.locator('.picker strong').innerText(),'Linen');
-  assert.equal(await p.locator('link[rel=icon]').getAttribute('href'),'/media/icons/creso-linen.webp');
+  assert.match(await p.locator('link[rel=icon]').getAttribute('href'),/^\/media\/icons\/creso-linen-[a-f0-9]{12}\.png$/);
   await appearance.click();
   await p.keyboard.press('Escape');
   assert(await light.isHidden());

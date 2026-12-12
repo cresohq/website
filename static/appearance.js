@@ -37,12 +37,15 @@
   function updateMedia(){
     const mode=root.dataset.theme||(systemLight.matches?'light':'dark');
     const folder=mode==='light'?'linen':mode==='dark'?'espresso':mode;
-    const icon=themeIcons[folder]||'/media/impasto.png';
+    const icon='/media/icons/'+(themeIcons[folder]||themeIcons.sand);
+    const logoPath=icon.replace(/-[a-f0-9]{12}\.png$/,'.webp');
     const favicon=one('link[rel="icon"]');
     if(favicon.getAttribute('href')!==icon){
-      favicon.href=icon;
-      for(const logo of all('.brand img'))logo.src=icon;
+      const next=favicon.cloneNode();
+      next.href=icon;
+      favicon.replaceWith(next);
     }
+    for(const logo of all('.brand img'))if(logo.getAttribute('src')!==logoPath)logo.src=logoPath;
     const base='/captures/'+folder+'/';
     if(picker)drawPicker(folder);
     for(const image of screens){
