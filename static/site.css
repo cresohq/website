@@ -358,6 +358,7 @@ body:has(.viewer[open]){overflow:hidden}
  .partners,.why,.stats,.closer,.row{padding:44px 0}
  .why{padding-top:28px}
  .grid{display:block;margin-bottom:0}
+ .grid a{display:block;padding:22px 0}
  .row,.row:nth-child(even){flex-direction:column;gap:22px}
  .visual{width:100%}
  .stats div{grid-template-columns:1fr 1fr}

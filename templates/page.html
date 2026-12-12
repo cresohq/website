@@ -8,7 +8,7 @@
 <input type="search" hidden placeholder="Search docs" aria-label="Search docs">
 <div class="results" aria-live="polite"></div>
 <details class="guides" open><summary>Browse guides</summary>
-<a href="/docs/">Getting started</a>
+<a {% if key=="docs" %}aria-current="page"{% endif %} href="/docs/">Getting started</a>
 {% for item in load_data(path="data/docs.json") %}<a {% if item.path==page.path %}aria-current="page"{% endif %} href="{{ item.path }}">{{ item.title }}</a>{% endfor %}</details></aside>
 <script>{% include "search.js.html" %}</script>{% endif %}
 <article>
