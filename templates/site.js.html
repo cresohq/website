@@ -1,9 +1,19 @@
 const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
-let os=root.dataset.os;
+const os=root.dataset.os, menu=one('.menu');
+if(os==='linux' && one('.platforms'))one('.platforms').prepend(one('#linux'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.open){
+    menu.open=false;
+    menu.querySelector('summary').focus();
+  }
+});
+for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+  if(menu.open && !menu.contains(e.target))menu.open=false;
+});
 if(os!=='other'){
   all('.direct').forEach(a=>{
     a.href=a.dataset[os];
-    a.lastElementChild.textContent=os==='mac'?' for Mac':' for Linux';
+    a.lastElementChild.textContent=os==='mac'?' for Mac (Apple Silicon)':' for Linux';
   });
 }
 const selector=one('footer select');
@@ -33,7 +43,10 @@ if(video){
   video.onplay=video.onpause=sync;
   sync();
   function play(){
-    if(!video.src)video.src=video.canPlayType('video/webm; codecs="av01.0.08M.08"')?'/media/tour.webm':'/media/tour.mp4';
+    if(!video.src){
+      const path=video.canPlayType('video/webm; codecs="av01.0.08M.08"')?'/media/tour.webm':'/demo.mp4';
+      video.src=path+'?v='+video.dataset.version;
+    }
     video.play().catch(sync);
   }
   control.onclick=()=>{auto=video.paused;if(auto)play();else video.pause()};

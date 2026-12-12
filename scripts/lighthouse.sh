@@ -7,7 +7,7 @@ sleep 1
 # Performance scores on shared CI runners vary from run to run, so a page gets
 # up to three attempts. Accessibility, best practices and SEO must score 100 on
 # the attempt that counts.
-for path in / /download/ /themes/; do
+for path in / /download/ /themes/ /docs/; do
   report=".cache/lighthouse-${path//\//}.json"
   for attempt in 1 2 3; do
     npx --yes lighthouse@13.8.0 "http://127.0.0.1:8432$path" --quiet --chrome-flags="--headless --no-sandbox --disable-gpu" --output=json --output-path="$report"

@@ -1,0 +1,9 @@
+## Linux
+
+Run `uname -m` to identify your machine. Choose the **ARM64 (aarch64)** package for aarch64 and the **Intel / AMD (x86_64)** package for x86_64. Debian packages use the names arm64 and amd64 respectively.
+
+[Download the Linux packages](/download/#linux) and follow the instructions for AppImage, Debian or a tarball. For display requirements and keyboard settings, see [CresoEdit on Linux](/linux/).
+
+## Mac
+
+Open **About This Mac**. You need an Apple Silicon chip and macOS 13 or later. [Download the ZIP or install with Homebrew](/download/#mac). Intel Macs are unsupported.

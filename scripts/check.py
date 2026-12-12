@@ -21,6 +21,8 @@ class Check(HTMLParser):
     def handle_starttag(self, tag, attrs):
         info = dict(attrs)
         if "id" in info:
+            if info["id"] in ids[path]:
+                errors.append(f"{path}: duplicate id {info['id']}")
             ids[path].add(info["id"])
         for attr in ("src", "poster", "href", "data-mac", "data-linux"):
             if attr in info:
@@ -62,13 +64,18 @@ for path, link in links:
         errors.append(f"{path}: broken link {link}")
 
 for path in ["sitemap.xml", "blog/atom.xml", "changelog/atom.xml"]:
-    ElementTree.parse(root / path)
+    doc = ElementTree.parse(root / path)
+    if path.endswith("atom.xml"):
+        authors = doc.findall(".//{*}author/{*}name")
+        assert authors and all((a.text or "").strip() not in ("", "Unknown") for a in authors), path
 release = json.loads(Path("data/release.json").read_text())
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
            for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]])
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
-assert sum(p.stat().st_size for p in (root / "media").glob("tour.*")) <= 3000000
+assert sum((root / p).stat().st_size for p in ["demo.mp4", "media/tour.webm"]) <= 3000000
+assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
+assert {"linux", "mac"} <= ids[root / "download/index.html"]
 assert all("/docs/" in url or url == base for url in
            json.loads((root / "search_index.en.json").read_text())["documentStore"]["docs"])
 if errors:

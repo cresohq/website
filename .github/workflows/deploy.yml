@@ -47,6 +47,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: /tmp/zola build && python3 scripts/check.py
+      - name: Check desktop, mobile and no-JavaScript behavior
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --ignore-scripts playwright-core@1.66.0
+          python3 -m http.server 8432 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8432/ -o /dev/null
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROME_PATH="$(command -v google-chrome)" node scripts/browser.cjs
       - run: bash scripts/lighthouse.sh
       - name: Create the Cloudflare Pages project if it is missing
         if: vars.PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main'

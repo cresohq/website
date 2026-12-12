@@ -1,0 +1,103 @@
+// Run against a local build served by python3 -m http.server 8432 --directory public.
+const assert = require('node:assert/strict');
+const {chromium, devices} = require('playwright-core');
+
+const site = process.env.TEST_SITE || 'http://127.0.0.1:8432';
+const failures = [];
+async function visit(page, route) {
+  const response = await page.goto(site + route);
+  assert.equal(response.status(), 200, route);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, route);
+}
+
+async function test(browser, options, cases) {
+  const page = await browser.newPage({reducedMotion:'reduce', ...options});
+  page.setDefaultTimeout(7500);
+  page.on('pageerror', e => failures.push(e.message));
+  page.on('response', r => {if (r.status() >= 400) failures.push(r.url())});
+  try { await cases(page) } finally { await page.close() }
+}
+
+async function mobile(p) {
+  await visit(p,'/');
+  assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
+  assert.equal(await p.locator('.intro .meta').isVisible(), false);
+  assert(await p.locator('video').evaluate(v => v.paused));
+  const toggle = p.locator('.menu summary');
+  await toggle.click();
+  await p.keyboard.press('Escape');
+  assert(await toggle.evaluate(el => el === document.activeElement && !el.parentElement.open));
+  await toggle.click();
+  await p.touchscreen.tap(12,420);
+  assert.equal(await p.locator('.menu nav').isVisible(),false);
+  await visit(p,'/agents/');
+  assert.equal(await p.locator('tbody td').first().evaluate(td => getComputedStyle(td).display),'block');
+  await p.locator('.copy-cli').first().scrollIntoViewIfNeeded();
+  assert.equal((await p.locator('header').boundingBox()).y,0);
+  await visit(p,'/remote/');
+  const gallery = p.locator('.gallery');
+  assert((await gallery.locator('img').first().boundingBox()).width > 145);
+  await p.getByText('Next',{exact:true}).click();
+  await p.waitForFunction(() => document.querySelector('.gallery').scrollLeft > 120);
+  await gallery.locator('a').nth(1).click();
+  assert(await p.locator('dialog').isVisible());
+  const image=p.locator('dialog img');
+  await image.click();
+  assert(await image.evaluate(img=>img.classList.contains('actual')));
+  await p.keyboard.press('Escape');
+  assert(!await p.locator('dialog').isVisible());
+  await visit(p,'/docs/');
+  assert(!await p.locator('.guides a').first().isVisible());
+  await p.locator('.guides summary').click();
+  assert(await p.locator('.guides a').first().isVisible());
+  for(const [query,route] of [['git','/docs/git/'],['ARM64','/docs/downloads/'],['Pilot','/docs/pilot/']]){
+    await p.fill('input[type=search]',query);
+    await p.waitForSelector('.results a span');
+    assert.equal(await p.locator('.results a').first().getAttribute('href'),route,query);
+  }
+  await visit(p,'/changelog/');
+  assert.equal(await p.locator('.release[open]').count(),1);
+  const old = await p.locator('.release').nth(1).getAttribute('id');
+  await p.goto(site+'/changelog/#'+old);
+  await p.waitForSelector('.release:nth-of-type(2)[open]');
+}
+
+async function desktop(p) {
+  await visit(p,'/');
+  assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
+  const links = await p.locator('.intro .package-link').evaluateAll(as=>as.map(a=>a.href));
+  assert(links[0].endsWith('x86_64.AppImage') && links[1].endsWith('aarch64.AppImage'));
+  await p.locator('.play').click();
+  await p.waitForFunction(() => document.querySelector('video').currentTime > .1);
+  assert(await p.locator('video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('?v='+v.dataset.version)));
+  await p.locator('.play').click();
+  await visit(p,'/download/');
+  await p.locator('header .button').focus();
+  await p.keyboard.press('Tab');
+  assert(await p.evaluate(()=>!!document.activeElement.closest('#linux')));
+  await visit(p,'/linux/');
+  assert(!await p.locator('.prose').getByText('Contributing',{exact:true}).count());
+  await p.locator('.prose img').first().click();
+  await p.locator('dialog button').click();
+  await visit(p,'/themes/');
+  await p.getByText('Matte',{exact:true}).click();
+  assert(await p.locator('.swatch:visible').count() > 0);
+}
+
+(async()=>{
+  const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome'});
+  try {
+    await test(browser,{userAgent:'Mozilla/5.0 (X11; Linux aarch64)',colorScheme:'dark'},desktop);
+    await test(browser,{...devices['iPhone 13'],colorScheme:'light'},mobile);
+    await test(browser,{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}, async p=>{
+      await visit(p,'/');
+      assert.match(await p.locator('.intro .direct').innerText(),/Apple Silicon/);
+    });
+    await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
+      await visit(p,'/download/');
+      assert.equal(await p.locator('.platforms a[href*="/releases/download/"]:visible').count(),13);
+    });
+    assert.deepEqual(failures,[]);
+    console.log('Desktop, mobile and no-JavaScript browser checks passed.');
+  } finally { await browser.close() }
+})();
