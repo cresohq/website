@@ -1,0 +1,57 @@
+name: Build and verify website
+on:
+  push:
+    branches: [main]
+  pull_request:
+  repository_dispatch:
+    types: [app-release]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: cresohq/cresoedit
+          path: _app
+          persist-credentials: false
+          sparse-checkout: |
+            docs
+            crates/creso-ui/themes
+            extensions
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/*.json
+          key: metadata-${{ github.run_id }}
+          restore-keys: metadata-
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick ffmpeg fonts-liberation
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.21.0/zola-v0.21.0-x86_64-unknown-linux-gnu.tar.gz -o /tmp/zola.tar.gz
+          echo "5c37a8f706567d6cad3f0dbc0eaebe3b9591cc301bd67089e5ddc0d0401732d6  /tmp/zola.tar.gz" | sha256sum -c -
+          tar -C /tmp -xzf /tmp/zola.tar.gz zola
+      - name: Synchronize app content
+        run: ./scripts/sync-from-app.sh _app
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: /tmp/zola build && python3 scripts/check.py
+      - run: bash scripts/lighthouse.sh
+      - name: Publish to Cloudflare Pages
+        if: vars.PAGES_ENABLED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=cresoedit --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}

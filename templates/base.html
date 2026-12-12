@@ -1,0 +1,64 @@
+{% import "ui.html" as ui %}
+{% set r=load_data(path="data/release.json") %}
+{% set agents=load_data(path="data/agents.json") %}
+{% set themes=load_data(path="data/themes.json") %}
+{% set faq=load_data(path="copy/faq.json") %}
+{% set repo=config.extra.repo %}
+{% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Blog"] %}
+{% set title="CresoEdit – Native code editor for Mac and Linux with AI coding agents" %}
+{% set desc="A GPU-rendered Rust editor for Mac and Linux. Work with Codex, Claude Code and more, or let Creso Pilot turn issues into pull requests. Free and open source." %}
+{% set key="home" %}
+{% if page %}
+{% set key=page.extra.key | default(value="changelog") %}
+{% set title=page.extra.seo | default(value=page.title) %}
+{% set title=title ~ " | CresoEdit" %}
+{% set desc=page.description | default(value="Release notes for CresoEdit " ~ page.title) %}
+{% elif section and section.title %}
+{% set key=section.extra.key | default(value=section.title | lower) %}
+{% set title=section.title ~ " | CresoEdit" %}
+{% set desc="Read the latest CresoEdit " ~ key ~ " and subscribe via Atom." %}
+{% if key=="docs" %}{% set desc=section.description %}{% endif %}
+{% elif not section %}
+{% set title="Page not found | CresoEdit" %}
+{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
+<link rel="icon" href="/media/icon.png"><link rel="apple-touch-icon" href="/media/apple.png">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="{{ config.base_url }}/og/{{ key }}.png"><meta property="og:type" content="website">
+<meta property="og:url" content="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+{% for feed in ["blog","changelog"] %}<link rel="alternate" type="application/atom+xml" title="{{ feed | capitalize }}" href="/{{ feed }}/atom.xml">{% endfor %}
+<link rel="stylesheet" href="/site.css?v={{ get_hash(path='static/site.css',sha_type=256) | truncate(length=12,end='') }}">
+<script>{% include "platform.js.html" %}</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+{{ ui::brand() }}
+<nav aria-label="Main">{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}</nav>
+<a class="github" href="{{ repo }}">{{ ui::icon(name="github") }} GitHub <span>★ {{ r.stars }}</span></a>
+<a class="button" href="/download/">Download</a>
+<details class="menu"><summary aria-label="Navigation">{{ ui::icon(name="menu") }}</summary>
+<nav aria-label="Mobile">{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}<a href="{{ repo }}">GitHub ★ {{ r.stars }}</a></nav></details>
+</div></header>
+<main id="main">{% block body %}{% endblock %}</main>
+<footer><div class="wrap">
+<div class="foot">
+<div>{{ ui::brand() }}<p>GPL-3.0 licensed<br>Made with Rust &amp; GPUI</p>
+<select hidden aria-label="Appearance"><option value="">System</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+<div><strong>Product</strong><a href="/download/">Download</a><a href="/linux/">Linux</a><a href="/remote/">Remote</a><a href="/extensions/">Extensions</a></div>
+<div><strong>Resources</strong><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/privacy-first/">Editor privacy</a></div>
+<div><strong>Community</strong><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/discussions">Discussions</a><a href="{{ repo }}/issues/new">Report a bug</a></div>
+<div><strong>Website</strong><a href="/legal/privacy/">Privacy</a><a href="/legal/imprint/">Imprint</a></div>
+</div>
+<small>{% for agent in agents %}{{ agent.name }}{% if not loop.last %}, {% endif %}{% endfor %} are trademarks of their respective owners. CresoEdit is an independent open-source project.</small>
+</div></footer>
+<script>{% include "site.js.html" %}</script>
+</body></html>

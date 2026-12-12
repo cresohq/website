@@ -1,0 +1,26 @@
+[
+  [
+    "Is CresoEdit free?",
+    "Yes. CresoEdit is free software under the GPL-3.0."
+  ],
+  [
+    "Do I need another AI subscription?",
+    "No. CresoEdit uses the agent CLIs and accounts you already have. Your provider’s usage limits still apply."
+  ],
+  [
+    "Does CresoEdit collect data?",
+    "The editor has no telemetry or analytics. The editor privacy page lists every network connection."
+  ],
+  [
+    "Which systems does it run on?",
+    "macOS 13 or later on Apple Silicon, and Linux with Wayland or X11 on x86_64 and aarch64. Windows is planned."
+  ],
+  [
+    "What does Creso Pilot need?",
+    "A GitHub repository, the GitHub CLI (gh) and at least one agent. Label issues agent:ready and press Play."
+  ],
+  [
+    "Is it a VS Code fork?",
+    "No. CresoEdit is written from scratch in Rust on GPUI."
+  ]
+]

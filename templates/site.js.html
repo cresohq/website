@@ -1,0 +1,43 @@
+const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+let os=root.dataset.os;
+if(os!=='other'){
+  all('.direct').forEach(a=>{
+    a.href=a.dataset[os];
+    a.lastElementChild.textContent=os==='mac'?' for Mac':' for Linux';
+  });
+}
+const selector=one('footer select');
+selector.hidden=false;
+selector.value=root.dataset.theme||'';
+selector.onchange=()=>{
+  root.dataset.theme=selector.value;
+  try {if(selector.value)localStorage.appearance=selector.value;else localStorage.removeItem('appearance')} catch {}
+};
+if(navigator.clipboard)all('.copy').forEach(b=>{
+  b.hidden=false;
+  b.onclick=async()=>{
+    let code=b.previousElementSibling;
+    try{await navigator.clipboard.writeText(code.textContent);b.dataset.result='Copied'}
+    catch{getSelection().selectAllChildren(code);b.dataset.result='Select & copy'}
+    setTimeout(()=>delete b.dataset.result,2000);
+  }
+});
+const video=one('video'),control=one('.play');
+if(video){
+  let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  control.hidden=false;
+  const sync=()=>{
+    control.dataset.playing=!video.paused;
+    control.setAttribute('aria-label',video.paused?'Play tour':'Pause tour');
+  };
+  video.onplay=video.onpause=sync;
+  sync();
+  function play(){
+    if(!video.src)video.src=video.canPlayType('video/webm; codecs="av01.0.08M.08"')?'/media/tour.webm':'/media/tour.mp4';
+    video.play().catch(sync);
+  }
+  control.onclick=()=>{auto=video.paused;if(auto)play();else video.pause()};
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)video.pause();else if(auto)play();
+  }).observe(video);
+}

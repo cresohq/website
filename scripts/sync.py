@@ -1,0 +1,225 @@
+"""Translate the app's public release, documentation and themes into Zola content."""
+import json
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+app = Path(sys.argv[1])
+repo = "https://github.com/cresohq/cresoedit"
+readme = (app / "README.md").read_text()
+if Path.cwd() != Path(__file__).resolve().parents[1]:
+    raise SystemExit("Run from the website root")
+content = Path("content")
+if content.exists():
+    shutil.rmtree(content)
+content.mkdir()
+Path("static/og").mkdir(parents=True, exist_ok=True)
+
+
+def save(path, data):
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def cache(key):
+    return json.loads(Path(f".cache/{key}.json").read_text())
+
+
+release = cache("latest")
+tag = release["tag_name"]
+v = tag.removeprefix("v")
+assets = {a["name"]: a for a in release["assets"]}
+
+
+def package(label, name, checksum=True):
+    asset = assets[name]
+    return dict(name=name, label=label, url=asset["browser_download_url"],
+                size=f"{asset['size']/1e6:.1f} MB",
+                checksum=assets[name + ".sha256"]["browser_download_url"] if checksum else "")
+
+
+linux = []
+for arch, deb in [("x86_64", "amd64"), ("aarch64", "arm64")]:
+    linux.append(dict(arch=arch, packages=[
+        package("AppImage", f"CresoEdit-{v}-{arch}.AppImage"),
+        package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb"),
+        package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz")
+    ]))
+save("data/release.json", dict(tag=tag, date=release["published_at"][:10],
+     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", False), linux=linux,
+     stars=cache("repo")["stargazers_count"]))
+
+themes = []
+for path in sorted((app / "crates/creso-ui/themes").glob("*.json")):
+    theme = json.loads(path.read_text())["themes"][0]
+    colors = theme["colors"]
+    slug = path.stem.removeprefix("creso-")
+    key = {"espresso": "warm", "neon-noir": "purple", "matcha-light": "mint",
+           "carbon-hc": "carbon-high-contrast"}.get(slug, slug)
+    shot = f"/media/theme-{key}.webp"
+    matte = slug in {"linen", "mist", "sage", "dusk-rose", "e-ink", "sand"}
+    themes.append(dict(name=theme["name"].removeprefix("Creso "), mode=theme["mode"],
+                       matte=matte, contrast=slug.endswith("-hc"),
+                       shot=shot if Path("static" + shot).exists() else "",
+                       bg=colors["background"], fg=colors["foreground"],
+                       accent=colors["primary.background"]))
+save("data/themes.json", themes)
+
+
+def section(name, level="##"):
+    return readme.split(f"\n{level} {name}\n", 1)[1].split(f"\n{level} ", 1)[0].strip()
+
+
+def rewrite(md, folder=""):
+    def link(match):
+        target = match[1]
+        absolute = posixpath.normpath(posixpath.join(folder, target))
+        routes = {"docs/creso-pilot.md": "/docs/pilot/", "docs/performance.md": "/docs/performance/",
+                  "docs/remote-companion.md": "/docs/remote/", "docs/linux-port.md": "/docs/linux/",
+                  "extensions/README.md": "/docs/extensions/", "CHANGELOG.md": "/changelog/",
+                  "CHANGELOG.md#140": "/changelog/#1-4-0"}
+        if absolute.startswith("docs/media/"):
+            return "](" + absolute[4:].replace(".png", ".webp") + ")"
+        return "](" + routes.get(absolute, repo + "/blob/main/" + absolute) + ")"
+
+    md = re.sub(r"\]\((?!https?://|/|#)([^)]+)\)", link, md)
+    md = md.replace('src="docs/media/linux/editor.png"', 'src="/media/linux/editor.webp"')
+    return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
+
+
+def og(key, title):
+    out = f"static/og/{key}.png"
+    lines = "\n".join(textwrap.wrap(title, 30))
+    subprocess.run([shutil.which("magick") or "convert", "static/dusk.webp", "-resize", "1200x630^", "-gravity",
+                    "center", "-extent", "1200x630", "-fill", "#06061980", "-colorize", "60",
+                    "static/media/apple.png", "-gravity", "north", "-geometry", "+0+48", "-composite",
+                    "-font", "Liberation-Sans-Bold", "-pointsize", "55", "-fill", "white",
+                    "-annotate", "+0+245", lines, "-pointsize", "33", "-annotate", "+0+515",
+                    "CresoEdit", "-colors", "256", out], check=True)
+
+
+docs = []
+
+
+def page(path, title, description, body="", **extra):
+    key = path.replace("/", "-")
+    dest = content / ("docs/_index.md" if path == "docs" else path + ".md")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    og(key, title)
+    if path.startswith("docs/"):
+        docs.append(dict(title=title, path=f"/{path}/"))
+    front = dict(title=title, description=description, in_search_index=path.startswith("docs"))
+    if path == "docs":
+        front["template"] = "page.html"
+    if "date" in extra:
+        front["date"] = extra.pop("date")
+    meta = {**front, "[extra]": None, "key": key, **extra}
+    lines = [k if val is None else k + " = " + json.dumps(val, ensure_ascii=False)
+             for k, val in meta.items()]
+    if path in ("docs/shortcuts", "features"):
+        body = re.sub(r"`([⌘⌥⇧][^`]*|F12)`", r"<kbd>\1</kbd>", body)
+    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + body + "\n")
+
+
+def feed_section(path, title):
+    folder = content / path
+    folder.mkdir()
+    (folder / "_index.md").write_text(f'''+++
+title = "{title}"
+generate_feeds = true
+sort_by = "date"
+in_search_index = false
++++''')
+
+
+(content / "_index.md").write_text("+++\n+++\n")
+og("home", "Native editing on Mac and Linux. Your choice of coding agent.")
+page("download", "Download CresoEdit", "For Apple Silicon Macs running macOS 13 or later and Linux on x86_64 or aarch64.",
+     Path("copy/install.md").read_text())
+for slug, title, intro, name in [
+    ("pilot", "Creso Pilot", "Turn GitHub issues into pull requests with your choice of coding agent.", "Creso Pilot"),
+    ("linux", "CresoEdit on Linux", "A native workspace for Wayland and X11 on Intel, AMD and ARM.", "Linux"),
+    ("features", "Inside the editor", "Jump to a definition, run tests and stage your changes in one workspace.", "Editor"),
+    ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
+    ("performance", "How fast is CresoEdit?", "Startup, memory and CPU budgets, with a way to reproduce each measurement.", "Performance"),
+    ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
+    ("remote", "Remote Companion", "Follow your agents, approve plans and check Git from your phone.", "Remote Companion"),
+]:
+    body = rewrite(section(name, "###" if name == "Linux" else "##"))
+    if slug == "features":
+        body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
+        body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
+    if slug == "linux":
+        body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
+    if slug == "remote":
+        body += "\n\n![Desktop Companion](/media/remote-desktop.webp)"
+    if slug == "pilot":
+        body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
+    if slug == "extensions":
+        body += f"\n\n[Browse the catalog]({repo}-addons)"
+    if slug == "performance":
+        body += "\n\n" + Path("copy/benchmark.md").read_text()
+    page(slug, title, intro, body)
+
+custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))
+page("themes", f"{len(themes)} built-in themes", "Preview a palette with ⌘⇧K. The editor and terminal switch together.", custom)
+agents = []
+aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",
+           "xAI Grok Build": "Grok", "GitHub Copilot": "GitHub Copilot"}
+supported = section("Supported agents", "###").split("\n## ")[0]
+for row in supported.split("| --- | --- | :---: | --- |")[1].strip().split("\n\n")[0].splitlines():
+    provider, cli, profiles, notes = [part.strip() for part in row.strip("|").split("|")]
+    name = aliases.get(provider, provider)
+    slug = name.lower().replace("github ", "").replace(" ", "-")
+    agents.append(dict(name=name, slug=slug))
+    supported = supported.replace("| " + provider + " |", f"| [{provider}](/agents/{slug}/) |")
+    profile = {"✓": "Use isolated profiles to switch accounts from the chat header.",
+               "": "Account switching is managed through the provider CLI.",
+               "via browser sign-in": "Use browser sign-in to change accounts."}[profiles]
+    body = Path("copy/agent.md").read_text().format(**locals())
+    page(f"agents/{slug}", f"{name}, with a real editor around it",
+         f"Set up {provider} in CresoEdit on Mac or Linux and start a chat beside your code.", body,
+         seo=f"Use {name} on Mac and Linux")
+save("data/agents.json", agents)
+page("agents", "Coding agents", "Keep your accounts and switch providers without losing your place.",
+     rewrite(section("Agents").split("### Supported agents")[0]) + "\n## Supported agents\n" + supported +
+     "\n\n![Agent chat on Linux](/media/linux/agent-chat.webp)")
+page("docs", "Documentation", "From your first project to a custom extension.", Path("copy/start.md").read_text())
+page("docs/agents", "Set up an agent", "Install a CLI and connect your account.", supported)
+for slug, title, source, intro in [
+    ("pilot", "Creso Pilot", "docs/creso-pilot.md", "Configure the queue, fallback providers and pull request review."),
+    ("remote", "Remote Companion", "docs/remote-companion.md", "Pair a phone or install the Companion as a web app."),
+    ("linux", "Linux port", "docs/linux-port.md", "Platform differences and Linux development notes."),
+    ("performance", "Measuring performance", "docs/performance.md", "Reproduce the benchmark and render counts."),
+    ("extensions", "Build extensions", "extensions/README.md", "Package commands and document providers for CresoEdit."),
+]:
+    page("docs/" + slug, title, intro, rewrite((app / source).read_text().split("\n", 1)[1], source.split("/")[0]))
+page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
+page("docs/shortcuts", "Keyboard shortcuts", "Default bindings, Linux shortcuts and Emacs presets.", section("Keyboard shortcuts"))
+page("docs/build-from-source", "Build from source", "Compile the editor on a Mac or Linux workstation.",
+     section("Build from source") + f"\n\n[Contributing]({repo}#contributing)")
+save("data/docs.json", docs)
+for slug, title in [("imprint", "Imprint · Impressum"), ("privacy", "Privacy · Datenschutz")]:
+    page("legal/" + slug, title, "CresoEdit website · " + title, Path("copy/" + slug + ".md").read_text())
+
+feed_section("blog", "Blog")
+for post in sorted(Path("posts").glob("*.md")):
+    date, title, summary, body = post.read_text().split("\n", 3)
+    page("blog/" + post.stem, title, summary, body, date=date)
+feed_section("changelog", "Changelog")
+dates = {r["tag_name"].lstrip("v"): r["published_at"] for r in cache("history") if r["published_at"]}
+dates[v] = release["published_at"]
+entries = re.split(r"^## (\d+\.\d+\.\d+)\s*$", (app / "CHANGELOG.md").read_text(), flags=re.M)
+if v not in entries:
+    raise ValueError(f"No changelog for {v}")
+for version, changes in zip(entries[1::2], entries[2::2]):
+    if tuple(map(int, version.split("."))) > tuple(map(int, v.split("."))):
+        continue
+    path = content / "changelog" / (version.replace(".", "-") + ".md")
+    date = "date = " + dates[version] if version in dates else ""
+    path.write_text(f'+++\ntitle = "{version}"\n{date}\nin_search_index = false\n+++\n' + rewrite(changes))
+og("changelog", "Changelog")
+og("blog", "Engineering notes")

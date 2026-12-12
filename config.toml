@@ -1,0 +1,15 @@
+base_url = "https://cresoedit.dev"
+title = "CresoEdit"
+compile_sass = false
+build_search_index = true
+minify_html = true
+
+[search]
+index_format = "elasticlunr_json"
+
+[markdown]
+insert_anchor_links = "none"
+
+[extra]
+repo = "https://github.com/cresohq/cresoedit"
+brew = "brew install --cask cresohq/tap/cresoedit"
