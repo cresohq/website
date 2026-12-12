@@ -1,11 +1,17 @@
 {% extends "base.html" %}
 {% block body %}
 <div class="wrap interior"><article>
+{% if key=="blog" %}
+<div class="blog-heading"><h1>{{ section.title }}</h1><a href="atom.xml">Subscribe via Atom</a></div>
+{% else %}
 <a class="label" href="atom.xml">Subscribe via Atom</a><h1>{{ section.title }}</h1>
+{% endif %}
 {% for p in section.pages %}
-{% if key=="blog" %}<section class="entry"><small>{{ p.date | date(format="%B %d, %Y") }}</small>
-<h2><a href="{{ p.path }}">{{ p.title }}</a></h2><p>{{ p.description }}</p>
-</section>
+{% if key=="blog" %}<a class="entry" href="{{ p.path }}">
+<div class="post-meta"><time datetime="{{ p.date }}">{{ p.date | date(format="%b %d, %Y") }}</time> <span>{{ p.reading_time }} min read</span></div>
+<div><h2>{{ p.title }}</h2><p>{{ p.description }}</p></div>
+<span aria-hidden="true">→</span>
+</a>
 {% else %}
 {% set prefix=' id="' ~ p.slug ~ '-' %}
 <details class="release" id="{{ p.slug }}" {% if loop.first %}open{% endif %}>

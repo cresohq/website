@@ -54,16 +54,30 @@ save("data/release.json", dict(tag=tag, date=release["published_at"][:10],
      stars=cache("repo")["stargazers_count"]))
 
 themes = []
+icons = []
+icon_sources = {p.name: p for folder in (Path("assets/icons"), app / "crates/creso-ui/assets/app-icons")
+                for p in folder.glob("*.webp")}
+icon_out = Path("static/media/icons")
+icon_out.mkdir(parents=True, exist_ok=True)
 for path in sorted((app / "crates/creso-ui/themes").glob("*.json")):
     theme = json.loads(path.read_text())["themes"][0]
     colors = theme["colors"]
     slug = path.stem.removeprefix("creso-")
+    icon = icon_sources.get(path.stem + ".webp")
+    if icon:
+        icons.append(dict(name=theme["name"].removeprefix("Creso "), file=icon.name))
     matte = slug in {"linen", "mist", "sage", "dusk-rose", "e-ink", "sand"}
     themes.append(dict(name=theme["name"].removeprefix("Creso "), mode=theme["mode"],
                        matte=matte, contrast=slug.endswith("-hc"),
                        bg=colors["background"], fg=colors["foreground"],
                        accent=colors["primary.background"]))
 save("data/themes.json", themes)
+icons.sort(key=lambda icon: icon["file"] != "creso-sand.webp")
+if "legacy.webp" in icon_sources:
+    icons.append(dict(name="Legacy", file="legacy.webp"))
+for icon in icons:
+    shutil.copyfile(icon_sources[icon["file"]], icon_out / icon["file"])
+save("data/icons.json", icons)
 
 
 def section(name, level="##"):
@@ -108,7 +122,7 @@ def og(key, title):
     lines = "\n".join(textwrap.wrap(title, 30))
     subprocess.run([shutil.which("magick") or "convert", "static/dusk.webp", "-resize", "1200x630^", "-gravity",
                     "center", "-extent", "1200x630", "-fill", "#06061980", "-colorize", "60",
-                    "static/media/apple.png", "-gravity", "north", "-geometry", "+0+48", "-composite",
+                    "static/media/impasto-apple.png", "-gravity", "north", "-geometry", "+0+48", "-composite",
                     "-font", "Liberation-Sans-Bold", "-pointsize", "55", "-fill", "white",
                     "-annotate", "+0+245", lines, "-pointsize", "33", "-annotate", "+0+515",
                     "CresoEdit", "-colors", "256", out], check=True)

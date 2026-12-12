@@ -9,3 +9,16 @@
 <h2>{{ theme.name }}<i></i></h2>
 <button hidden data-apply="{% if theme.name=="Linen" %}light{% else %}{{ theme.name | slugify }}{% endif %}" aria-label="Use {{ theme.name }} on this website">Use on website</button>
 </div>{% endfor %}</div></fieldset>
+{% if icons %}
+<section id="app-icons" aria-labelledby="icons-title">
+<h2 id="icons-title">App icons</h2>
+<div class="icon-grid">
+{% for icon in icons %}
+<a href="/media/icons/{{ icon.file }}" aria-label="Enlarge {{ icon.name }} app icon">
+<img src="/media/icons/{{ icon.file }}" width="128" height="128" loading="lazy" alt="{{ icon.name }} app icon">
+{{ icon.name }}
+</a>
+{% endfor %}
+</div>
+</section>
+{% endif %}

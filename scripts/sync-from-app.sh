@@ -21,6 +21,6 @@ cp "$app"/docs/media/*.webp static/media/
 for png in "$app"/docs/media/linux/*.png; do
   "$im" "$png" -resize '1800x>' -quality 88 "static/media/linux/$(basename "$png" .png).webp"
 done
-"$im" static/media/cresoedit.webp -resize 180 static/media/apple.png
-"$im" static/media/cresoedit.webp -resize 48 static/media/icon.png
+"$im" assets/impasto.png -resize 96 static/media/impasto.png
+"$im" assets/impasto.png -resize 180 static/media/impasto-apple.png
 python3 scripts/sync.py "$app"

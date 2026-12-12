@@ -2,6 +2,7 @@
 {% set r=load_data(path="data/release.json") %}
 {% set agents=load_data(path="data/agents.json") %}
 {% set themes=load_data(path="data/themes.json") %}
+{% set icons=load_data(path="data/icons.json") %}
 {% set faq=load_data(path="copy/faq.json") %}
 {% set repo=config.extra.repo %}
 {% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Changelog","Blog"] %}
@@ -28,7 +29,7 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ desc }}">
 <link rel="canonical" href="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
-<link rel="icon" href="/media/icon.png"><link rel="apple-touch-icon" href="/media/apple.png">
+<link rel="icon" href="/media/impasto.png"><link rel="apple-touch-icon" href="/media/impasto-apple.png">
 <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
 <meta property="og:image" content="{{ config.base_url }}/og/{{ key }}.png"><meta property="og:type" content="website">
 <meta property="og:url" content="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
