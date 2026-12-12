@@ -24,4 +24,3 @@ done
 "$im" static/media/cresoedit.webp -resize 180 static/media/apple.png
 "$im" static/media/cresoedit.webp -resize 48 static/media/icon.png
 python3 scripts/sync.py "$app"
-bash scripts/tour.sh

@@ -69,7 +69,7 @@ async function desktop(p) {
   assert(links[0].endsWith('x86_64.AppImage') && links[1].endsWith('aarch64.AppImage'));
   await p.locator('.play').click();
   await p.waitForFunction(() => document.querySelector('video').currentTime > .1);
-  assert(await p.locator('video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('?v='+v.dataset.version)));
+  assert(await p.locator('video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('/captures/espresso/tour.')));
   await p.locator('.play').click();
   await visit(p,'/download/');
   await p.locator('header .button').focus();
@@ -99,11 +99,19 @@ async function desktop(p) {
   assert.equal(await appearance.innerText(),'Forest');
   await visit(p,'/');
   assert.equal(await p.locator('html').getAttribute('data-theme'),'forest');
-  assert.equal(await p.locator('.palette img').getAttribute('src'),'/media/theme-forest.webp');
+  assert.equal(await p.locator('.palette img').getAttribute('src'),'/captures/forest/workspace.webp');
+  assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
+  assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/creso-pilot.webp');
+  assert.equal(await p.locator('.visual img[src^="/media/remote-mobile-"]').count(),2);
   await appearance.click();
   await p.getByRole('button',{name:'System',exact:true}).click();
   assert.equal(await p.locator('html').getAttribute('data-theme'),'');
-  assert.equal(await p.locator('.palette img').evaluate(img=>new URL(img.src).pathname),'/media/themes-overview.webp');
+  assert.equal(await p.locator('.palette img').getAttribute('src'),'/captures/espresso/workspace.webp');
+  await p.emulateMedia({colorScheme:'light'});
+  await p.waitForFunction(()=>document.querySelector('video').poster.endsWith('/sand/poster.webp'));
+  await visit(p,'/linux/');
+  await p.locator('.prose img').first().click();
+  assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/linux/editor.webp')));
 }
 
 (async()=>{

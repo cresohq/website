@@ -58,13 +58,9 @@ for path in sorted((app / "crates/creso-ui/themes").glob("*.json")):
     theme = json.loads(path.read_text())["themes"][0]
     colors = theme["colors"]
     slug = path.stem.removeprefix("creso-")
-    key = {"espresso": "warm", "neon-noir": "purple", "matcha-light": "mint",
-           "carbon-hc": "carbon-high-contrast"}.get(slug, slug)
-    shot = f"/media/theme-{key}.webp"
     matte = slug in {"linen", "mist", "sage", "dusk-rose", "e-ink", "sand"}
     themes.append(dict(name=theme["name"].removeprefix("Creso "), mode=theme["mode"],
                        matte=matte, contrast=slug.endswith("-hc"),
-                       shot=shot if Path("static" + shot).exists() else "",
                        bg=colors["background"], fg=colors["foreground"],
                        accent=colors["primary.background"]))
 save("data/themes.json", themes)
@@ -119,6 +115,31 @@ def og(key, title):
 
 
 docs = []
+scenes = {
+    "agents": "A full-window agent chat explaining Pilot retry timing",
+    "workspace": "Pilot retry code with an agent chat and the project tree",
+    "creso-pilot": "Pilot with three sample issues in the queue",
+    "pull-requests": "Sample pull requests with review and check status",
+    "git-branch-switcher": "Git branch search and local branches",
+    "language-extensions": "Rust in the Extensions sidebar",
+    "remote-desktop": "Remote Companion settings on desktop",
+    "linux/editor": "CresoEdit on Linux with a Rust file and the project tree",
+    "linux/agent-chat": "Agent chat alongside the Rust editor on Linux",
+    "linux/git": "Git changes and an inline diff on Linux",
+    "linux/themes": "Appearance settings on Linux",
+}
+
+
+def desktop_shots(body):
+    for scene, alt in scenes.items():
+        src = f"/media/{scene}.webp"
+        if src not in body:
+            continue
+        url = f"/captures/espresso/{scene}.webp"
+        body = re.sub(r"!\[[^\]]*\]\(" + re.escape(src) + r"\)", f"![{alt}]({url})", body)
+        body = re.sub(r'<img [^>]*src="' + re.escape(src) + r'"[^>]*>',
+                      f'<img src="{url}" width="800" alt="{alt}">', body)
+    return body
 
 
 def page(path, title, description, body="", **extra):
@@ -140,7 +161,7 @@ def page(path, title, description, body="", **extra):
              for k, val in meta.items()]
     if path in ("docs/shortcuts", "features"):
         body = re.sub(r"`([⌘⌥⇧][^`]*|F12)`", r"<kbd>\1</kbd>", body)
-    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + body + "\n")
+    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + desktop_shots(body) + "\n")
 
 
 def feed_section(path, title):
