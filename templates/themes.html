@@ -3,10 +3,9 @@
 {% for name in ["All","Dark","Light","Matte","High contrast"] %}<label><input name="filter" type="radio" value="{{ loop.index }}" {% if loop.first %}checked{% endif %}>{{ name }}</label>{% endfor %}
 <div class="themes">{% for theme in themes %}
 <div class="swatch {{ theme.mode }} {% if theme.matte %}matte{% endif %} {% if theme.contrast %}contrast{% endif %}" style="--back:{{ theme.bg }};--ink:{{ theme.fg }};--accent:{{ theme.accent }}">
-{% if theme.shot %}{% set thumbnail=resize_image(path="static" ~ theme.shot, width=680, op="fit_width",format="webp",quality=84) %}<a href="{{ theme.shot }}"><img {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{{ thumbnail.url | replace(from=config.base_url,to='') }}" width="1586" height="684" alt="View full {{ theme.name }} screenshot"></a>
-{% else %}<pre><span>fn</span> main() {
-    <span>println!</span>("Hello");
-}</pre>{% endif %}
+{% set slug=theme.name | slugify %}
+{% set shot="/captures/" ~ slug ~ "/workspace.webp" %}
+{% set thumbnail=resize_image(path="static" ~ shot, width=680, op="fit_width",format="webp",quality=84) %}<a href="{{ shot }}"><img {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{{ thumbnail.url | replace(from=config.base_url,to='') }}" width="1440" height="810" alt="View full {{ theme.name }} screenshot"></a>
 <h2>{{ theme.name }}<i></i></h2>
 <button hidden data-apply="{% if theme.name=="Sand" %}light{% else %}{{ theme.name | slugify }}{% endif %}" aria-label="Use {{ theme.name }} on this website">Use on website</button>
 </div>{% endfor %}</div></fieldset>

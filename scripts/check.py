@@ -73,7 +73,15 @@ assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
            for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]])
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
-assert sum((root / p).stat().st_size for p in ["demo.mp4", "media/tour.webm"]) <= 3000000
+for theme in json.loads(Path("data/themes.json").read_text()):
+    slug = theme["name"].lower().replace(" ", "-")
+    folder = root / "captures" / slug
+    for scene in ("workspace", "agents", "creso-pilot", "pull-requests", "git-branch-switcher",
+                  "language-extensions", "remote-desktop", "linux/editor", "linux/agent-chat",
+                  "linux/git", "linux/themes", "poster"):
+        assert (folder / f"{scene}.webp").stat().st_size > 0, (slug, scene)
+    videos = [(folder / f"tour.{ext}").stat().st_size for ext in ("mp4", "webm")]
+    assert min(videos) > 0 and sum(videos) <= 3000000, slug
 assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
 assert {"linux", "mac"} <= ids[root / "download/index.html"]
 assert all("/docs/" in url or url == base for url in
