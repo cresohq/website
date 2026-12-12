@@ -1,7 +1,17 @@
-## Website operator
+## Impressum
 
-This preview is awaiting the operator’s name, postal address and contact email. For project questions, use [GitHub Discussions](https://github.com/cresohq/cresoedit/discussions).
+CresoHQ
 
-## Anbieter
+E-Mail: [hello@creso.dev](mailto:hello@creso.dev)
 
-Diese Vorschau enthält noch keine Angaben zu Name, Anschrift und E-Mail-Adresse des Anbieters. Fragen zum Projekt sind über [GitHub Discussions](https://github.com/cresohq/cresoedit/discussions) möglich.
+CresoEdit ist ein privates, nicht kommerzielles Open-Source-Projekt. Fragen zum Projekt und Fehlerberichte bitte über [GitHub Discussions](https://github.com/cresohq/cresoedit/discussions) bzw. [GitHub Issues](https://github.com/cresohq/cresoedit/issues).
+
+Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+
+## Imprint
+
+CresoHQ
+
+Email: [hello@creso.dev](mailto:hello@creso.dev)
+
+CresoEdit is a private, non-commercial open-source project. For questions and bug reports, use [GitHub Discussions](https://github.com/cresohq/cresoedit/discussions) or [GitHub Issues](https://github.com/cresohq/cresoedit/issues). The German version above is the legally binding one.
