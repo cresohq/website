@@ -158,6 +158,9 @@ async function desktop(p) {
     });
     await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
       await visit(p,'/download/');
+      assert.ok(await p.locator('#requirements').evaluate(heading =>
+        heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top
+      ), 'Download requirements must appear below their heading');
       assert.equal(await p.locator('.platforms a[href*="/releases/download/"]:visible').count(),13);
     });
     assert.deepEqual(failures,[]);

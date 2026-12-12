@@ -16,7 +16,7 @@
 <h1>{{ page.title }}</h1><p class="lead">{{ page.description }}</p>
 {% if key=="download" %}{% include "download.html" %}{% elif key=="themes" %}{% include "themes.html" %}{% endif %}
 <div class="prose page-{{ key }}">{{ page.content | safe }}</div>
-{% if not docs and not key is starting_with("legal") and key!="download" %}<div class="page-download"><a class="button" href="/download/">{{ ui::icon(name="download") }} Download CresoEdit</a></div>{% endif %}
+{% if not docs and not key is starting_with("legal") and key!="download" %}<div class="download-cta"><a class="button" href="/download/">{{ ui::icon(name="download") }} Download CresoEdit</a></div>{% endif %}
 </article>
 </div>
 {% endblock %}
