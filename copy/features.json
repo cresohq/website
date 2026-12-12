@@ -17,14 +17,14 @@
     "agents",
     "Agents",
     "Chat beside your code, or give the agent the whole window.",
-    "Open the dock with ⌘L or press ⌘I for the full workspace. Changed files shows every edit and a running count of added and removed lines.",
+    "Open the dock with ⌘L (Ctrl+L on Linux) or press ⌘I (Ctrl+I) for the full workspace. Changed files shows every edit and a running count of added and removed lines.",
     "agents"
   ],
   [
     "features",
     "Source control",
     "Git without leaving the editor.",
-    "Switch branches with ⌘⇧B, stage, commit, sync and publish. Read inline blame or let your agent write the commit message.",
+    "Switch branches with ⌘⇧B (Ctrl+Shift+B on Linux), stage, commit, sync and publish. Read inline blame or let your agent write the commit message.",
     "git-branch-switcher"
   ],
   [

@@ -2,13 +2,13 @@
 
 1. Open **Settings → Agents**. Find **{provider}** and install or enable its CLI ({cli}).
 2. Connect your provider account if required. {notes}
-3. Return to your project, press `⌘L` and pick **{name}** in the chat header. On Linux use Ctrl or Super in place of ⌘.
+3. Return to your project, press `⌘L` (`Ctrl+L` on Linux) and pick **{name}** in the chat header.
 
 {profile} Available models and permissions depend on {provider}.
 
 ## Work with {name}
 
-Select a function and press `⌘⇧L` to send it to the agent. Ask for a test case, then open **Changed files** to inspect the diff or undo the edits for that message. For a longer session, press `⌘I` to expand the chat.
+Select a function and press `⌘⇧L` (`Ctrl+Shift+L` on Linux) to send it to the agent. Ask for a test case, then open **Changed files** to inspect the diff or undo the edits for that message. For a longer session, press `⌘I` (`Ctrl+I`) to expand the chat.
 
 ![The agent workspace and provider selector](/media/agents.webp)
 
