@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 root = Path("public")
-base = "https://cresoedit.dev/"
+base = "https://edit.creso.dev/"
 scripts = set()
 errors = []
 links = []

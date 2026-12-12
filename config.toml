@@ -1,4 +1,4 @@
-base_url = "https://cresoedit.dev"
+base_url = "https://edit.creso.dev"
 title = "CresoEdit"
 compile_sass = false
 build_search_index = true
