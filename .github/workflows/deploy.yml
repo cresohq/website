@@ -8,13 +8,48 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * *'
+    # Release check: rebuilds only once a new app release has all its packages.
+    - cron: '*/20 * * * *'
 permissions:
   contents: read
-concurrency:
-  group: website-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
+  release-check:
+    if: github.event_name == 'schedule' && github.event.schedule == '*/20 * * * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      rebuild: ${{ steps.check.outputs.rebuild }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/cresohq/cresoedit/releases/latest --jq .tag_name)
+          v=${tag#v}
+          names=$(gh api repos/cresohq/cresoedit/releases/latest --jq '.assets[].name')
+          missing=0
+          for name in "CresoEdit-$tag-macOS-arm64.zip" \
+            "CresoEdit-$v-x86_64.AppImage" "CresoEdit-$v-aarch64.AppImage" \
+            "cresoedit_${v}_amd64.deb" "cresoedit_${v}_arm64.deb" \
+            "cresoedit-$v-linux-x86_64.tar.gz" "cresoedit-$v-linux-aarch64.tar.gz"; do
+            grep -qxF "$name" <<<"$names" || { echo "waiting for $name"; missing=1; }
+            case "$name" in *.zip) ;; *) grep -qxF "$name.sha256" <<<"$names" || { echo "waiting for $name.sha256"; missing=1; } ;; esac
+          done
+          live=$(curl -fsS --max-time 20 https://edit.creso.dev/download/ || true)
+          if [ "$missing" = 0 ] && ! grep -qF "$tag" <<<"$live"; then
+            echo "New release $tag is complete and not on the website yet"
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing to do (release $tag, complete: $((1 - missing)))"
+            echo "rebuild=false" >> "$GITHUB_OUTPUT"
+          fi
   build:
+    needs: release-check
+    if: ${{ !cancelled() && (needs.release-check.result == 'skipped' || needs.release-check.outputs.rebuild == 'true') }}
+    concurrency:
+      group: website-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

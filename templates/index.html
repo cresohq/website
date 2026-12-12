@@ -19,7 +19,8 @@
 {{ ui::install(release=r,brew=config.extra.brew) }}
 </div>
 <div class="screen">
-<video muted playsinline loop preload="none" width="1440" height="810" data-version="{{ get_hash(path='static/demo.mp4',sha_type=256) | truncate(length=12,end='') }}" aria-label="Find a Rust function, ask about it in a sample chat and set up Creso Pilot" poster="/demo.webp"></video>
+<video muted playsinline loop preload="none" width="1440" height="810" aria-label="Find a Rust function, ask about it in a sample chat and set up Creso Pilot"></video>
+<noscript><img src="/captures/espresso/poster.webp" alt="CresoEdit showing Pilot retry logic"></noscript>
 <span class="demo-label">Editor tour · Scripted sample chat</span>
 <button hidden class="play">{{ ui::icon(name="play") }}{{ ui::icon(name="pause") }}</button>
 </div>
@@ -39,7 +40,7 @@
 <div>{% for s in load_data(path="copy/stats.json") %}<p><strong>{{ s.0 }}</strong>{{ s.1 }}</p>{% endfor %}</div>
 <a href="/performance/">How we measure</a></section>
 <section class="palette"><h2><a href="/themes/">{{ themes | length }} built-in themes</a></h2><p>From Obsidian to Paper, including matte lights and high contrast. Or make your own with one JSON file.</p>
-{{ ui::picture(file="themes-overview",alt="View twelve built-in themes together") }}</section>
+{{ ui::picture(file="workspace",alt="Editor and agent chat in the selected theme") }}</section>
 <section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 }} {% if loop.index == 3 %}<a href="/privacy-first/">Editor privacy</a>{% endif %}</p></details>{% endfor %}</section>
 <section class="closer"><h2>Try it on your next change.</h2>{{ ui::install(release=r,brew=config.extra.brew) }}
 <p><a href="{{ repo }}">Star on GitHub</a> · <a href="{{ repo }}/discussions">Join the discussion</a></p></section>

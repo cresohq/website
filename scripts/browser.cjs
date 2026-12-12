@@ -82,6 +82,28 @@ async function desktop(p) {
   await visit(p,'/themes/');
   await p.getByText('Matte',{exact:true}).click();
   assert(await p.locator('.swatch:visible').count() > 0);
+  const appearance=p.locator('.appearance summary');
+  await appearance.click();
+  await p.mouse.move(0,0);
+  const light=p.locator('.appearance button[value=light]');
+  assert(await light.isVisible());
+  await light.click();
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'light');
+  await p.reload();
+  assert.equal(await appearance.innerText(),'Light');
+  await appearance.click();
+  await p.keyboard.press('Escape');
+  assert(await light.isHidden());
+  await p.getByText('All',{exact:true}).click();
+  await p.locator('[data-apply="forest"]').click();
+  assert.equal(await appearance.innerText(),'Forest');
+  await visit(p,'/');
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'forest');
+  assert.equal(await p.locator('.palette img').getAttribute('src'),'/media/theme-forest.webp');
+  await appearance.click();
+  await p.getByRole('button',{name:'System',exact:true}).click();
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'');
+  assert.equal(await p.locator('.palette img').evaluate(img=>new URL(img.src).pathname),'/media/themes-overview.webp');
 }
 
 (async()=>{

@@ -26,7 +26,7 @@ The browser checks use the same local server. Run `node scripts/browser.cjs` wit
 
 ## Deployment
 
-The workflow builds on main, pull requests, manual runs, a daily schedule and the `app-release` repository dispatch event. Without a dispatch sender the daily build picks up new app releases. The site uses the versioned release assets directly.
+The workflow builds on main, pull requests, manual runs, a daily schedule and the `app-release` repository dispatch event. Every 20 minutes a release check rebuilds the site once a new app release has all its packages and checksums and the live download page does not show it yet. The site uses the versioned release assets directly.
 
 Public deployment starts disabled. Confirm the production URL in `config.toml` and complete and review both legal pages. The first main build creates the Cloudflare Pages direct-upload project `cresoedit` with production branch `main` if it is missing. Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then set the Actions variable `PAGES_ENABLED` to `true`. Dispatch the workflow. Same-repository pull requests use preview branches. Configure custom domains, redirects and search engine verification after DNS is available. The site ships without an analytics beacon.
 

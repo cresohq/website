@@ -1,23 +1,31 @@
 2026-12-10
-Porting a GPUI editor to Linux
-What happens when the same keyboard shortcut belongs to both the editor and the desktop?
+Who gets Super+I on Linux?
+Porting a GPUI editor to Linux meant sharing keyboard shortcuts with the desktop.
 
-![A Rust workspace running under Wayland](/media/linux/editor.webp)
+![CresoEdit on Linux with its own title bar, a Rust file, the integrated terminal and the Files sidebar](/media/linux/editor.webp)
 
-Press Super+I on a KDE desktop and you might open System Settings. Press the equivalent shortcut on a Mac in CresoEdit and you get the agent workspace. That collision captures one of the harder parts of porting a native editor. The key event may never reach the window.
+On a Mac, Cmd+I opens CresoEdit’s AI workspace. On KDE Plasma 6, Super+I opens System Settings, and CresoEdit never hears about it. That collision captures one of the harder parts of porting a native editor. The key event may never reach the window.
 
-## One binding, two layouts
+Most of the port was straightforward by comparison. [Issue #84](https://github.com/cresohq/cresoedit/issues/84) was opened around midday on December 6. [Pull request #90](https://github.com/cresohq/cresoedit/pull/90) merged that evening with 193 changed files, covering the title bar, launching, the clipboard, XDG folders, updates and packaging. AppImage, `.deb` and `.tar.gz` builds shipped in [2.2.0](/changelog/2-2-0/) the same day. The shortcuts needed more thought.
 
-CresoEdit stores the common shortcuts with a logical modifier called `secondary`. On Linux, onboarding maps it to Ctrl by default. People who switch between a Mac and a Linux desktop can choose Super instead. The setting affects both the keys and the hints printed in menus.
+## One binding, two styles
 
-That still leaves the desktop in charge. Super+L can lock a session, and Super+E can open a file manager. Remapping those bindings globally would affect every other application.
+CresoEdit writes its default shortcuts with a logical modifier called `secondary`. The shortcut style setting, asked for during onboarding, decides what it means. The Linux style, the default, maps it to Ctrl. People who switch between a Mac and a Linux desktop can choose the macOS style, which maps it to Super. Menu hints follow the choice, so they read Ctrl+Shift+P or Super+Shift+P. In the terminal, copy and paste stay on Ctrl+Shift+C and Ctrl+Shift+V so Ctrl+C can still interrupt a program.
+
+## The desktop was there first
+
+The macOS style runs straight into the desktop. Plasma 6 binds Super+L to lock the session, Super+E to open Dolphin and Super+V to show the clipboard. It also claims Super+P, the number keys and the arrows. Those combinations go to the compositor before any window sees them. Remapping them globally would change every other application too.
 
 ## Let the focused window opt in
 
-With the macOS layout selected on Wayland, **Capture desktop shortcuts** asks a supporting compositor to send combinations to the editor while it has focus. This includes Super+Tab, so clicking another window is the easiest way out. Capture starts disabled and is unavailable under X11.
+With the macOS style on Wayland, **Capture desktop shortcuts** asks the compositor to pass key combinations to CresoEdit while its window has focus. It uses the keyboard shortcuts inhibit protocol, which needed a patch to GPUI’s Linux backend. The compositor applies the request only while the window is focused, so the desktop gets its shortcuts back in every other window.
 
-Hardware adds a final wrinkle. Some keyboards with a Windows mode send Alt from the key labeled Cmd. Switching the keyboard to Mac mode fixes the mapping before the event even reaches the compositor.
+Two details shaped the implementation. GNOME asks for permission in a dialog that takes the focus, so CresoEdit keeps its request across focus changes instead of cancelling it and the prompt with it. And while capture is active, Super+Tab goes to the editor too. Clicking another window is the easiest way out, and GNOME also offers Super+Esc. Capture starts disabled. X11 has no equivalent short of grabbing the whole keyboard, so the setting is unavailable there and on compositors without the protocol.
+
+## When the key lies
+
+Hardware adds a final wrinkle. Some keyboards with a Mac and a Windows mode send Alt from the key labeled Cmd while in Windows mode, and no Cmd shortcut works. `libinput debug-events` shows which key actually arrives. Switch the keyboard to its Mac mode, or swap Alt and Super in the desktop settings or with the XKB option `altwin:swap_alt_win`.
 
 ## Where testing helps
 
-The [Linux port notes](/docs/linux/) distinguish checks run on KDE Plasma from behavior still awaiting hands-on testing. If a binding goes missing, include your desktop, display server, keyboard model and shortcut style in a [bug report](https://github.com/cresohq/cresoedit/issues/new). Those details help narrow down which layer saw the key.
+The Ctrl style and switching styles while the app runs have been checked on KDE Plasma. Capture desktop shortcuts is covered by unit tests, but still needs hands-on testing on real compositors. The [Linux port notes](/docs/linux/) list what has been verified and what hasn’t. If a binding goes missing, include your desktop, display server, keyboard model and shortcut style in a [bug report](https://github.com/cresohq/cresoedit/issues/new). Those details help narrow down which layer saw the key.

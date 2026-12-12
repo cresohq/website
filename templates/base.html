@@ -35,6 +35,11 @@
 <meta name="twitter:card" content="summary_large_image">
 {% for feed in ["blog","changelog"] %}<link rel="alternate" type="application/atom+xml" title="{{ feed | capitalize }}" href="/{{ feed }}/atom.xml">{% endfor %}
 <link rel="stylesheet" href="/site.css?v={{ get_hash(path='static/site.css',sha_type=256) | truncate(length=12,end='') }}">
+<style>
+{% for theme in themes %}{% if theme.name != "Sand" %}
+:root[data-theme="{{ theme.name | slugify }}"]{color-scheme:{{ theme.mode }};--bg:{{ theme.bg }};--fg:{{ theme.fg }};--accent:{{ theme.accent }};--mountains:{% if theme.mode=="dark" %}normal;--veil:var(--bg){% else %}multiply;--veil:white{% endif %}}
+{% endif %}{% endfor %}
+</style>
 <script>{% include "platform.js.html" %}</script>
 {% block head %}{% endblock %}
 </head>
@@ -52,7 +57,17 @@
 <footer><div class="wrap">
 <div class="foot">
 <div>{{ ui::brand() }}<p>GPL-3.0 licensed<br>Made with Rust &amp; GPUI</p>
-<select hidden aria-label="Appearance"><option value="">System</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+<details hidden class="appearance">
+<summary></summary>
+<div role="group" aria-label="Appearance">
+<button value="">System</button>
+<button value="dark">Dark</button>
+<button value="light">Light</button>
+{% for theme in themes %}{% if theme.name != "Sand" %}
+<button value="{{ theme.name | slugify }}" style="--chip:{{ theme.accent }}">{{ theme.name }}</button>
+{% endif %}{% endfor %}
+</div>
+</details></div>
 <div><strong>Product</strong><a href="/download/">Download</a><a href="/linux/">Linux</a><a href="/remote/">Remote</a><a href="/extensions/">Extensions</a></div>
 <div><strong>Resources</strong><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/privacy-first/">Editor privacy</a></div>
 <div><strong>Community</strong><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/discussions">Discussions</a><a href="{{ repo }}/issues/new">Report a bug</a></div>
@@ -61,6 +76,7 @@
 <small>{% for agent in agents %}{{ agent.name }}{% if not loop.last %}, {% endif %}{% endfor %} are trademarks of their respective owners. CresoEdit is an independent open-source project.</small>
 </div></footer>
 <script>{% include "site.js.html" %}</script>
+<script defer src="/appearance.js"></script>
 {% if key=="home" or key=="docs" or page %}<script defer src="/viewer.js"></script>{% endif %}
 {% if page %}<script defer src="/tables.js"></script>{% endif %}
 </body></html>

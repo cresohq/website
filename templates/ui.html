@@ -27,7 +27,11 @@
 {% endmacro %}
 
 {% macro picture(file,alt) %}
+{% if file is starting_with("remote-mobile-") %}
 {% set meta=get_image_metadata(path="static/media/" ~ file ~ ".webp") %}
 {% set thumb=resize_image(path="static/media/" ~ file ~ ".webp", width=640, op="fit_width", format="webp",quality=84) %}
 <a href="/media/{{ file }}.webp"><img loading="lazy" src="/media/{{ file }}.webp" srcset="{{ thumb.url | replace(from=config.base_url,to='') }} 640w, /media/{{ file }}.webp {{ meta.width }}w" sizes="(max-width:760px) 94vw, 600px" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}"></a>
+{% else %}
+<a href="/captures/espresso/{{ file }}.webp"><img loading="lazy" src="/captures/espresso/{{ file }}.webp" width="1440" height="810" alt="{{ alt }}"></a>
+{% endif %}
 {% endmacro %}
