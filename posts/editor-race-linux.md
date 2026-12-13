@@ -2,7 +2,7 @@
 Half the RAM of Zed: three editors on one Linux desktop
 CresoEdit, Zed and VS Code launched side by side on the same machine and project: launch time, memory and what is still slow.
 
-<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB"></video>
+<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB at launch and 214, 1,458 and 898 MiB after real work"></video>
 
 Three editors, one desktop, one project. Each one launches into the same Rust file, and a counter tracks its memory for the next 14 seconds. CresoEdit settles at 128 MiB, Zed at 246 MiB and VS Code at 1,228 MiB. Code appears on screen in about the same time in CresoEdit and Zed, and VS Code needs about a second.
 
