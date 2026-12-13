@@ -36,7 +36,7 @@
 {% endfor %}</div></section>
 {% for feature in load_data(path="copy/features.json") %}
 <section class="row"><div><a class="label" href="/{{ feature.0 }}/">{{ feature.1 }}</a><h2>{{ feature.2 }}</h2><p>{{ feature.3 }}</p></div>
-<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="remote-mobile-chat",alt="Live chat on a phone") }}{% endif %}</div></section>
+{% if feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="remote-mobile-chat",alt="Live chat on a phone") }}{% endif %}</div>{% endif %}</section>
 {% endfor %}
 <section class="stats"><h2>Release budgets</h2>
 <div>{% for s in load_data(path="copy/stats.json") %}<p><strong>{{ s.0 }}</strong>{{ s.1 }}</p>{% endfor %}</div>

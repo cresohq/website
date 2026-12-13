@@ -16,6 +16,14 @@
     "macOS 13 or later on Apple Silicon, and Linux with Wayland or X11 on x86_64 and aarch64. Windows is planned."
   ],
   [
+    "Can I work on a remote server?",
+    "Yes. **File → Connect to SSH Host…** opens a folder on any machine you reach with SSH. Your SSH config, keys and agent are used as they are, and terminals, Git and agents run on the host."
+  ],
+  [
+    "Can I extend CresoEdit?",
+    "Yes. Install language packs and extensions such as Creso Tables or Hex Editor under **Extensions**, or [build your own in Rust](/docs/rust-extensions/)."
+  ],
+  [
     "What does Creso Pilot need?",
     "A GitHub repository, the GitHub CLI (gh) and at least one agent. Label issues agent:ready and press Play."
   ],
