@@ -2,7 +2,7 @@
 Half the RAM of Zed: three editors on one Linux desktop
 CresoEdit, Zed and VS Code launched side by side on the same machine and project: launch time, memory and what is still slow.
 
-<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB at launch and 214, 1,458 and 898 MiB after real work"></video>
+<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4?v=launch" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB 14 seconds after launch"></video>
 
 Three editors, one desktop, one project. Each one launches into the same Rust file, and a counter tracks its memory for the next 14 seconds. CresoEdit settles at 128 MiB, Zed at 246 MiB and VS Code at 1,228 MiB. Code appears on screen in about the same time in CresoEdit and Zed, and VS Code needs about a second.
 
@@ -21,7 +21,7 @@ Idle CPU stayed low for both native editors. Measured in separate runs, CresoEdi
 ## How it was measured
 
 - **Machine:** a Linux desktop with an Intel Core Ultra 9 285K and 62 GB of RAM, running Hyprland. The compositor and all three editors drew on the integrated Intel GPU.
-- **Launch:** each editor started three times with a warm cache, and the table shows the median. The clock starts at launch and stops when the file’s code is readable in the window. Both points come from screen captures at about 50 frames per second, recorded on a separate headless output so nothing else drew on it.
+- **Launch:** each editor started three times with a warm cache, and the table shows the run with the median time to readable code. Memory comes from that same run. The clock starts at launch and stops when the file’s code is readable in the window. Both points come from screen captures at about 50 frames per second, recorded on a separate headless output so nothing else drew on it.
 - **Memory:** proportional set size (PSS) of the editor and every process it started, read from `/proc/<pid>/smaps_rollup` 14 seconds after launch. PSS splits shared libraries fairly between processes, so helper processes are neither ignored nor counted twice. GPU memory is not included.
 - **Setup:** dedicated test profiles with first-run screens dismissed. Zed ran without language servers, and VS Code ran without extensions. This compares the editors themselves, not a fully configured setup, where all three would use more.
 
@@ -31,12 +31,14 @@ A launch shows the baseline. To see whether the gap survives actual use, each ed
 
 | Step | CresoEdit | Zed | VS Code |
 | --- | ---: | ---: | ---: |
-| Project and 10 files open | 176 MiB | 275 MiB | 1,029 MiB |
-| After the terminal run | 207 MiB | 307 MiB | 908 MiB |
-| After the project search | 214 MiB | 1,458 MiB | 898 MiB |
-| Idle one minute later | 214 MiB | 1,458 MiB | 900 MiB |
+| Project and 10 files open | 165 MiB | 275 MiB | 1,029 MiB |
+| After the terminal run | 196 MiB | 307 MiB | 908 MiB |
+| After the project search | 203 MiB | 1,458 MiB | 898 MiB |
+| Idle one minute later | 203 MiB | 1,458 MiB | 900 MiB |
 
-With a real project open, CresoEdit uses about two thirds of Zed’s memory, a smaller gap than at launch. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998. The next section explains why that limit barely affects memory.
+**Correction, December 13.** In the original CresoEdit runs, the search box kept the previous query and the script appended `fn new` again. The search returned no matches. The original video and table reported 214 MiB after that search. The CresoEdit column above now uses a separate rerun with the correct query, which reached the 200-result limit. The video now shows only the independent launch comparison. Its numbers are unchanged.
+
+With ten files open, CresoEdit uses 60% of Zed’s memory on this machine. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998. The next section explains why that limit barely affects memory.
 
 Language servers are left out on purpose. With its default rust-analyzer, Zed used about 6.5 GB for this repository, almost all of it in rust-analyzer. That is the price of the language features rust-analyzer provides, which CresoEdit doesn’t offer, so it isn’t a fair point in CresoEdit’s favor.
 
