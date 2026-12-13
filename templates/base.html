@@ -29,7 +29,7 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ desc }}">
 <link rel="canonical" href="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
-<link rel="icon" type="image/png" sizes="64x64" href="/media/icons/{{ icons.0.favicon }}"><link rel="apple-touch-icon" href="/media/impasto-apple.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/media/icons/{{ icons.0.favicon }}"><link rel="apple-touch-icon" href="/media/impasto-apple.png?v={{ get_hash(path='static/media/impasto-apple.png',sha_type=256) | truncate(length=12,end='') }}">
 <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
 <meta property="og:image" content="{{ config.base_url }}/og/{{ key }}.png"><meta property="og:type" content="website">
 <meta property="og:url" content="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">

@@ -38,7 +38,7 @@
     const mode=root.dataset.theme||(systemLight.matches?'light':'dark');
     const folder=mode==='light'?'linen':mode==='dark'?'espresso':mode;
     const icon='/media/icons/'+(themeIcons[folder]||themeIcons.sand);
-    const logoPath=icon.replace(/-[a-f0-9]{12}\.png$/,'.webp');
+    const logoPath=icon.replace(/\.png$/,'.webp');
     const favicon=one('link[rel="icon"]');
     if(favicon.getAttribute('href')!==icon){
       const next=favicon.cloneNode();

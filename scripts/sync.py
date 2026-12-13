@@ -59,7 +59,9 @@ icons = []
 icon_sources = {p.name: p for folder in (Path("assets/icons"), app / "crates/creso-ui/assets/app-icons")
                 for p in folder.glob("*.webp")}
 icon_out = Path("static/media/icons")
-icon_out.mkdir(parents=True, exist_ok=True)
+if icon_out.exists():
+    shutil.rmtree(icon_out)
+icon_out.mkdir(parents=True)
 for path in sorted((app / "crates/creso-ui/themes").glob("*.json")):
     theme = json.loads(path.read_text())["themes"][0]
     colors = theme["colors"]
@@ -76,12 +78,18 @@ save("data/themes.json", themes)
 icons.sort(key=lambda icon: icon["file"] != "creso-sand.webp")
 if "legacy.webp" in icon_sources:
     icons.append(dict(name="Legacy", file="legacy.webp"))
+icon_urls = {}
 for icon in icons:
     source = icon_sources[icon["file"]]
-    shutil.copyfile(source, icon_out / icon["file"])
+    raw = source.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()[:12]
+    hashed = f"{source.stem}-{digest}.webp"
+    icon_urls[f"/media/icons/{icon['file']}"] = f"/media/icons/{hashed}"
+    icon["file"] = hashed
+    (icon_out / hashed).write_bytes(raw)
     png = subprocess.check_output([shutil.which("magick") or "convert", str(source),
                                    "-resize", "64x64", "-strip", "PNG32:-"])
-    icon["favicon"] = f'{source.stem}-{hashlib.sha256(png).hexdigest()[:12]}.png'
+    icon["favicon"] = f"{source.stem}-{digest}.png"
     (icon_out / icon["favicon"]).write_bytes(png)
 save("data/icons.json", icons)
 
@@ -151,6 +159,8 @@ scenes = {
 
 
 def themed_shots(body):
+    for old, new in icon_urls.items():
+        body = body.replace(old, new)
     body = body.replace("/media/remote-mobile-", "/captures/espresso/remote-mobile-")
     for scene, alt in scenes.items():
         src = f"/media/{scene}.webp"
