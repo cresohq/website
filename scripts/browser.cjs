@@ -147,6 +147,13 @@ async function desktop(p) {
   assert.equal(await selected.getAttribute('href'),'/captures/espresso/workspace.webp');
   await p.emulateMedia({colorScheme:'light'});
   await p.waitForFunction(()=>document.querySelector('video').poster.endsWith('/linen/poster.webp'));
+  await visit(p,'/features/');
+  const ssh=p.locator('img[src$="/ssh.webp"]').first();
+  assert.equal(await ssh.getAttribute('src'),'/captures/linen/ssh.webp');
+  assert(await ssh.evaluate(img=>img.complete && img.naturalWidth>0));
+  await visit(p,'/blog/remote-ssh-projects/');
+  assert.equal(await p.locator('.prose img[src$="/ssh.webp"]').getAttribute('src'),'/captures/linen/ssh.webp');
+  assert(await p.locator('.prose img[src$="/ssh.webp"]').evaluate(img=>img.complete && img.naturalWidth>0));
   await visit(p,'/linux/');
   await p.locator('.prose img').first().click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/linen/linux/editor.webp')));

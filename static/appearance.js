@@ -51,8 +51,14 @@
     for(const image of screens){
       const path=new URL(image.src).pathname.replace(/^\/captures\/[^/]+\//,base);
       if(image.getAttribute('src')===path)continue;
-      image.src=path;
       const link=image.closest('a');
+      image.onerror=()=>{
+        const fallback=path.replace(/^\/captures\/[^/]+\//,'/captures/espresso/');
+        if(image.getAttribute('src')===fallback){image.onerror=null;return;}
+        image.src=fallback;
+        if(link)link.href=fallback;
+      };
+      image.src=path;
       if(link)link.href=path;
     }
     if(!video||video.getAttribute('poster')===base+'poster.webp')return;
