@@ -25,13 +25,28 @@ Idle CPU stayed low for both native editors. Measured in separate runs, CresoEdi
 - **Memory:** proportional set size (PSS) of the editor and every process it started, read from `/proc/<pid>/smaps_rollup` 14 seconds after launch. PSS splits shared libraries fairly between processes, so helper processes are neither ignored nor counted twice. GPU memory is not included.
 - **Setup:** dedicated test profiles with first-run screens dismissed. Zed ran without language servers, and VS Code ran without extensions. This compares the editors themselves, not a fully configured setup, where all three would use more.
 
+## After a few minutes of real work
+
+A launch shows the baseline. To see whether the gap survives actual use, each editor opened the whole CresoEdit repository (about 1,100 Rust files) with ten large files in tabs. Then it ran `seq 1 2000000` in its integrated terminal, closed the terminal panel with the shell still running, searched the project for `fn new`, and sat idle for a minute. Each editor did this three times after a warm-up run, and the table shows the median memory after each step, measured the same way as above.
+
+| Step | CresoEdit | Zed | VS Code |
+| --- | ---: | ---: | ---: |
+| Project and 10 files open | 176 MiB | 275 MiB | 1,029 MiB |
+| After the terminal run | 207 MiB | 307 MiB | 908 MiB |
+| After the project search | 214 MiB | 1,458 MiB | 898 MiB |
+| Idle one minute later | 214 MiB | 1,458 MiB | 900 MiB |
+
+With a real project open, CresoEdit uses about two thirds of Zed’s memory, a smaller gap than at launch. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat in Zed’s favor: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998, so CresoEdit had less to keep around.
+
+Language servers are left out on purpose. With its default rust-analyzer, Zed used about 6.5 GB for this repository, almost all of it in rust-analyzer. That is the price of the language features rust-analyzer provides, which CresoEdit doesn’t offer, so it isn’t a fair point in CresoEdit’s favor.
+
 ## What is still slow
 
 The table shows a warm start. The first launch after a driver update or with an empty shader cache tells a different story. CresoEdit took about 310 ms to its first window, while Zed and VS Code took under 290 ms.
 
 Most of that time doesn’t go into the editor itself. CresoEdit’s own startup takes about 35 ms. The rest is Mesa compiling the renderer’s GPU pipelines for the first time, and the renderer initializing both the Vulkan and the OpenGL backend when it only needs one. The cache makes later launches fast, but the first impression counts. Starting a single backend and preparing pipelines on demand are the next steps.
 
-Another cost shows up at every start. CresoEdit asks each installed agent CLI for its version on launch, even if you never open an agent chat. Some of those CLIs take 300 ms to answer, and one unpacks 360 MB into the cache the first time it runs. [Issue #309](https://github.com/cresohq/cresoedit/issues/309) moves those checks to the first time you use an agent.
+Another cost shows up at every start. CresoEdit asks each installed agent CLI for its version on launch, even if you never open an agent chat. Some of those CLIs take 300 ms to answer, and one unpacks 360 MB into the cache the first time it runs. The short-lived check processes also push memory to about 300 MiB for the first second. [Issue #309](https://github.com/cresohq/cresoedit/issues/309) moves those checks to the first time you use an agent.
 
 ## Try it yourself
 
