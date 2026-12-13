@@ -2,7 +2,7 @@
 Half the RAM of Zed: three editors on one Linux desktop
 CresoEdit, Zed and VS Code launched side by side on the same machine and project: launch time, memory and what is still slow.
 
-<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4?v=launch" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB 14 seconds after launch"></video>
+<video style="width:100%;border-radius:12px;margin:24px 0" controls playsinline preload="none" width="1920" height="1080" poster="/blog/editor-race/poster.webp" src="/blog/editor-race/race.mp4?v=search203" aria-label="CresoEdit, Zed and VS Code launch side by side, then memory counters show 128, 246 and 1,228 MiB 14 seconds after launch and 203, 1,458 and 898 MiB after project search"></video>
 
 Three editors, one desktop, one project. Each one launches into the same Rust file, and a counter tracks its memory for the next 14 seconds. CresoEdit settles at 128 MiB, Zed at 246 MiB and VS Code at 1,228 MiB. Code appears on screen in about the same time in CresoEdit and Zed, and VS Code needs about a second.
 
@@ -36,7 +36,7 @@ A launch shows the baseline. To see whether the gap survives actual use, each ed
 | After the project search | 203 MiB | 1,458 MiB | 898 MiB |
 | Idle one minute later | 203 MiB | 1,458 MiB | 900 MiB |
 
-**Correction, December 13.** In the original CresoEdit runs, the search box kept the previous query and the script appended `fn new` again. The search returned no matches. The original video and table reported 214 MiB after that search. The CresoEdit column above now uses a separate rerun with the correct query, which reached the 200-result limit. The video now shows only the independent launch comparison. Its numbers are unchanged.
+**Correction, December 13.** An earlier version showed the right search results with the wrong memory reading. The 214 MiB came from runs where the script appended `fn new` to an existing query and found no matches. The table and video now use the CresoEdit rerun with the correct query, which reached the 200-result limit at 203 MiB. The launch measurements are unchanged.
 
 With ten files open, CresoEdit uses 60% of Zed’s memory on this machine. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998. The next section explains why that limit barely affects memory.
 
