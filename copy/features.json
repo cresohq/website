@@ -8,16 +8,16 @@
   ],
   [
     "pilot",
-    "Pull requests",
-    "Review and merge in the same window.",
-    "Check review status, read the diff or ask an agent to review a pull request. It can resolve merge conflicts, run checks and merge for you.",
+    "Pull requests and Actions",
+    "Review, merge and watch CI in the same window.",
+    "Check review status, read the diff or ask an agent to review a pull request. Follow GitHub Actions runs, read failed logs and rerun jobs without opening the browser.",
     "pull-requests"
   ],
   [
     "agents",
     "Agents",
     "Chat beside your code, or give the agent the whole window.",
-    "Open the dock with ⌘L (Ctrl+L on Linux) or press ⌘I (Ctrl+I) for the full workspace. Changed files shows every edit and a running count of added and removed lines.",
+    "Open the dock with ⌘L (Ctrl+L on Linux) or press ⌘I (Ctrl+I) for the full workspace. Changed files shows every edit and a running count of added and removed lines. Routines run a prompt on a schedule, such as every weekday at 08:00.",
     "agents"
   ],
   [
@@ -26,6 +26,20 @@
     "Git without leaving the editor.",
     "Switch branches with ⌘⇧B (Ctrl+Shift+B on Linux), stage, commit, sync and publish. Read inline blame or let your agent write the commit message.",
     "git-branch-switcher"
+  ],
+  [
+    "features",
+    "Remote SSH",
+    "Open a folder on your server like a local one.",
+    "Connect with your SSH config, keys and agent. Terminals, search, Git and agents run on the host, and unsaved changes survive a dropped connection.",
+    ""
+  ],
+  [
+    "extensions",
+    "Extensions",
+    "Tables, hex and the tools you build.",
+    "Edit CSV files and Excel workbooks in a grid, or binary files byte by byte. Build your own commands, status bar items and editor tabs in Rust. An extension only runs while you use it.",
+    "language-extensions"
   ],
   [
     "remote",

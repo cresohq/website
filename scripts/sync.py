@@ -118,7 +118,8 @@ def rewrite(md, folder=""):
         absolute = posixpath.normpath(posixpath.join(folder, target))
         routes = {"docs/creso-pilot.md": "/docs/pilot/", "docs/performance.md": "/docs/performance/",
                   "docs/remote-companion.md": "/docs/remote/", "docs/linux-port.md": "/docs/linux/",
-                  "extensions/README.md": "/docs/extensions/", "CHANGELOG.md": "/changelog/",
+                  "extensions/README.md": "/docs/extensions/", "docs/extension-api.md": "/docs/rust-extensions/",
+                  "CHANGELOG.md": "/changelog/",
                   "CHANGELOG.md#140": "/changelog/#1-4-0"}
         if absolute.startswith("docs/media/"):
             return "](" + absolute[4:].replace(".png", ".webp") + ")"
@@ -277,7 +278,9 @@ for slug, title, source, intro in [
     ("remote", "Remote Companion", "docs/remote-companion.md", "Pair a phone or install the Companion as a web app."),
     ("linux", "Linux port", "docs/linux-port.md", "Platform differences and Linux development notes."),
     ("performance", "Measuring performance", "docs/performance.md", "Reproduce the benchmark and render counts."),
-    ("extensions", "Build extensions", "extensions/README.md", "Package commands and document providers for CresoEdit."),
+    ("rust-extensions", "Build a Rust extension", "docs/extension-api.md",
+     "Add commands, status bar items, sidebar trees and editor tabs."),
+    ("extensions", "Package extensions", "extensions/README.md", "Install, package and sign extensions and language packs."),
 ]:
     page("docs/" + slug, title, intro, rewrite((app / source).read_text().split("\n", 1)[1], source.split("/")[0]))
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
