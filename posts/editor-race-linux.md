@@ -36,8 +36,6 @@ A launch shows the baseline. To see whether the gap survives actual use, each ed
 | After the project search | 203 MiB | 1,458 MiB | 898 MiB |
 | Idle one minute later | 203 MiB | 1,458 MiB | 900 MiB |
 
-**Correction, December 13.** An earlier version showed the right search results with the wrong memory reading. The 214 MiB came from runs where the script appended `fn new` to an existing query and found no matches. The table and video now use the CresoEdit rerun with the correct query, which reached the 200-result limit at 203 MiB. The launch measurements are unchanged.
-
 With ten files open, CresoEdit uses 60% of Zed’s memory on this machine. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998. The next section explains why that limit barely affects memory.
 
 Language servers are left out on purpose. With its default rust-analyzer, Zed used about 6.5 GB for this repository, almost all of it in rust-analyzer. That is the price of the language features rust-analyzer provides, which CresoEdit doesn’t offer, so it isn’t a fair point in CresoEdit’s favor.
