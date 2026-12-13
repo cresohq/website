@@ -123,7 +123,9 @@ async function desktop(p) {
   assert.equal(await appearance.innerText(),'Forest');
   await visit(p,'/');
   assert.equal(await p.locator('html').getAttribute('data-theme'),'forest');
-  assert.equal(await p.locator('.brand img[src="/media/icons/creso-forest.webp"]').count(),2);
+  const brandLogos = await p.locator('.brand img').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
+  assert.equal(brandLogos.length,2);
+  for(const src of brandLogos)assert.match(src,/^\/media\/icons\/creso-forest-[a-f0-9]{12}\.webp$/);
   const selected=p.locator('.deck [data-step="0"]');
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
   assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
