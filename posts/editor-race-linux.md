@@ -42,7 +42,7 @@ Language servers are left out on purpose. With its default rust-analyzer, Zed us
 
 ## Where the difference comes from
 
-To see where the memory goes, I broke down the main process of both editors by mapping type, 35 seconds after opening the repository with ten files.
+To see where the memory goes, the main process of each editor was broken down by mapping type, 35 seconds after it opened the repository with ten files.
 
 | | CresoEdit | Zed |
 | --- | ---: | ---: |
