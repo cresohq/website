@@ -36,9 +36,24 @@ A launch shows the baseline. To see whether the gap survives actual use, each ed
 | After the project search | 214 MiB | 1,458 MiB | 898 MiB |
 | Idle one minute later | 214 MiB | 1,458 MiB | 900 MiB |
 
-With a real project open, CresoEdit uses about two thirds of Zed’s memory, a smaller gap than at launch. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat in Zed’s favor: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998, so CresoEdit had less to keep around.
+With a real project open, CresoEdit uses about two thirds of Zed’s memory, a smaller gap than at launch. The search changes the picture. Zed shows every match in a results tab that holds the matching files, and its memory grew by about 1.15 GB and stayed there while the tab was open. One caveat: CresoEdit lists at most 200 matches, while Zed and VS Code found all 998. The next section explains why that limit barely affects memory.
 
 Language servers are left out on purpose. With its default rust-analyzer, Zed used about 6.5 GB for this repository, almost all of it in rust-analyzer. That is the price of the language features rust-analyzer provides, which CresoEdit doesn’t offer, so it isn’t a fair point in CresoEdit’s favor.
+
+## Where the difference comes from
+
+To see where the memory goes, I broke down the main process of both editors by mapping type, 35 seconds after opening the repository with ten files.
+
+| | CresoEdit | Zed |
+| --- | ---: | ---: |
+| The editor’s own binary in memory | 63 MiB | 124 MiB |
+| Heap and other allocations | 74 MiB | 92 MiB |
+| System libraries | 25 MiB | 26 MiB |
+| Binary size on disk | 104 MB | 238 MB |
+
+Most of the gap at launch is the size of the program. Zed’s binary is more than twice as large, and after startup 101 MiB of its machine code is in memory, compared with 52 MiB for CresoEdit. Zed builds in a lot that CresoEdit doesn’t have, such as language server support, a debugger and collaboration. CresoEdit keeps syntax grammars in language packs and loads each one the first time you open a file in that language. The memory the editors use for their actual data, the heap, differs by only 18 MiB.
+
+The search shows a difference in design. For each match, CresoEdit keeps a single preview line of at most 120 characters. Zed’s results tab opens every file with a match as a full editor buffer, 554 files in this search. Even all 998 matches would take less than 1 MiB of previews in CresoEdit, so the 200-match limit isn’t what keeps its memory low. In return, Zed’s results tab can do more: you can edit matches in place, with context and syntax highlighting around them.
 
 ## What is still slow
 
