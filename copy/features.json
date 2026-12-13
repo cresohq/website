@@ -32,7 +32,7 @@
     "Remote SSH",
     "Open a folder on your server like a local one.",
     "Connect with your SSH config, keys and agent. Terminals, search, Git and agents run on the host, and unsaved changes survive a dropped connection.",
-    ""
+    "ssh"
   ],
   [
     "extensions",

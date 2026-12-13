@@ -4,6 +4,8 @@ How CresoEdit opens folders over SSH without a remote server, and why it never f
 
 Some projects only make sense on another machine: a build box with more cores, a server with the real data, a GPU workstation under the desk. With this release, **File → Connect to SSH Host…** opens a folder there as a normal project. Pick a host from your SSH config or type `user@host`, choose the folder, and edit, save, search, commit and chat with an agent as you would locally.
 
+![A Python project on the host devbox: the file tree and an open file on the host, and a terminal running Git and Python there, with SSH: bcode@devbox in the status bar](/captures/espresso/ssh.webp)
+
 ## No server to install
 
 Many editors copy a server program to the host before they can open anything. CresoEdit doesn't. It starts the `ssh` that is already on your computer, once per host, as an OpenSSH master connection. Your `~/.ssh/config`, keys, `ssh-agent`, jump hosts and `known_hosts` checks apply exactly as in a terminal, because it is the same program.
