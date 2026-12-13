@@ -77,7 +77,7 @@ for theme in json.loads(Path("data/themes.json").read_text()):
     slug = theme["name"].lower().replace(" ", "-")
     folder = root / "captures" / slug
     for scene in ("workspace", "agents", "creso-pilot", "pull-requests", "git-branch-switcher",
-                  "language-extensions", "remote-desktop", "linux/editor", "linux/agent-chat",
+                  "language-extensions", "remote-desktop", "ssh", "linux/editor", "linux/agent-chat",
                   "linux/git", "linux/themes", "poster", "remote-mobile-chat", "remote-mobile-chats",
                   "remote-mobile-git", "remote-mobile-new-chat", "remote-mobile-pilot", "remote-mobile-themes"):
         assert (folder / f"{scene}.webp").stat().st_size > 0, (slug, scene)
