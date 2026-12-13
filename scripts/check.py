@@ -73,14 +73,25 @@ assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
            for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]])
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
+# Theme switching rewrites /captures/espresso/… to the active theme. Every WebP
+# under espresso must therefore exist (non-empty) in every other theme folder,
+# including scenes linked only from blog posts or copy/features.json.
+espresso_shots = {
+    path.relative_to(root / "captures" / "espresso").as_posix()
+    for path in (root / "captures" / "espresso").rglob("*.webp")
+}
+assert espresso_shots, "espresso captures missing"
+feature_shots = {
+    f"{row[-1]}.webp" for row in json.loads(Path("copy/features.json").read_text())
+}
+assert feature_shots <= espresso_shots, sorted(feature_shots - espresso_shots)
 for theme in json.loads(Path("data/themes.json").read_text()):
     slug = theme["name"].lower().replace(" ", "-")
     folder = root / "captures" / slug
-    for scene in ("workspace", "agents", "creso-pilot", "pull-requests", "git-branch-switcher",
-                  "language-extensions", "remote-desktop", "ssh", "linux/editor", "linux/agent-chat",
-                  "linux/git", "linux/themes", "poster", "remote-mobile-chat", "remote-mobile-chats",
-                  "remote-mobile-git", "remote-mobile-new-chat", "remote-mobile-pilot", "remote-mobile-themes"):
-        assert (folder / f"{scene}.webp").stat().st_size > 0, (slug, scene)
+    shots = {path.relative_to(folder).as_posix() for path in folder.rglob("*.webp")}
+    missing = espresso_shots - shots
+    assert not missing, (slug, sorted(missing))
+    assert all((folder / shot).stat().st_size > 0 for shot in espresso_shots), slug
     videos = [(folder / f"tour.{ext}").stat().st_size for ext in ("mp4", "webm")]
     assert min(videos) > 0 and sum(videos) <= 3000000, slug
 assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
