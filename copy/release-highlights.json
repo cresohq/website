@@ -1,4 +1,5 @@
 {
+  "3.1.0": "Extensions can now offer Go to Definition, Find References, Rename, completions, formatting and live linting, and give agent chats their own tools through MCP servers.",
   "3.0.0": "Open folders over SSH, edit spreadsheets and binary files with new extensions, and run agent prompts on a schedule.",
   "2.9.0": "New hand-painted Impasto app icons with one per theme, and agent chats that reopen even when the agent asks for permission first.",
   "2.8.1": "Fixes a Local Whisper crash on older CPUs and lets you rename files by changing just the capitalization.",

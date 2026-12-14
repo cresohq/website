@@ -38,7 +38,7 @@
     "extensions",
     "Extensions",
     "Tables, hex and the tools you build.",
-    "Edit CSV files and Excel workbooks in a grid, or binary files byte by byte. Build your own commands, status bar items and editor tabs in Rust. An extension only runs while you use it.",
+    "Edit CSV files and Excel workbooks in a grid, or binary files byte by byte. Build your own commands, editor tabs, language tools and agent tools in Rust. An extension only runs while you use it.",
     "language-extensions"
   ],
   [
