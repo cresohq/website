@@ -21,7 +21,7 @@
   ],
   [
     "Can I extend CresoEdit?",
-    "Yes. Install language packs and extensions such as Creso Tables, Hex Editor or PDF Viewer under **Extensions**, or [build your own in Rust](/docs/rust-extensions/). Extensions can add commands, editor tabs, Go to Definition, completions, formatting, linting and tools for agent chats."
+    "Yes. Install language packs, color themes and extensions such as Creso Tables, Hex Editor or PDF Viewer under **Extensions**, or [build your own in Rust](/docs/rust-extensions/). Extensions can add commands, sidebar panels, editor tabs, Go to Definition, completions, formatting, linting and tools for agent chats."
   ],
   [
     "What does Creso Pilot need?",
