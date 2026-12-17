@@ -92,9 +92,20 @@ async function mobile(p) {
   await p.waitForSelector('.release:nth-of-type(2)[open]');
 }
 
+async function positioning(p) {
+  assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),'One editor. Multiple AI agents.');
+  assert(await p.locator('.paths a[href="/guides/claude-code-and-codex/"]').isVisible());
+  await p.locator('.prompts summary').click();
+  assert.equal(await p.locator('.prompts strong:visible').count(),2);
+  await p.locator('.prompts summary').click();
+}
+
 async function desktop(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
+  await positioning(p);
+  assert.equal(await p.locator('.closer .direct').getAttribute('href'),'/download/#linux');
+  await p.evaluate(()=>scrollTo(0,0));
   const links = await p.locator('.intro .package-link').evaluateAll(as=>as.map(a=>a.href));
   assert(links[0].endsWith('x86_64.AppImage') && links[1].endsWith('aarch64.AppImage'));
   await p.locator('.play').click();
@@ -138,7 +149,7 @@ async function desktop(p) {
   const selected=p.locator('.deck [data-step="0"]');
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
   assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
-  assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/creso-pilot.webp');
+  assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/agents.webp');
   assert.equal(await p.locator('.visual img[src^="/captures/forest/remote-mobile-"]').count(),2);
   await p.getByRole('button',{name:'Next theme'}).click();
   assert.equal(await appearance.innerText(),'Graphite');
@@ -175,9 +186,12 @@ async function desktop(p) {
     await test(browser,{...devices['iPhone 13'],colorScheme:'light'},mobile);
     await test(browser,{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}, async p=>{
       await visit(p,'/');
+      assert.match(await p.locator('.closer .direct').innerText(),/Apple Silicon/);
       assert.match(await p.locator('.intro .direct').innerText(),/Apple Silicon/);
     });
     await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
+      await visit(p,'/');
+      await positioning(p);
       await workflows(p);
       await visit(p,'/download/');
       assert.ok(await p.locator('#requirements').evaluate(heading =>

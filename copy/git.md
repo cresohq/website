@@ -1,10 +1,10 @@
 ## Review a change
 
-Open a folder with a Git repository and select **Git** in the sidebar. Pick a changed file to inspect its diff. Stage the files you want to include, review the staged changes and enter a commit message. You can also ask an agent to draft the message.
+If two agents worked in the same checkout, inspect **Changed files** in each chat first. Then select **Git** in the sidebar to review the combined changes in your repository. Pick a changed file to inspect its diff. Stage the files you want to include, review the staged changes and enter a commit message. You can also ask an agent to draft the message.
 
 ## Switch branches
 
-Press `⌘⇧B` (`Ctrl+Shift+B` on Linux) to open the branch switcher. Search for a local or remote branch, or choose **New branch**.
+Press `Ctrl+Shift+B` on Linux or `⌘⇧B` on macOS to open the branch switcher. Search for a local or remote branch, or choose **New branch**.
 
 ![Local and remote branches](/media/git-branch-switcher.webp)
 

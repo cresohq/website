@@ -1,27 +1,27 @@
 [
   [
-    "features",
-    "Native from the start",
-    "Rust and GPUI draw the editor directly on the GPU. No Electron or WebView."
+    "agents",
+    "COUNT agents, one editor",
+    "Run Claude Code and Codex in separate chats, or switch providers mid-conversation."
   ],
   [
-    "agents",
-    "COUNT agents in one chat",
-    "Switch provider or account mid-conversation. Keep the subscriptions you already have."
+    "guides/claude-code-and-codex",
+    "Undo one reply",
+    "Review a chat’s diff and undo a single reply. Local history preserves later edits where possible."
   ],
   [
     "pilot",
-    "Agents that ship",
-    "Queue an issue, review the pull request and ask an agent to resolve conflicts."
+    "From issue to review",
+    "Give Pilot a GitHub issue. Follow the agent in its own worktree and review the pull request."
   ],
   [
     "performance",
-    "Stays responsive",
-    "Indexing, search, file operations and Git run in the background while you edit."
+    "Native on Linux and macOS",
+    "Rust and GPUI draw the editor on your GPU. Search, indexing and Git run in the background."
   ],
   [
     "privacy-first",
-    "Local and open source",
-    "No telemetry. The optional Remote Companion runs on your network. Licensed under GPL-3.0."
+    "Open source, no telemetry",
+    "Read the GPL-3.0 source and see which services the editor contacts. Your agent provider’s data policies still apply."
   ]
 ]

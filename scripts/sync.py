@@ -134,7 +134,7 @@ def rewrite(md, folder=""):
 
 def og(key, title):
     out = f"static/og/{key}.png"
-    lines = "\n".join(textwrap.wrap(title, 30))
+    lines = "\n".join(textwrap.wrap(title, 19 if key == "home" else 30))
     subprocess.run([shutil.which("magick") or "convert", "static/dusk.webp", "-resize", "1200x630^", "-gravity",
                     "center", "-extent", "1200x630", "-fill", "#06061980", "-colorize", "60",
                     "static/media/impasto-apple.png", "-gravity", "north", "-geometry", "+0+48", "-composite",
@@ -210,14 +210,14 @@ in_search_index = false
 
 
 (content / "_index.md").write_text("+++\n+++\n")
-og("home", "Native editing on Mac and Linux. Your choice of coding agent.")
-page("download", "Download CresoEdit", "For Apple Silicon Macs running macOS 13 or later and Linux on x86_64 or aarch64.",
+og("home", "One editor. Multiple AI agents.")
+page("download", "Download CresoEdit", "For Linux on x86_64 or aarch64 and macOS 13 or later on Apple Silicon.",
      Path("copy/install.md").read_text())
 page("alternatives/conductor", "A Conductor alternative for Linux",
      "Run parallel coding agents in a native Linux editor. Use Git worktrees to separate changes and review the diffs in CresoEdit.",
      Path("copy/conductor.md").read_text())
 page("guides/claude-code-and-codex", "Run Claude Code and Codex side by side",
-     "Give Claude Code a bug to fix and Codex a test to write. Try both in one Git repository on macOS or Linux.",
+     "Give Claude Code a bug to fix and Codex a test to write. Try both in one Git repository on Linux or macOS.",
      Path("copy/parallel.md").read_text())
 for slug, title, intro, name in [
     ("pilot", "Automate GitHub issues with Creso Pilot", "Turn a GitHub issue into a pull request with Claude Code, Codex or another agent. You choose which issues to queue and when to merge.", "Creso Pilot"),
@@ -253,7 +253,7 @@ for slug, title, intro, name in [
     page(slug, title, intro, body)
 
 custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))
-page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press ⌘⇧K on macOS or Ctrl+Shift+K on Linux to change the editor and terminal together.", custom)
+page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press Ctrl+Shift+K on Linux or ⌘⇧K on macOS to change the editor and terminal together.", custom)
 agents = []
 aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",
            "xAI Grok Build": "Grok", "GitHub Copilot": "GitHub Copilot"}
@@ -271,8 +271,8 @@ for row in supported.split("| --- | --- | :---: | --- |")[1].strip().split("\n\n
     if slug in ("claude-code", "codex"):
         body = "[Run Claude Code and Codex side by side](/guides/claude-code-and-codex/)\n\n" + body
     page(f"agents/{slug}", f"{name}, with a real editor around it",
-         f"Set up {provider} in CresoEdit on Mac or Linux and start a chat beside your code.", body,
-         seo=f"Use {name} on Mac and Linux")
+         f"Set up {provider} in CresoEdit on Linux or macOS and start a chat beside your code.", body,
+         seo=f"Use {name} on Linux and macOS")
 save("data/agents.json", agents)
 page("agents", "Coding agents", "Keep your accounts and switch providers without losing your place.",
      "[Try Claude Code and Codex together](/guides/claude-code-and-codex/) · "
@@ -297,7 +297,7 @@ for slug, title, source, intro in [
     page("docs/" + slug, title, intro, rewrite((app / source).read_text().split("\n", 1)[1], source.split("/")[0]))
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
 page("docs/shortcuts", "Keyboard shortcuts", "Default bindings, Linux shortcuts and Emacs presets.", section("Keyboard shortcuts"))
-page("docs/build-from-source", "Build from source", "Compile the editor on a Mac or Linux workstation.",
+page("docs/build-from-source", "Build from source", "Compile the editor on a Linux or macOS workstation.",
      section("Build from source") + f"\n\n[Contributing]({repo}#contributing)")
 save("data/docs.json", docs)
 for slug, title in [("imprint", "Imprint · Impressum"), ("privacy", "Privacy · Datenschutz")]:

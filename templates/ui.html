@@ -15,7 +15,7 @@
 
 {% macro install(release,brew) %}
 <div class="install">
-<a class="button direct" href="/download/" data-mac="{{ release.mac.url }}" data-linux="/download/#linux">{{ self::icon(name="download") }} Download<span> for Mac &amp; Linux</span></a>
+<a class="button direct" href="/download/" data-mac="{{ release.mac.url }}" data-linux="/download/#linux">{{ self::icon(name="download") }} Download<span> for Linux &amp; macOS</span></a>
 <div class="mac">{{ self::command(text=brew) }}</div>
 <div class="linux"><span>AppImage</span><a class="package-link" href="{{ release.linux.0.packages.0.url }}">Intel / AMD</a><a class="package-link" href="{{ release.linux.1.packages.0.url }}">ARM64</a></div>
 </div>

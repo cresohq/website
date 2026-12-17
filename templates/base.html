@@ -6,8 +6,8 @@
 {% set faq=load_data(path="copy/faq.json") %}
 {% set repo=config.extra.repo %}
 {% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Changelog","Blog"] %}
-{% set title="CresoEdit – Native code editor for Mac and Linux with AI coding agents" %}
-{% set desc="A GPU-rendered Rust editor for Mac and Linux. Work with Codex, Claude Code and more, or let Creso Pilot turn issues into pull requests. Free and open source." %}
+{% set title="CresoEdit – Code editor for Linux and macOS with AI agents" %}
+{% set desc="Run Claude Code and Codex side by side in a free, open-source native editor for Linux and macOS. Turn GitHub issues into pull requests with Creso Pilot." %}
 {% set key="home" %}
 {% if page %}
 {% set key=page.extra.key | default(value="changelog") %}
@@ -30,7 +30,7 @@
 <meta name="description" content="{{ desc }}">
 <link rel="canonical" href="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
 <link rel="icon" type="image/png" sizes="64x64" href="/media/icons/{{ icons.0.favicon }}"><link rel="apple-touch-icon" href="/media/impasto-apple.png?v={{ get_hash(path='static/media/impasto-apple.png',sha_type=256) | truncate(length=12,end='') }}">
-<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
+<meta property="og:title" content="{% if key == 'home' and section %}CresoEdit – One editor. Multiple AI agents.{% else %}{{ title }}{% endif %}"><meta property="og:description" content="{{ desc }}">
 <meta property="og:image" content="{{ config.base_url }}/og/{{ key }}.png"><meta property="og:type" content="website">
 <meta property="og:url" content="{% if current_url %}{{ current_url }}{% else %}{{ config.base_url }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">

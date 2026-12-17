@@ -1,34 +1,42 @@
 [
   [
+    "Can Claude Code and Codex work on the same project?",
+    "Yes. [Start a separate chat for each agent](/guides/claude-code-and-codex/). Chats in the same checkout share files. Agents can check which files others have touched, but this does not lock them. Use [separate Git worktrees](/alternatives/conductor/) for overlapping edits."
+  ],
+  [
+    "Can I undo one agent’s changes?",
+    "Use the undo control on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
+  ],
+  [
+    "Which systems does CresoEdit support?",
+    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements."
+  ],
+  [
     "Is CresoEdit free?",
-    "Yes. CresoEdit is free software under the GPL-3.0."
+    "Yes. CresoEdit is free and open source under GPL-3.0. You can edit code without an AI subscription."
   ],
   [
-    "Do I need another AI subscription?",
-    "No. CresoEdit uses the agent CLIs and accounts you already have. Your provider’s usage limits still apply."
-  ],
-  [
-    "Does CresoEdit collect data?",
-    "The editor has no telemetry or analytics. The [editor privacy page](/privacy-first/) lists every network connection."
-  ],
-  [
-    "Which systems does it run on?",
-    "macOS 13 or later on Apple Silicon, and Linux with Wayland or X11 on x86_64 and aarch64. Windows is planned."
-  ],
-  [
-    "Can I work on a remote server?",
-    "Yes. **File → Connect to SSH Host…** opens a folder on any machine you reach with SSH. Your SSH config, keys and agent are used as they are, and terminals, Git and agents run on the host."
-  ],
-  [
-    "Can I extend CresoEdit?",
-    "Yes. Install language packs, color themes and extensions such as Creso Tables, Hex Editor or PDF Viewer under **Extensions**, or [build your own in Rust](/docs/rust-extensions/). Extensions can add commands, sidebar panels, editor tabs, Go to Definition, completions, formatting, linting and tools for agent chats."
+    "Do I need a new account for my agents?",
+    "Use your existing [agent CLIs and accounts](/agents/). Each provider’s pricing and usage limits still apply."
   ],
   [
     "What does Creso Pilot need?",
-    "A GitHub repository, the GitHub CLI (gh) and at least one agent. Label issues agent:ready and press Play."
+    "A trusted GitHub repository, Git, the GitHub CLI (gh) signed in and at least one configured agent. [Set up Pilot](/pilot/) with a trusted issue. Agents can run commands and push branches without asking at each step."
   ],
   [
-    "Is it a VS Code fork?",
-    "No. CresoEdit is written from scratch in Rust on GPUI."
+    "Does CresoEdit collect data?",
+    "The editor has no telemetry or analytics. [See which services it contacts](/privacy-first/). When you use an AI agent, its provider’s data policies apply."
+  ],
+  [
+    "Can I work on a remote server?",
+    "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup."
+  ],
+  [
+    "Can I extend CresoEdit?",
+    "Install language packs, themes and tools like Creso Tables, Hex Editor or PDF Viewer under **Extensions**. You can also [build your own extension in Rust](/docs/rust-extensions/)."
+  ],
+  [
+    "Is CresoEdit a VS Code fork?",
+    "No. CresoEdit is written from scratch in Rust using GPUI."
   ]
 ]

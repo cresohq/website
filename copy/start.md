@@ -1,13 +1,19 @@
 ## Open a project
 
-[Download CresoEdit](/download/) and follow the steps for your operating system. Open a project folder from the welcome screen. Press `⌘T` (`Ctrl+T` on Linux) to find a file or `⌘⇧F` (`Ctrl+Shift+F`) to search across the project. With the macOS shortcut style on Linux, use Super in place of ⌘.
+[Download for Linux](/download/#linux) or [install on macOS](/download/#mac). Open a project folder you trust from the welcome screen.
 
-## Start a conversation
+Use Quick Open (`Ctrl+T` on Linux or `⌘T` on macOS) to find a file. To search the entire project, press `Ctrl+Shift+F` on Linux or `⌘⇧F` on macOS. If you chose the macOS shortcut style on Linux, use Super in place of ⌘ and Alt in place of ⌥.
+
+## Give one agent a small task
 
 1. In **Settings → Agents**, install a [supported agent](/agents/) and sign in.
-2. Select a few lines of code. Press `⌘⇧L` (`Ctrl+Shift+L` on Linux) to attach them to a chat.
-3. Ask the agent to explain the selection. If you ask for a change, open **Changed files** to review each edit.
+2. Select a function and press `Ctrl+Shift+L` on Linux or `⌘⇧L` on macOS to attach it to a chat.
+3. Ask the agent to explain one edge case and write a test for it without changing the function. Open **Changed files** and check the diff.
 
-## Try a project task
+## Run the test
 
-Open the terminal with `⌘Y` (`Ctrl+J` on Linux) and run your project’s tests. Save the command as a task to run it again with `⌘⌥R` (`Ctrl+Alt+R`). Once you’re comfortable reviewing changes, [set up Creso Pilot](/docs/pilot/) to work through GitHub issues.
+Open the terminal with `Ctrl+J` on Linux or `⌘Y` on macOS and run your project’s tests. Save the command as a task to run it again with `Ctrl+Alt+R` on Linux or `⌘⌥R` on macOS.
+
+## Try two agents
+
+[Give Claude Code the fix and Codex the test](/guides/claude-code-and-codex/). Review each chat’s changes separately, then run the tests together before [staging files in Git](/docs/git/). For a queue of GitHub issues, [set up Creso Pilot](/docs/pilot/).

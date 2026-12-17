@@ -1,7 +1,7 @@
 ## Start two chats
 
 1. [Install CresoEdit](/download/) and open a project you trust. Under **Settings → Agents**, enable [Claude Code](/agents/claude-code/) and [Codex](/agents/codex/). Sign in to each provider. Your existing plan limits apply.
-2. Open the AI workspace with `⌘I` on macOS or `Ctrl+I` on Linux. Start a chat and choose **Claude Code** in its header.
+2. Open the AI workspace with `Ctrl+I` on Linux or `⌘I` on macOS. Start a chat and choose **Claude Code** in its header.
 3. Send the first prompt below. While Claude works, start a **new chat** in the same project and select **Codex**. Switching providers in the original chat would carry its recent conversation forward.
 
 ![Agent workspace](/media/agents.webp)
@@ -16,9 +16,9 @@ Suppose clearing a search field leaves the previous results on screen. Give each
 
 > **Codex · regression test**
 >
-> Write a test that searches for a known item, clears the query and expects an empty result list. Only edit the test file. Report what happens when you run it.
+> Write a test that searches for a known item, confirms the item appears, clears the query and expects an empty result list. Only edit the test file. Report what happens when you run it.
 
-When both finish, open **Changed files** in each chat. Check that the test exercises the same behavior Claude changed, then run the test again against the combined edits. A failure during the first run may simply mean the fix was still in progress.
+When both finish, open **Changed files** in each chat. Check that the test exercises the same behavior Claude changed, then run the test again against the combined edits. If the fix landed first, [check that the new test catches the original bug](/blog/test-before-the-fix/).
 
 ## What if both agents need the same file?
 

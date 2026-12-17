@@ -3,7 +3,7 @@
 <link rel="preload" href="/dusk-small.webp" media="(max-width:760px)" as="image" fetchpriority="high">
 <link rel="preload" href="/dusk.webp" media="(min-width:761px)" as="image" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CresoEdit","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13+ (Apple Silicon), Linux (x86_64, aarch64)","softwareVersion":"{{ r.tag }}","downloadUrl":"{{ config.base_url | safe }}/download/","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{ config.base_url | safe }}/og/home.png","sameAs":["{{ repo | safe }}"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CresoEdit","applicationCategory":"DeveloperApplication","operatingSystem":"Linux (x86_64, aarch64), macOS 13+ (Apple Silicon)","softwareVersion":"{{ r.tag }}","downloadUrl":"{{ config.base_url | safe }}/download/","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{ config.base_url | safe }}/og/home.png","sameAs":["{{ repo | safe }}"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for pair in faq %}{"@type":"Question","name":{{ pair.0 | json_encode | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ pair.1 | markdown(inline=true) | striptags | json_encode | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
@@ -14,10 +14,11 @@
 <div class="landscape"></div>
 <div class="intro wrap">
 <a href="/changelog/" class="version"><i></i>{{ r.tag }}<span>Free &amp; open source</span></a>
-<h1>Native editing on Mac and Linux.<br><em>Your choice of coding agent.</em></h1>
-<p>A GPU-rendered code editor built in Rust. Write code with Codex, Claude Code, Cursor and more, or let Creso Pilot turn GitHub issues into pull requests.</p>
+<h1>One editor. <em>Multiple AI agents.</em></h1>
+<p>Run Claude Code and Codex side by side in a native code editor for Linux and macOS. Review each agent’s changes or let Creso Pilot turn GitHub issues into pull requests.</p>
 {{ ui::install(release=r,brew=config.extra.brew) }}
 </div>
+<div class="paths"><a href="/guides/claude-code-and-codex/">Try two agents together →</a><a href="/pilot/">Explore Creso Pilot →</a></div>
 <div class="screen">
 <video muted playsinline loop preload="none" width="1440" height="810" aria-label="Find a Rust function, ask about it in a sample chat and set up Creso Pilot"></video>
 <noscript><img src="/captures/espresso/poster.webp" alt="CresoEdit showing Pilot retry logic"></noscript>
@@ -27,17 +28,24 @@
 </section>
 <div class="wrap">
 <section class="partners"><h2>Works with</h2><div class="chips">{% for a in agents %}<a href="/agents/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}</div></section>
-{% include "theme-slider.html" %}
-<noscript><a href="/themes/">Browse all themes</a></noscript>
 <section class="why"><h2>Why CresoEdit?</h2>
 <div class="grid">
 {% for cell in load_data(path="copy/why.json") %}
 <a href="/{{ cell.0 }}/"><h3>{{ cell.1 | replace(from="COUNT",to=agents | length | as_str) }}</h3>{{ cell.2 }}</a>
 {% endfor %}</div></section>
 {% for feature in load_data(path="copy/features.json") %}
-<section class="row"><div><a class="label" href="/{{ feature.0 }}/">{{ feature.1 }}</a><h2>{{ feature.2 }}</h2><p>{{ feature.3 }}</p></div>
+<section class="row"><div><a class="label" href="/{{ feature.0 }}/">{{ feature.1 }}</a><h2>{{ feature.2 }}</h2><p>{{ feature.3 }}</p>
+{% if loop.first %}
+<details class="prompts"><summary>Show both prompts</summary>
+<strong>Claude Code</strong><p>Clear the results when the search field is empty. Edit only the search implementation and show me the diff.</p>
+<strong>Codex</strong><p>Search for a known item, clear the query and check that no results remain. Only edit the test file.</p>
+<a href="/guides/claude-code-and-codex/">Follow the walkthrough →</a></details>
+{% elif feature.0 == "linux" %}<a class="package-link" href="/download/#linux">Choose a Linux package →</a>
+{% endif %}</div>
 {% if feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="remote-mobile-chat",alt="Live chat on a phone") }}{% endif %}</div>{% endif %}</section>
 {% endfor %}
+{% include "theme-slider.html" %}
+<noscript><a href="/themes/">Browse all themes</a></noscript>
 <section class="stats"><h2>Release budgets</h2>
 <div>{% for s in load_data(path="copy/stats.json") %}<p><strong>{{ s.0 }}</strong>{{ s.1 }}</p>{% endfor %}</div>
 <a href="/performance/">How we measure</a></section>
@@ -55,7 +63,7 @@
 {% endfor %}
 </section>
 <section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 | markdown(inline=true) | safe }}</p></details>{% endfor %}</section>
-<section class="closer"><h2>Try it on your next change.</h2>{{ ui::install(release=r,brew=config.extra.brew) }}
-<p><a href="{{ repo }}">Star on GitHub</a> · <a href="{{ repo }}/discussions">Join the discussion</a></p></section>
+<section class="closer"><h2>Bring your agents to CresoEdit.</h2>{{ ui::install(release=r,brew=config.extra.brew) }}
+<p><a href="{{ repo }}">Star CresoEdit on GitHub</a> · <a href="{{ repo }}/discussions">Join the discussion</a></p></section>
 </div>
 {% endblock %}
