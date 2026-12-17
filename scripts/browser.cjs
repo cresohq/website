@@ -18,7 +18,16 @@ async function test(browser, options, cases) {
   try { await cases(page) } finally { await page.close() }
 }
 
+async function workflows(p) {
+  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/']) {
+    await visit(p, route);
+    assert.equal(await p.locator('article h1').count(), 1);
+    assert.equal(await p.locator('.download-cta a[href="/download/"]').count(), 1);
+  }
+}
+
 async function mobile(p) {
+  await workflows(p);
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
   assert.equal(await p.locator('.intro .meta').isVisible(), false);
@@ -169,6 +178,7 @@ async function desktop(p) {
       assert.match(await p.locator('.intro .direct').innerText(),/Apple Silicon/);
     });
     await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
+      await workflows(p);
       await visit(p,'/download/');
       assert.ok(await p.locator('#requirements').evaluate(heading =>
         heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top

@@ -213,8 +213,14 @@ in_search_index = false
 og("home", "Native editing on Mac and Linux. Your choice of coding agent.")
 page("download", "Download CresoEdit", "For Apple Silicon Macs running macOS 13 or later and Linux on x86_64 or aarch64.",
      Path("copy/install.md").read_text())
+page("alternatives/conductor", "A Conductor alternative for Linux",
+     "Run parallel coding agents in a native Linux editor. Use Git worktrees to separate changes and review the diffs in CresoEdit.",
+     Path("copy/conductor.md").read_text())
+page("guides/claude-code-and-codex", "Run Claude Code and Codex side by side",
+     "Give Claude Code a bug to fix and Codex a test to write. Try both in one Git repository on macOS or Linux.",
+     Path("copy/parallel.md").read_text())
 for slug, title, intro, name in [
-    ("pilot", "Creso Pilot", "Turn GitHub issues into pull requests with your choice of coding agent.", "Creso Pilot"),
+    ("pilot", "Automate GitHub issues with Creso Pilot", "Turn a GitHub issue into a pull request with Claude Code, Codex or another agent. You choose which issues to queue and when to merge.", "Creso Pilot"),
     ("linux", "CresoEdit on Linux", "A native workspace for Wayland and X11 on Intel, AMD and ARM.", "Linux"),
     ("features", "Inside the editor", "Jump to a definition, run tests and stage your changes in one workspace.", "Editor"),
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
@@ -227,6 +233,7 @@ for slug, title, intro, name in [
         body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
         body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
     if slug == "linux":
+        body = "[Looking for a Conductor alternative on Linux?](/alternatives/conductor/)\n\n" + body
         body = body.replace("#### Mac keyboards", "## Mac keyboards")
         body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
     if slug == "remote":
@@ -237,6 +244,7 @@ for slug, title, intro, name in [
         body += "\n\n## Desktop settings"
         body += "\n\n![Desktop Companion](/media/remote-desktop.webp)"
     if slug == "pilot":
+        body = Path("copy/pilot.md").read_text() + "\n\n" + body
         body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
     if slug == "extensions":
         body += f"\n\n[Browse the catalog]({repo}-addons)"
@@ -260,11 +268,15 @@ for row in supported.split("| --- | --- | :---: | --- |")[1].strip().split("\n\n
                "": "Account switching is managed through the provider CLI.",
                "via browser sign-in": "Use browser sign-in to change accounts."}[profiles]
     body = Path("copy/agent.md").read_text().format(**locals())
+    if slug in ("claude-code", "codex"):
+        body = "[Run Claude Code and Codex side by side](/guides/claude-code-and-codex/)\n\n" + body
     page(f"agents/{slug}", f"{name}, with a real editor around it",
          f"Set up {provider} in CresoEdit on Mac or Linux and start a chat beside your code.", body,
          seo=f"Use {name} on Mac and Linux")
 save("data/agents.json", agents)
 page("agents", "Coding agents", "Keep your accounts and switch providers without losing your place.",
+     "[Try Claude Code and Codex together](/guides/claude-code-and-codex/) · "
+     "[Coming from Conductor on Linux?](/alternatives/conductor/)\n\n" +
      rewrite(section("Agents").split("### Supported agents")[0]) + "\n## Supported agents\n" + supported +
      "\n\n![Agent chat on Linux](/media/linux/agent-chat.webp)")
 page("docs", "Documentation", "From your first project to a custom extension.", Path("copy/start.md").read_text())
