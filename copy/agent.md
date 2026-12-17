@@ -18,6 +18,6 @@ Yes. The {name} CLI handles authentication. CresoEdit is free. Your provider’s
 
 ## Can I review replies away from my desk?
 
-Pair a phone with [Remote Companion](/remote/) to follow the conversation or approve a tool request. To queue a GitHub issue, see [Creso Pilot](/pilot/).
+Pair a phone with [Remote Companion](/remote/) to follow the conversation, approve a tool request, or attach images to a chat. To queue a GitHub issue, see [Creso Pilot](/pilot/).
 
 *{name} belongs to its respective owner. CresoEdit is an independent project.*

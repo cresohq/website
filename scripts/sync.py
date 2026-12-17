@@ -220,7 +220,7 @@ for slug, title, intro, name in [
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
     ("performance", "How fast is CresoEdit?", "Startup, memory and CPU budgets, with a way to reproduce each measurement.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
-    ("remote", "Remote Companion", "Follow your agents, approve plans and check Git from your phone.", "Remote Companion"),
+    ("remote", "Remote Companion", "Follow your agents, approve plans, attach images and check Git from your phone.", "Remote Companion"),
 ]:
     body = rewrite(section(name, "###" if name == "Linux" else "##"))
     if slug == "features":
