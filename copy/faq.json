@@ -8,6 +8,18 @@
     "Use the undo control on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
   ],
   [
+    "Can one agent hand work to another?",
+    "Yes. Allow agents under **Settings → Agents → Delegation**, then turn on **Delegation** in a chat’s header. The chat can send a review to Codex or a quick search to a fast model. Each subagent shows as its own card with its status and steps. [Read how it works](/blog/agents-set-up-and-delegate/)."
+  ],
+  [
+    "Can an agent change my CresoEdit settings?",
+    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on (off by default), an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity, MCP servers and remote access stay out of reach."
+  ],
+  [
+    "Can I add my own MCP servers?",
+    "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`."
+  ],
+  [
     "Which systems does CresoEdit support?",
     "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements."
   ],

@@ -3,7 +3,7 @@
     "agents",
     "Parallel chats",
     "One agent fixes the bug. Another writes the test.",
-    "Ask Claude Code to change the search logic and Codex to cover the empty query. Open Changed files in each chat to compare the edits, then run the test in the terminal.",
+    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let one chat hand the review to another agent. Open Changed files in each chat to compare the edits, then run the test in the terminal.",
     "agents"
   ],
   [
