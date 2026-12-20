@@ -4,11 +4,13 @@ Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull reque
 
 ## Updates
 
-**Linux** checks daily. AppImage and tarball installations verify the checksum and replace themselves. Debian installations download a new package for the system installer. To check manually, choose **Check for Updates…** in the window menu.
+**Linux** checks daily. AppImage and tarball installations verify the checksum and replace themselves. Debian installations download a new package for the system installer. AppImage managers such as AppManager, Gear Lever and AppImageUpdate can also update the AppImage, downloading only the changed parts. To check manually, choose **Check for Updates…** in the window menu.
 
 **macOS** uses Sparkle to check hourly while the app is open. Choose **CresoEdit → Check for Updates…** to check manually.
 
 On either platform, disable automatic checks in **Settings → Application**.
+
+On start, CresoEdit also checks for newer versions of your installed extensions and offers **Update all**. Turn this off under **Settings → Extensions**.
 
 ## Uninstall
 

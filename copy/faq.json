@@ -9,15 +9,15 @@
   ],
   [
     "Can one agent hand work to another?",
-    "Yes. Allow agents under **Settings → Agents → Delegation**, then turn on **Delegation** in a chat’s header. The chat can send a review to Codex or a quick search to a fast model. Each subagent shows as its own card with its status and steps. [Read how it works](/blog/agents-set-up-and-delegate/)."
+    "Yes. Allow agents under **Settings → AI → Delegation**, then turn on **Delegation** in a chat’s header. A Codex chat can ask Claude Code for a read-only review, or the other way round: CresoEdit prefers a reviewer from another provider and skips accounts at their usage limit. Subagents can also run in the background and answer follow-up questions on the same card. [Read how it works](/blog/codex-writes-claude-reviews/)."
   ],
   [
     "Can an agent change my CresoEdit settings?",
-    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on (off by default), an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity, MCP servers and remote access stay out of reach."
+    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on (off by default), an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
   ],
   [
     "Can I add my own MCP servers?",
-    "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`."
+    "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`. With **Allow agents to propose MCP servers** on (off by default), a chat can also suggest a new server for your approval. You enter secret values yourself."
   ],
   [
     "Which systems does CresoEdit support?",

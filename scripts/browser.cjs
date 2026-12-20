@@ -96,7 +96,9 @@ async function mobile(p) {
 async function delegation(p,format) {
   const demo=p.locator('#delegation video');
   if(!await demo.count())return;
-  assert.equal(await demo.getAttribute('poster'),'/media/delegation/'+format+'.webp');
+  // The poster is a CSS background chosen by media query, so the right image paints with the first frame.
+  assert.equal(await demo.getAttribute('poster'),null);
+  assert(await demo.evaluate((v,fmt)=>getComputedStyle(v).backgroundImage.endsWith('/media/delegation/'+fmt+'.webp")'),format));
   assert(await demo.evaluate(v=>v.paused && v.controls && v.preload==='none'));
   await p.locator('.paths a[href="#delegation"]').click();
   await p.waitForFunction(()=>document.querySelector('#delegation video').currentTime>.1);
