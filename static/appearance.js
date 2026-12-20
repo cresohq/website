@@ -30,7 +30,6 @@
   const video=one('.screen video');
   const demo=one('#delegation video');
   if(demo){
-    if(matchMedia('(max-width: 600px)').matches)demo.poster='/media/delegation/portrait.webp';
     one('.paths a[href="#delegation"]').onclick=()=>demo.play().catch(()=>{});
   }
   const control=one('.play');
