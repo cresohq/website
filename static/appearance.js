@@ -28,6 +28,11 @@
   }
   const screens=all('img[src^="/captures/espresso/"]:not(.swatch img)');
   const video=one('.screen video');
+  const demo=one('#delegation video');
+  if(demo){
+    if(matchMedia('(max-width: 600px)').matches)demo.poster='/media/delegation/portrait.webp';
+    one('.paths a[href="#delegation"]').onclick=()=>demo.play().catch(()=>{});
+  }
   const control=one('.play');
   let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(){

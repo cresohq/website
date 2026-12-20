@@ -31,7 +31,8 @@ async function mobile(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
   assert.equal(await p.locator('.intro .meta').isVisible(), false);
-  assert(await p.locator('video').evaluate(v => v.paused));
+  assert(await p.locator('.screen video').evaluate(v => v.paused));
+  await delegation(p,'portrait');
   const toggle = p.locator('.menu summary');
   await toggle.click();
   assert(await p.locator('.menu a[href="/changelog/"]').isVisible());
@@ -92,8 +93,20 @@ async function mobile(p) {
   await p.waitForSelector('.release:nth-of-type(2)[open]');
 }
 
+async function delegation(p,format) {
+  const demo=p.locator('#delegation video');
+  if(!await demo.count())return;
+  assert.equal(await demo.getAttribute('poster'),'/media/delegation/'+format+'.webp');
+  assert(await demo.evaluate(v=>v.paused && v.controls && v.preload==='none'));
+  await p.locator('.paths a[href="#delegation"]').click();
+  await p.waitForFunction(()=>document.querySelector('#delegation video').currentTime>.1);
+  assert(await demo.evaluate((v,fmt)=>v.currentSrc.endsWith('/'+fmt+'.mp4'),format));
+  await demo.evaluate(v=>v.pause());
+}
+
 async function positioning(p) {
-  assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),'One editor. Multiple AI agents.');
+  const heading=await p.locator('#delegation').count()?'Codex builds. Claude reviews.':'One editor. Multiple AI agents.';
+  assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),heading);
   assert(await p.locator('.paths a[href="/guides/claude-code-and-codex/"]').isVisible());
   await p.locator('.prompts summary').click();
   assert.equal(await p.locator('.prompts strong:visible').count(),2);
@@ -104,13 +117,14 @@ async function desktop(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
   await positioning(p);
+  await delegation(p,'wide');
   assert.equal(await p.locator('.closer .direct').getAttribute('href'),'/download/#linux');
   await p.evaluate(()=>scrollTo(0,0));
   const links = await p.locator('.intro .package-link').evaluateAll(as=>as.map(a=>a.href));
   assert(links[0].endsWith('x86_64.AppImage') && links[1].endsWith('aarch64.AppImage'));
   await p.locator('.play').click();
-  await p.waitForFunction(() => document.querySelector('video').currentTime > .1);
-  assert(await p.locator('video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('/captures/espresso/tour.')));
+  await p.waitForFunction(() => document.querySelector('.screen video').currentTime > .1);
+  assert(await p.locator('.screen video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('/captures/espresso/tour.')));
   await p.locator('.play').click();
   await visit(p,'/download/');
   await p.locator('header .button').focus();
@@ -148,7 +162,7 @@ async function desktop(p) {
   for(const src of brandLogos)assert.match(src,/^\/media\/icons\/creso-forest-[a-f0-9]{12}\.webp$/);
   const selected=p.locator('.deck [data-step="0"]');
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
-  assert.equal(await p.locator('video').getAttribute('poster'),'/captures/forest/poster.webp');
+  assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/forest/poster.webp');
   assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/agents.webp');
   assert.equal(await p.locator('.visual img[src^="/captures/forest/remote-mobile-"]').count(),2);
   await p.getByRole('button',{name:'Next theme'}).click();
@@ -157,7 +171,7 @@ async function desktop(p) {
   assert.equal(await appearance.innerText(),'Forest');
   await p.locator('.colors [title="Sand"]').click();
   assert.equal(await p.locator('.remote-preview a[href^="/captures/sand/remote-mobile-"]').count(),2);
-  assert.equal(await p.locator('video').getAttribute('poster'),'/captures/sand/poster.webp');
+  assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/sand/poster.webp');
   await selected.click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/workspace.webp')));
   await p.keyboard.press('Escape');
@@ -166,7 +180,7 @@ async function desktop(p) {
   assert.equal(await p.locator('html').getAttribute('data-theme'),'');
   assert.equal(await selected.getAttribute('href'),'/captures/espresso/workspace.webp');
   await p.emulateMedia({colorScheme:'light'});
-  await p.waitForFunction(()=>document.querySelector('video').poster.endsWith('/linen/poster.webp'));
+  await p.waitForFunction(()=>document.querySelector('.screen video').poster.endsWith('/linen/poster.webp'));
   for(const route of ['/','/blog/remote-ssh-projects/']){
     await visit(p,route);
     const ssh=p.locator('img[src$="/ssh.webp"]').first();

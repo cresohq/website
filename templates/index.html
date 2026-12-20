@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% block head %}
+{% if r.delegation %}
+<link rel="preload" href="/media/delegation/portrait.webp" media="(max-width:600px)" as="image" fetchpriority="high">
+<link rel="preload" href="/media/delegation/wide.webp" media="(min-width:601px)" as="image" fetchpriority="high">
+{% endif %}
 <link rel="preload" href="/dusk-small.webp" media="(max-width:760px)" as="image" fetchpriority="high">
 <link rel="preload" href="/dusk.webp" media="(min-width:761px)" as="image" fetchpriority="high">
 <script type="application/ld+json">
@@ -14,17 +18,32 @@
 <div class="landscape"></div>
 <div class="intro wrap">
 <a href="/changelog/" class="version"><i></i>{{ r.tag }}<span>Free &amp; open source</span></a>
+{% if r.delegation %}
+<h1>Codex builds. <em>Claude reviews.</em></h1>
+<p>Give Codex one prompt. Claude Code can check the diff, run tests and report back in the same chat. You choose the reviewer in CresoEdit, a native code editor for Linux and macOS.</p>
+{% else %}
 <h1>One editor. <em>Multiple AI agents.</em></h1>
 <p>Run Claude Code and Codex side by side in a native code editor for Linux and macOS. Review each agent’s changes or let Creso Pilot turn GitHub issues into pull requests.</p>
+{% endif %}
 {{ ui::install(release=r,brew=config.extra.brew) }}
 </div>
-<div class="paths"><a href="/guides/claude-code-and-codex/">Try two agents together →</a><a href="/pilot/">Explore Creso Pilot →</a></div>
-<div class="screen">
-<video muted playsinline loop preload="none" width="1440" height="810" aria-label="Find a Rust function, ask about it in a sample chat and set up Creso Pilot"></video>
-<noscript><img src="/captures/espresso/poster.webp" alt="CresoEdit showing Pilot retry logic"></noscript>
-<span class="demo-label">Editor tour · Scripted sample chat</span>
-<button hidden class="play">{{ ui::icon(name="play") }}{{ ui::icon(name="pause") }}</button>
+<div class="paths">{% if r.delegation %}<a href="#delegation">Watch the review · 48s ↓</a>{% endif %}<a href="/guides/claude-code-and-codex/">Try two agents together →</a><a href="/pilot/">Explore Creso Pilot →</a></div>
+{% if r.delegation %}
+<div id="delegation">
+<video controls playsinline preload="none" poster="/media/delegation/wide.webp" aria-label="Codex adds discount codes and Claude Opus reviews the changes" aria-describedby="review-setup">
+<source media="(max-width: 600px)" src="/media/delegation/portrait.mp4" type="video/mp4">
+<source src="/media/delegation/wide.mp4" type="video/mp4">
+<track kind="captions" src="/media/delegation/en.vtt" srclang="en" label="English">
+</video>
+<details id="review-setup"><summary>How to get a second opinion automatically</summary>
+<p>In <strong>Settings → AI → Delegation</strong>, enable delegation and give Claude Opus the read-only <strong>review</strong> role. Add this rule to <code>AGENTS.md</code> in your project:</p>
+<blockquote>Always use a subagent to review your changes.</blockquote>
+<p>Turn on <strong>Delegation</strong> in your Codex chat. In this demo, one request adds discount codes. Codex asks Opus to check the changes, and Opus reports that all three tests pass. You can also swap their roles and have Codex review Claude’s work.</p>
+</details>
 </div>
+{% else %}
+{% include "tour.html" %}
+{% endif %}
 </section>
 <div class="wrap">
 <section class="partners"><h2>Works with</h2><div class="chips">{% for a in agents %}<a href="/agents/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}</div></section>
@@ -44,6 +63,11 @@
 {% endif %}</div>
 {% if feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="remote-mobile-chat",alt="Live chat on a phone") }}{% endif %}</div>{% endif %}</section>
 {% endfor %}
+{% if r.delegation %}
+<section class="why"><h2>Tour the editor</h2>
+{% include "tour.html" %}
+</section>
+{% endif %}
 {% include "theme-slider.html" %}
 <noscript><a href="/themes/">Browse all themes</a></noscript>
 <section class="stats"><h2>Release budgets</h2>

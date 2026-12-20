@@ -69,6 +69,12 @@ for path in ["sitemap.xml", "blog/atom.xml", "changelog/atom.xml"]:
         authors = doc.findall(".//{*}author/{*}name")
         assert authors and all((a.text or "").strip() not in ("", "Unknown") for a in authors), path
 release = json.loads(Path("data/release.json").read_text())
+featured = tuple(map(int, release["tag"].lstrip("v").split("."))) > (3, 6, 0)
+assert ("delegation" in ids[root / "index.html"]) == featured
+assert (root / "media/delegation").exists() == featured
+if featured:
+    for layout in ("wide", "portrait"):
+        assert 0 < (root / f"media/delegation/{layout}.mp4").stat().st_size < 7_000_000
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
            for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]])

@@ -50,7 +50,13 @@ for arch, deb in [("x86_64", "amd64"), ("aarch64", "arm64")]:
         package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb"),
         package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz")
     ]))
-save("data/release.json", dict(tag=tag, date=release["published_at"][:10],
+delegation = tuple(map(int, v.split("."))) > (3, 6, 0)
+demo = Path("static/media/delegation")
+if demo.exists():
+    shutil.rmtree(demo)
+if delegation:
+    shutil.copytree("assets/delegation", demo)
+save("data/release.json", dict(tag=tag, delegation=delegation, date=release["published_at"][:10],
      mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", False), linux=linux,
      stars=cache("repo")["stargazers_count"]))
 
