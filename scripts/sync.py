@@ -138,6 +138,17 @@ def rewrite(md, folder=""):
     return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
 
 
+def credits(md):
+    """Link GitHub logins and issue numbers in changelog prose, leaving code spans alone."""
+    def prose(text):
+        text = re.sub(r"(?<![\w@/.`])@([A-Za-z0-9](?:-?[A-Za-z0-9]){0,38})\b(?![/@])",
+                      r"[@\1](https://github.com/\1)", text)
+        issue = lambda m: f"[#{m[1]}]({repo}/issues/{m[1]})"
+        return re.sub(r"\(#\d+(?:, #\d+)*\)", lambda m: re.sub(r"#(\d+)", issue, m[0]), text)
+    parts = re.split(r"(`+[^`]*`+)", md)
+    return "".join(part if i % 2 else prose(part) for i, part in enumerate(parts))
+
+
 def og(key, title):
     out = f"static/og/{key}.png"
     lines = "\n".join(textwrap.wrap(title, 19 if key == "home" else 30))
@@ -324,6 +335,6 @@ for version, changes in zip(entries[1::2], entries[2::2]):
         continue
     path = content / "changelog" / (version.replace(".", "-") + ".md")
     date = "date = " + dates[version] if version in dates else ""
-    path.write_text(f'+++\ntitle = "{version}"\nauthors = ["CresoEdit"]\n{date}\nin_search_index = false\n+++\n' + rewrite(changes))
+    path.write_text(f'+++\ntitle = "{version}"\nauthors = ["CresoEdit"]\n{date}\nin_search_index = false\n+++\n' + credits(rewrite(changes)))
 og("changelog", "Changelog")
 og("blog", "Engineering notes")
