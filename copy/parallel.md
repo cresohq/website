@@ -1,6 +1,6 @@
 ## Start two chats
 
-1. [Install CresoEdit](/download/) and open a project you trust. Under **Settings → Agents**, enable [Claude Code](/agents/claude-code/) and [Codex](/agents/codex/). Sign in to each provider. Your existing plan limits apply.
+1. [Install CresoEdit](/download/) and open a project you trust. Under **Settings → Providers**, enable [Claude Code](/agents/claude-code/) and [Codex](/agents/codex/). Sign in to each provider. Your existing plan limits apply.
 2. Open the AI workspace with `Ctrl+I` on Linux or `⌘I` on macOS. Start a chat and choose **Claude Code** in its header.
 3. Send the first prompt below. While Claude works, start a **new chat** in the same project and select **Codex**. Switching providers in the original chat would carry its recent conversation forward.
 

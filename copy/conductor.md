@@ -21,7 +21,7 @@ You can keep your Git branches. Start fresh chats in CresoEdit and bring over an
    git worktree add -b fix-empty-search ../search-fix HEAD
    ```
 
-3. Open `../search-fix` in CresoEdit. Connect an agent under **Settings → Agents**, then press `Ctrl+L` to ask for the fix. Your original checkout stays on its current branch.
+3. Open `../search-fix` in CresoEdit. Connect an agent under **Settings → Providers**, then press `Ctrl+L` to ask for the fix. Your original checkout stays on its current branch.
 
 ![Git diff on Linux](/media/linux/git.webp)
 
