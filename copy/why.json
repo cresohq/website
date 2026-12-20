@@ -2,7 +2,7 @@
   [
     "agents",
     "COUNT agents, one editor",
-    "Run Claude Code and Codex in separate chats, or switch providers mid-conversation."
+    "Run Claude Code and Codex in separate chats, let one review the other’s changes, or switch providers mid-conversation."
   ],
   [
     "guides/claude-code-and-codex",

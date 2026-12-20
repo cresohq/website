@@ -3,7 +3,7 @@
     "agents",
     "Parallel chats",
     "One agent fixes the bug. Another writes the test.",
-    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let one chat hand the review to another agent. Open Changed files in each chat to compare the edits, then run the test in the terminal.",
+    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal.",
     "agents"
   ],
   [
@@ -45,14 +45,14 @@
     "extensions",
     "Extensions",
     "Open a spreadsheet beside your code.",
-    "Edit CSV files and Excel workbooks in a grid, or inspect a binary file byte by byte. Build your own commands, panels and agent tools in Rust.",
+    "Edit CSV files and Excel workbooks in a grid, or inspect a binary file byte by byte. Update every extension in one click and build your own commands, panels and agent tools in Rust.",
     "language-extensions"
   ],
   [
     "remote",
     "Remote Companion",
     "Approve the next step from your phone.",
-    "Pair with a one-time QR code. Read replies, approve tool requests, attach a screenshot or start a new chat while you’re away from your desk.",
+    "Pair with a one-time QR code. Read replies, approve tool requests, switch a chat to another provider or start a new chat while you’re away from your desk.",
     "remote-mobile-pilot"
   ]
 ]
