@@ -22,6 +22,6 @@ CresoEdit's own [AGENTS.md](https://github.com/cresohq/cresoedit/blob/main/AGENT
 
 The server runs on a local socket that only your user can open, and each chat gets its own random token. The token is revoked when you archive the chat, switch its provider, or leave it parked. Remote SSH sessions don't get the server.
 
-The server is on by default, and you can turn it off under **Settings → Agents** or in the setup wizard. When it is off, there is no socket, no background thread and no work at all. When it is on, it does nothing until an agent calls a tool. The render-count checks passed with no changes to their baselines.
+The server is on by default, and you can turn it off under **Settings → MCP Servers → Let agents see the editor and other agents** or in the setup wizard. When it is off, there is no socket, no background thread and no work at all. When it is on, it does nothing until an agent calls a tool. The render-count checks passed with no changes to their baselines.
 
 [Download CresoEdit](/docs/downloads/) and ask an agent who else is working on your repository.

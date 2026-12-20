@@ -1,6 +1,6 @@
 ## Connect {name}
 
-1. Open **Settings → Agents**. Find **{provider}** and install or enable its CLI ({cli}).
+1. Open **Settings → Providers**. Find **{provider}** and install or enable its CLI ({cli}).
 2. Connect your provider account if required. {notes}
 3. Return to your project, press `Ctrl+L` on Linux or `⌘L` on macOS and pick **{name}** in the chat header.
 

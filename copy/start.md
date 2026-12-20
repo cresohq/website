@@ -6,7 +6,7 @@ Use Quick Open (`Ctrl+T` on Linux or `⌘T` on macOS) to find a file. To search 
 
 ## Give one agent a small task
 
-1. In **Settings → Agents**, install a [supported agent](/agents/) and sign in.
+1. In **Settings → Providers**, install a [supported agent](/agents/) and sign in.
 2. Select a function and press `Ctrl+Shift+L` on Linux or `⌘⇧L` on macOS to attach it to a chat.
 3. Ask the agent to explain one edge case and write a test for it without changing the function. Open **Changed files** and check the diff.
 
