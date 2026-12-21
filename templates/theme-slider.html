@@ -1,5 +1,6 @@
 <section id="theme-picker" class="picker" hidden aria-label="Choose a theme" aria-roledescription="carousel">
 {% if key=="home" %}<h2>Choose your theme</h2>{% endif %}
+<p>Want a custom theme? Ask your agent in CresoEdit chat.<br>“Create a dark theme with a midnight blue background and mint green accents.”</p>
 <div class="deck">
 {% for theme in themes %}
 {% set slug=theme.name | slugify %}
