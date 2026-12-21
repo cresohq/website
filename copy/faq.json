@@ -20,6 +20,10 @@
     "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`. With **Allow agents to propose MCP servers** on (off by default), a chat can also suggest a new server for your approval. You enter secret values yourself."
   ],
   [
+    "Can I dictate prompts offline?",
+    "Yes. Download a Whisper model under **Settings → Speech** and click the microphone in a chat's message box. **Large Turbo** is the most accurate, also when you mix languages. Add names and technical terms under **Vocabulary** so Whisper spells them right. Your voice never leaves your computer."
+  ],
+  [
     "Which systems does CresoEdit support?",
     "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements."
   ],

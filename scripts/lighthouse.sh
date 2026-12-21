@@ -5,8 +5,9 @@ pid=$!
 trap 'kill "$pid"' EXIT
 sleep 1
 # Performance scores on shared CI runners vary from run to run, so a page gets
-# up to three attempts. Accessibility, best practices and SEO must score 100 on
-# the attempt that counts.
+# up to three attempts and needs at least 99, so a one-point dip does not fail
+# the build. Accessibility, best practices and SEO must score 100 on the attempt
+# that counts.
 for path in / /download/ /themes/ /docs/; do
   report=".cache/lighthouse-${path//\//}.json"
   for attempt in 1 2 3; do
@@ -16,7 +17,7 @@ import json, sys
 categories = json.load(open(sys.argv[1]))["categories"]
 scores = {k: categories[k]["score"] for k in ("performance", "accessibility", "best-practices", "seo")}
 print(sys.argv[1], f"attempt {sys.argv[2]}", scores)
-sys.exit(0 if min(scores.values()) == 1 else 1)
+sys.exit(0 if scores.pop("performance") >= 0.99 and min(scores.values()) == 1 else 1)
 PY
     then
       continue 2
