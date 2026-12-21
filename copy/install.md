@@ -1,6 +1,6 @@
 ## Requirements
 
-Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull requests. Claude Code and Pi need Node.js and npm. Pi requires Node.js 22.19 or later. [Check the setup for your agent](/agents/).
+Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull requests. Pi needs Node.js 22.19 or later. Claude Code needs Node.js and npm only if you install its adapter manually with npm. [Check the setup for your agent](/agents/).
 
 ## Updates
 

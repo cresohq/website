@@ -101,8 +101,27 @@ save("data/icons.json", icons)
 
 
 def section(name, level="##"):
-    body = readme.split(f"\n{level} {name}\n", 1)[1]
-    return re.split(rf"^#{{1,{len(level)}}} ", body, maxsplit=1, flags=re.M)[0].strip()
+    lines = []
+    fenced = False
+    for line in readme.split(f"\n{level} {name}\n", 1)[1].splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        # A shell comment inside a code block is not a heading.
+        elif not fenced and re.match(rf"#{{1,{len(level)}}} ", line):
+            break
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def release_summary(version, changes):
+    """Describe a release for search results: its highlight, or its first bullets."""
+    text = highlights.get(version)
+    if not text:
+        bullets = [" ".join(b.split()) for b in re.findall(r"^- (.+(?:\n  .+)*)", changes, flags=re.M)]
+        text = " ".join(bullets) or changes
+        text = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", text)
+        text = " ".join(re.sub(r"[*`#>]", "", text).split())
+    return textwrap.shorten(f"CresoEdit {version}: {text}", 158, placeholder="…")
 
 
 def gallery(match):
@@ -315,7 +334,8 @@ for slug, title, source, intro in [
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
 page("docs/shortcuts", "Keyboard shortcuts", "Default bindings, Linux shortcuts and Emacs presets.", section("Keyboard shortcuts"))
 page("docs/build-from-source", "Build from source", "Compile the editor on a Linux or macOS workstation.",
-     section("Build from source") + f"\n\n[Contributing]({repo}#contributing)")
+     rewrite(section("Build from source")) +
+     f"\n\nTo send a change, read the [contributing guide]({repo}#contributing).")
 save("data/docs.json", docs)
 for slug, title in [("imprint", "Imprint · Impressum"), ("privacy", "Privacy · Datenschutz")]:
     page("legal/" + slug, title, "CresoEdit website · " + title, Path("copy/" + slug + ".md").read_text())
@@ -327,6 +347,7 @@ for post in sorted(Path("posts").glob("*.md")):
 feed_section("changelog", "Changelog")
 dates = {r["tag_name"].lstrip("v"): r["published_at"] for r in cache("history") if r["published_at"]}
 dates[v] = release["published_at"]
+highlights = json.loads(Path("copy/release-highlights.json").read_text())
 entries = re.split(r"^## (\d+\.\d+\.\d+)\s*$", (app / "CHANGELOG.md").read_text(), flags=re.M)
 if v not in entries:
     raise ValueError(f"No changelog for {v}")
@@ -335,6 +356,7 @@ for version, changes in zip(entries[1::2], entries[2::2]):
         continue
     path = content / "changelog" / (version.replace(".", "-") + ".md")
     date = "date = " + dates[version] if version in dates else ""
-    path.write_text(f'+++\ntitle = "{version}"\nauthors = ["CresoEdit"]\n{date}\nin_search_index = false\n+++\n' + credits(rewrite(changes)))
+    path.write_text(f'+++\ntitle = "{version}"\nauthors = ["CresoEdit"]\n{date}\nin_search_index = false\n'
+                    f'[extra]\nsummary = {json.dumps(release_summary(version, changes), ensure_ascii=False)}\n+++\n' + credits(rewrite(changes)))
 og("changelog", "Changelog")
 og("blog", "Engineering notes")

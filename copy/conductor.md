@@ -27,6 +27,6 @@ You can keep your Git branches. Start fresh chats in CresoEdit and bring over an
 
 ## Will it fit my setup?
 
-CresoEdit is free and open source. Provider fees and usage limits still apply. Linux support is newer than macOS support. Check the [Linux port notes](/docs/linux/) for known desktop and keyboard issues before switching your daily work over.
+CresoEdit is free and open source. Provider fees and usage limits still apply. CresoEdit is used every day on Linux and tested on Omarchy. Check the [Linux port notes](/docs/linux/) for desktop and keyboard differences.
 
 *CresoEdit is independent of Conductor.*

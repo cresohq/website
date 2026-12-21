@@ -13,7 +13,7 @@
 {% set key=page.extra.key | default(value="changelog") %}
 {% set title=page.extra.seo | default(value=page.title) %}
 {% set title=title ~ " | CresoEdit" %}
-{% set desc=page.description | default(value="Release notes for CresoEdit " ~ page.title) %}
+{% set desc=page.extra.summary | default(value=page.description) %}
 {% elif section and section.title %}
 {% set key=section.extra.key | default(value=section.title | lower) %}
 {% set title=section.title ~ " | CresoEdit" %}

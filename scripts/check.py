@@ -101,6 +101,7 @@ for theme in json.loads(Path("data/themes.json").read_text()):
     videos = [(folder / f"tour.{ext}").stat().st_size for ext in ("mp4", "webm")]
     assert min(videos) > 0 and sum(videos) <= 3000000, slug
 assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
+assert "cargo run" in (root / "docs/build-from-source/index.html").read_text()
 assert {"linux", "mac"} <= ids[root / "download/index.html"]
 assert all("/docs/" in url or url == base for url in
            json.loads((root / "search_index.en.json").read_text())["documentStore"]["docs"])

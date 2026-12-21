@@ -20,6 +20,11 @@
 <div class="linux"><span>AppImage</span><a class="package-link" href="{{ release.linux.0.packages.0.url }}">Intel / AMD</a><a class="package-link" href="{{ release.linux.1.packages.0.url }}">ARM64</a></div>
 </div>
 <div class="meta"><span class="mac">Apple Silicon · macOS 13+ · {{ release.mac.size }}</span><span class="linux">Also available as .deb and .tar.gz</span> <b>·</b> <a href="/download/">All downloads</a></div>
+{{ self::windows() }}
+{% endmacro %}
+
+{% macro windows() %}
+<p class="windows">Windows support is planned. <a href="{{ config.extra.repo }}/discussions">Follow progress in Discussions</a></p>
 {% endmacro %}
 
 {% macro brand() %}
