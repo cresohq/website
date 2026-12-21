@@ -127,7 +127,7 @@ em{font-style:normal}
 .visual img,.prose img{cursor:zoom-in}
 .remote-preview>*{width:min(46%,198px)}
 .features-preview img{width:min(100%,560px)}
-.stats{border-block:1px solid var(--border);margin-top:60px}
+.stats{border-block:1px solid var(--border)}
 .stats div{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0;gap:28px}
 .stats strong{display:block;color:var(--fg);font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:-.05em}
 .closer p{margin:20px auto 32px}
@@ -236,9 +236,9 @@ fieldset label:focus-within{outline:2px solid var(--link);outline-offset:3px}
 .swatch{border-radius:10px;background:var(--panel);border:1px solid var(--border);overflow:hidden}
 /* Reserve space while the script selects the initial theme. */
 html[data-os] .picker[hidden]{display:block!important;visibility:hidden}
-.picker{scroll-margin-top:82px;text-align:center;padding-bottom:38px;border-bottom:1px solid var(--border)}
+.picker{scroll-margin-top:82px;text-align:center;padding-bottom:38px}
 .row+.picker{padding:52px 0 28px}
-.interior .picker{margin-bottom:32px}
+.interior .picker{margin-bottom:32px;border-bottom:1px solid var(--border)}
 .deck{position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;--size:47%;padding:36px 0 42px}
 .deck:before{content:"";display:block;width:var(--size);aspect-ratio:16/9}
 .deck a{position:absolute;top:36px;left:50%;width:var(--size);border-radius:clamp(7px,1vw,14px);overflow:hidden;box-shadow:0 12px 30px #0004;transform:translateX(calc(-50% + var(--drag,0px) + var(--x,0%))) perspective(1050px) rotateY(var(--angle,0deg)) scale(var(--scale,1))}
@@ -377,7 +377,6 @@ body:has(.viewer[open]){overflow:hidden}
  .row,.row:nth-child(even){flex-direction:column;gap:22px}
  .visual{width:100%}
  .stats div{grid-template-columns:1fr 1fr}
- .stats{margin-top:0}
  .foot{display:grid;grid-template-columns:1fr 1fr}
  .foot>div:first-child{grid-column:span 2}
  .interior{padding-top:40px}
