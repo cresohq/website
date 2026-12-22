@@ -34,13 +34,17 @@ async function mobile(p) {
   assert(await p.locator('.screen video').evaluate(v => v.paused));
   await film(p);
   await delegation(p,'portrait');
+  await p.evaluate(()=>scrollTo(0,0));
   const toggle = p.locator('.menu summary');
   await toggle.click();
   assert(await p.locator('.menu a[href="/changelog/"]').isVisible());
   await p.keyboard.press('Escape');
   assert(await toggle.evaluate(el => el === document.activeElement && !el.parentElement.open));
   await toggle.click();
-  await p.touchscreen.tap(12,420);
+  // Chrome moves a tap to a link near the finger, so stay clear of the download button.
+  const button=await p.locator('.intro .direct').boundingBox();
+  await p.touchscreen.tap(12,button.y-45);
+  assert.equal(new URL(p.url()).pathname,'/');
   assert.equal(await p.locator('.menu nav').isVisible(),false);
   assert.equal(await p.locator('.picker strong').innerText(),'Linen');
   const deck=p.locator('.deck');
