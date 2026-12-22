@@ -30,7 +30,9 @@ The browser checks use the same local server. Run `node scripts/browser.cjs` wit
 
 ## Deployment
 
-The workflow builds on main, pull requests, manual runs, a daily schedule and the `app-release` repository dispatch event. Every 20 minutes a release check rebuilds the site once a new app release has all its packages and checksums and the live download page does not show it yet. The site uses the versioned release assets directly.
+The workflow builds on main, pull requests, manual runs, a daily schedule and the `app-release` repository dispatch event. Every 20 minutes a release check rebuilds the site once a new app release has all its packages and checksums and the live download page does not show it yet.
+
+The sync step generates Cloudflare Pages 302 rules in `static/_redirects` for the current release. Filter HTTP requests on `edit.creso.dev` by paths starting with `/get/`. Use exact paths for individual packages. Windows setup uses `/get/windows`, the portable ZIP uses `/get/windows/zip`, and the Apple Silicon ZIP uses `/get/macos`. The x64 and ARM64 AppImages use `/get/linux` and `/get/linux/arm64`. Debian and tar archives use `/get/linux/{amd64,arm64}/{deb,tar}`. Checksums link directly to GitHub. Counts include bots and repeat requests and exclude direct GitHub downloads. They cannot establish installations. Local Zola and Python servers do not execute Pages redirects.
 
 Public deployment starts disabled. Confirm the production URL in `config.toml` and complete and review both legal pages. The first main build creates the Cloudflare Pages direct-upload project `cresoedit` with production branch `main` if it is missing. Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then set the Actions variable `PAGES_ENABLED` to `true`. Dispatch the workflow. Same-repository pull requests use preview branches. Configure custom domains, redirects and search engine verification after DNS is available. The site ships without an analytics beacon.
 

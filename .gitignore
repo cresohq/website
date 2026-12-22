@@ -4,6 +4,7 @@
 /data/
 /static/media/
 /static/og/
+/static/_redirects
 /static/processed_images/
 /public/
 /.sass-cache/

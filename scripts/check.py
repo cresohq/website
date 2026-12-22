@@ -53,8 +53,18 @@ for path in root.rglob("*.html"):
     if size > 5120:
         errors.append(f"{path}: inline JS exceeds 5 KiB")
 
+release = json.loads(Path("data/release.json").read_text())
+packages = [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]]
+packages.extend((release["windows"] or {}).values())
+prefix = f"https://github.com/cresohq/cresoedit/releases/download/{release['tag']}/"
+rules = (root / "_redirects").read_text().splitlines()
+assert sorted(rules) == sorted(f"{p['url']} {prefix}{p['name']} 302" for p in packages)
+routes = {p["url"] for p in packages}
+assert len(routes) == len(packages)
 for path, link in links:
     url = urlsplit(urljoin(base + str(path.relative_to(root)), link))
+    if link in routes:
+        continue
     if url.hostname != urlsplit(base).hostname:
         continue
     target = root / url.path.lstrip("/")
@@ -68,7 +78,6 @@ for path in ["sitemap.xml", "blog/atom.xml", "changelog/atom.xml"]:
     if path.endswith("atom.xml"):
         authors = doc.findall(".//{*}author/{*}name")
         assert authors and all((a.text or "").strip() not in ("", "Unknown") for a in authors), path
-release = json.loads(Path("data/release.json").read_text())
 featured = tuple(map(int, release["tag"].lstrip("v").split("."))) > (3, 6, 0)
 assert ("delegation" in ids[root / "index.html"]) == featured
 assert (root / "media/delegation").exists() == featured
@@ -81,9 +90,7 @@ if release["windows"]:
     for layout in ("wide", "portrait"):
         assert 0 < (root / f"media/film/{layout}.mp4").stat().st_size < 25_000_000
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
-assert all(x["url"] in (root / "download/index.html").read_text()
-           for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]]
-           + list((release["windows"] or {}).values()))
+assert routes <= {link for path, link in links if path == root / "download/index.html"}
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
 # Theme switching rewrites /captures/espresso/… to the active theme. Every WebP
 # under espresso must therefore exist (non-empty) in every other theme folder,

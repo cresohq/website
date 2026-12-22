@@ -140,7 +140,7 @@ async function desktop(p) {
   assert.equal(await p.locator('.closer .direct').getAttribute('href'),'/download/#linux');
   await p.evaluate(()=>scrollTo(0,0));
   const links = await p.locator('.intro .package-link').evaluateAll(as=>as.map(a=>a.href));
-  assert(links[0].endsWith('x86_64.AppImage') && links[1].endsWith('aarch64.AppImage'));
+  assert.deepEqual(links.map(link=>new URL(link).pathname), ['/get/linux','/get/linux/arm64']);
   await p.locator('.play').click();
   await p.waitForFunction(() => document.querySelector('.screen video').currentTime > .1);
   assert(await p.locator('.screen video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('/captures/espresso/tour.')));
@@ -221,12 +221,15 @@ async function desktop(p) {
       await visit(p,'/');
       assert.match(await p.locator('.closer .direct').innerText(),/Apple Silicon/);
       assert.match(await p.locator('.intro .direct').innerText(),/Apple Silicon/);
+      assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/get/macos');
     });
     await test(browser,{userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, async p=>{
       await visit(p,'/');
       for(const area of ['.intro','.closer']){
         assert.match(await p.locator(area+' .direct').innerText(),/for Windows \(x64\)/);
-        assert.match(await p.locator(area+' .direct').getAttribute('href'),/-windows-x86_64-setup\.exe$|^\/download\/#windows$/);
+        const href = await p.locator(area+' .direct').getAttribute('href');
+        assert(['/get/windows','/download/#windows'].includes(href));
+        if(href==='/get/windows') assert.equal(await p.locator(area+' .meta .windows a').getAttribute('href'),'/get/windows/zip');
         assert(await p.locator(area+' .meta .windows').isVisible());
       }
       await visit(p,'/download/');
@@ -242,8 +245,9 @@ async function desktop(p) {
         heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top
       ), 'Download requirements must appear below their heading');
       // One macOS ZIP and six Linux packages with checksums; Windows adds a button and two packages with checksums.
-      const windows=await p.locator('#windows .button').count()?5:0;
-      assert.equal(await p.locator('.platforms a[href*="/releases/download/"]:visible').count(),13+windows);
+      const windows=await p.locator('#windows .button').count();
+      assert.equal(await p.locator('.platforms a[href^="/get/"]:visible').count(),7+3*windows);
+      assert.equal(await p.locator('.platforms a[href$=".sha256"]:visible').count(),6+2*windows);
     });
     assert.deepEqual(failures,[]);
     console.log('Desktop, mobile and no-JavaScript browser checks passed.');

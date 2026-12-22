@@ -34,11 +34,17 @@ release = cache("latest")
 tag = release["tag_name"]
 v = tag.removeprefix("v")
 assets = {a["name"]: a for a in release["assets"]}
+redirects = {}
 
 
-def package(label, name, checksum=True):
+def package(label, name, route, checksum=True):
     asset = assets[name]
-    return dict(name=name, label=label, url=asset["browser_download_url"],
+    url = f"/get/{route}"
+    target = asset["browser_download_url"]
+    if url in redirects or target != f"{repo}/releases/download/{tag}/{name}":
+        raise ValueError(f"Invalid download mapping: {url} -> {target}")
+    redirects[url] = target
+    return dict(name=name, label=label, url=url,
                 size=f"{asset['size']/1e6:.1f} MB",
                 checksum=assets[name + ".sha256"]["browser_download_url"] if checksum else "")
 
@@ -46,15 +52,15 @@ def package(label, name, checksum=True):
 linux = []
 for arch, deb in [("x86_64", "amd64"), ("aarch64", "arm64")]:
     linux.append(dict(arch=arch, packages=[
-        package("AppImage", f"CresoEdit-{v}-{arch}.AppImage"),
-        package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb"),
-        package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz")
+        package("AppImage", f"CresoEdit-{v}-{arch}.AppImage", "linux" if arch == "x86_64" else "linux/arm64"),
+        package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb", f"linux/{deb}/deb"),
+        package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz", f"linux/{deb}/tar")
     ]))
 # The first release with Windows packages is 4.0.0.
 windows = None
 if tuple(map(int, v.split("."))) >= (4, 0, 0):
-    windows = dict(setup=package("Setup", f"cresoedit-{v}-windows-x86_64-setup.exe"),
-                   zip=package("Portable ZIP", f"cresoedit-{v}-windows-x86_64.zip"))
+    windows = dict(setup=package("Setup", f"cresoedit-{v}-windows-x86_64-setup.exe", "windows"),
+                   zip=package("Portable ZIP", f"cresoedit-{v}-windows-x86_64.zip", "windows/zip"))
 # The app moves its README links in a separate job, which can finish after this build.
 readme = re.sub(rf"\[`([^`]*?)(\d+\.\d+\.\d+)([^`]*)`\]\({re.escape(repo)}/releases/download/v\2/\1\2\3\)",
                 rf"[`\g<1>{v}\g<3>`]({repo}/releases/download/v{v}/\g<1>{v}\g<3>)", readme)
@@ -71,8 +77,12 @@ if film.exists():
 if windows:
     shutil.copytree("assets/film", film)
 save("data/release.json", dict(tag=tag, delegation=delegation, date=release["published_at"][:10],
-     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", False), linux=linux, windows=windows,
+     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", "macos", checksum=False), linux=linux, windows=windows,
      stars=cache("repo")["stargazers_count"]))
+Path("static/_redirects").write_text("".join(
+    f"{route} {target} 302\n" for route, target in redirects.items()))
+for route, target in redirects.items():
+    readme = readme.replace(f"]({target})", f"]({route})")
 
 themes = []
 icons = []
