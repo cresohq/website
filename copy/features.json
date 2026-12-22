@@ -46,7 +46,7 @@
     "Extensions",
     "Open a spreadsheet beside your code.",
     "Edit CSV files and Excel workbooks in a grid, or inspect a binary file byte by byte. Update every extension in one click and build your own commands, panels and agent tools in Rust.",
-    "language-extensions"
+    "tables"
   ],
   [
     "remote",

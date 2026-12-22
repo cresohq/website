@@ -9,7 +9,7 @@ for session in "$source_dir"/*; do
   [[ $name != carbon-hc ]] || name=carbon-high-contrast
   out=static/captures/$name
   mkdir -p "$out/linux"
-  for scene in workspace agents creso-pilot pull-requests language-extensions git-branch-switcher remote-desktop ssh linux/{editor,agent-chat,git,themes}; do
+  for scene in workspace agents creso-pilot pull-requests language-extensions tables git-branch-switcher remote-desktop ssh linux/{editor,agent-chat,git,themes}; do
     [[ -f "$session/$scene.png" ]] || continue
     "$im" "$session/$scene.png" -quality 91 "$out/$scene.webp"
   done

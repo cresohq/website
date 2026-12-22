@@ -181,12 +181,13 @@ def og(key, title):
 
 docs = []
 scenes = {
-    "agents": "A full-window agent chat explaining Pilot retry timing",
+    "agents": "A Claude Code chat with a search fix, next to a Codex chat in the chat list",
     "workspace": "Pilot retry code with an agent chat and the project tree",
     "creso-pilot": "Pilot with three sample issues in the queue",
     "pull-requests": "Sample pull requests with review and check status",
     "git-branch-switcher": "Git branch search and local branches",
     "language-extensions": "Rust in the Extensions sidebar",
+    "tables": "A CSV file in Creso Tables next to TypeScript code",
     "remote-desktop": "Remote Companion settings on desktop",
     "linux/editor": "CresoEdit on Linux with a Rust file and the project tree",
     "linux/agent-chat": "Agent chat alongside the Rust editor on Linux",
