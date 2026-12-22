@@ -103,7 +103,8 @@ em{font-style:normal}
 #review-setup summary{font-weight:650;color:var(--link);cursor:pointer}
 #review-setup blockquote{margin:1em 0;border-left:3px solid var(--primary);padding-left:16px}
 @media(max-width:600px){
- #delegation video{aspect-ratio:9/16;width:min(100%,45svh);margin:auto;background-image:url(/media/delegation/portrait.webp)}
+ #delegation video,#film video{aspect-ratio:9/16;width:min(100%,45svh);margin:auto;background-image:url(/media/delegation/portrait.webp)}
+ #film video{background-image:url(/media/film/portrait.webp)}
 }
 .screen:has(noscript img) video{display:none}
 .play{position:absolute;right:2%;bottom:5%;border-radius:50%;border:1px solid #ffffff4a;width:42px;height:42px;background:#131329e0;display:grid;place-items:center}

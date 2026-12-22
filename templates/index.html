@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block head %}
 {% if r.windows %}
-<link rel="preload" href="/media/film/wide.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/media/film/portrait.webp" media="(max-width:600px)" as="image" fetchpriority="high">
+<link rel="preload" href="/media/film/wide.webp" media="(min-width:601px)" as="image" fetchpriority="high">
 {% elif r.delegation %}
 <link rel="preload" href="/media/delegation/portrait.webp" media="(max-width:600px)" as="image" fetchpriority="high">
 <link rel="preload" href="/media/delegation/wide.webp" media="(min-width:601px)" as="image" fetchpriority="high">
@@ -32,10 +33,12 @@
 <div class="paths">{% if r.windows %}<a href="#film">Watch the film · 98s ↓</a>{% endif %}{% if r.delegation %}<a href="#delegation">Watch the review · 48s ↓</a>{% endif %}<a href="/guides/claude-code-and-codex/">Try two agents together →</a><a href="/pilot/">Explore Creso Pilot →</a></div>
 {% if r.windows %}
 <div id="film">
-<video controls playsinline preload="none" poster="/media/film/wide.webp" aria-label="CresoEdit in 98 seconds: nine agents in one window, a review by Claude, four GitHub issues merged by Creso Pilot, the phone companion and the themes">
+<video controls playsinline preload="none" aria-label="CresoEdit in 98 seconds: nine agents in one window, a review by Claude, four GitHub issues merged by Creso Pilot, the phone companion and the themes">
+<source media="(max-width: 600px)" src="/media/film/portrait.mp4" type="video/mp4">
 <source src="/media/film/wide.mp4" type="video/mp4">
 <track kind="captions" src="/media/film/en.vtt" srclang="en" label="English">
 </video>
+<script>document.querySelector('#film video').poster='/media/film/'+(matchMedia('(max-width:600px)').matches?'portrait':'wide')+'.webp'</script>
 </div>
 {% elif r.delegation %}
 {% include "delegation.html" %}

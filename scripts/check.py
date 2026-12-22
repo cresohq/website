@@ -78,7 +78,8 @@ if featured:
 assert ("film" in ids[root / "index.html"]) == bool(release["windows"])
 if release["windows"]:
     # Cloudflare Pages refuses files over 25 MiB.
-    assert 0 < (root / "media/film/wide.mp4").stat().st_size < 25_000_000
+    for layout in ("wide", "portrait"):
+        assert 0 < (root / f"media/film/{layout}.mp4").stat().st_size < 25_000_000
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
            for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]]

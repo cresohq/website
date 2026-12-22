@@ -32,7 +32,7 @@ async function mobile(p) {
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
   assert.equal(await p.locator('.intro .meta').isVisible(), false);
   assert(await p.locator('.screen video').evaluate(v => v.paused));
-  await film(p);
+  await film(p,'portrait');
   await delegation(p,'portrait');
   await p.evaluate(()=>scrollTo(0,0));
   const toggle = p.locator('.menu summary');
@@ -111,12 +111,14 @@ async function delegation(p,format) {
   await demo.evaluate(v=>v.pause());
 }
 
-async function film(p) {
+async function film(p,format) {
   const video=p.locator('#film video');
   if(!await video.count())return;
-  assert(await video.evaluate(v=>v.paused && v.controls && v.preload==='none' && v.poster.endsWith('/media/film/wide.webp')));
+  assert.equal(await video.getAttribute('poster'),'/media/film/'+format+'.webp');
+  assert(await video.evaluate(v=>v.paused && v.controls && v.preload==='none'));
   await p.locator('.paths a[href="#film"]').click();
   await p.waitForFunction(()=>document.querySelector('#film video').currentTime>.1);
+  assert(await video.evaluate((v,fmt)=>v.currentSrc.endsWith('/'+fmt+'.mp4'),format));
   await video.evaluate(v=>v.pause());
 }
 
@@ -133,7 +135,7 @@ async function desktop(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
   await positioning(p);
-  await film(p);
+  await film(p,'wide');
   await delegation(p,'wide');
   assert.equal(await p.locator('.closer .direct').getAttribute('href'),'/download/#linux');
   await p.evaluate(()=>scrollTo(0,0));
