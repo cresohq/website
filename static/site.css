@@ -74,7 +74,7 @@ em{font-style:normal}
 .direct{gap:0;white-space:pre;height:52px}
 .direct svg{margin-right:10px}
 @media(width<=400px){
- .install .direct{font-size:.86rem;padding-inline:10px}
+ .install .direct{white-space:normal;height:auto;min-height:52px;font-size:.92rem;padding:8px 12px;max-width:100%}
 }
 .direct span:not(:empty){margin-left:.27em}
 .command{display:inline-flex;gap:16px;justify-content:space-between;border:1px solid var(--border);padding:0 6px 0 16px;min-height:52px;background:var(--panel);border-radius:10px;text-align:left;max-width:100%}
