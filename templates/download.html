@@ -18,7 +18,8 @@
 <h3>Portable ZIP</h3><p>Unpack the folder anywhere and start <code>cresoedit.exe</code>. To update, replace the folder.</p>
 {% for pkg in [r.windows.setup, r.windows.zip] %}<div class="package"><a aria-label="Windows {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="Windows {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}
 <p>The packages have no Windows publisher certificate, so SmartScreen may show “Windows protected your PC”. Choose <strong>More info → Run anyway</strong>.</p>
-{% else %}<p>The first Windows packages come with CresoEdit 4.0.0: a setup program that needs no admin rights, and a portable ZIP. <a href="{{ repo }}/releases">Check the releases</a>.</p>
+{% else %}<p>The first Windows packages come with CresoEdit 4.0.0: a setup program that needs no admin rights, and a portable ZIP.</p>
+<p><a href="{{ repo }}/releases">All releases on GitHub</a></p>
 {% endif %}<p><a href="/windows/">CresoEdit on Windows</a></p></section>
 </div>
 {% set history=get_section(path="changelog/_index.md") %}
