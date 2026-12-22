@@ -1,4 +1,3 @@
-{{ ui::windows() }}
 <div class="platforms">
 <section id="mac"><h2>macOS</h2><p>Apple Silicon · macOS 13 Ventura or later</p>
 <a class="button" href="{{ r.mac.url }}">{{ ui::icon(name="download") }} Download ZIP · {{ r.mac.size }}</a>
@@ -13,6 +12,14 @@
 <h3>Debian / Ubuntu</h3>{{ ui::command(text="sudo apt install ./cresoedit_*.deb") }}
 <h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}
 <p><a href="/linux/">Linux keyboard shortcuts and port notes</a></p></section>
+<section id="windows"><h2>Windows</h2><p>x64 · Preview</p>
+{% if r.windows %}<a class="button" href="{{ r.windows.setup.url }}">{{ ui::icon(name="download") }} Download setup · {{ r.windows.setup.size }}</a>
+<h3>Setup</h3><p>Installs for your Windows user, without admin rights. It asks before it adds CresoEdit to the Explorer menu or your <code>PATH</code>, and it updates itself from inside the app.</p>
+<h3>Portable ZIP</h3><p>Unpack the folder anywhere and start <code>cresoedit.exe</code>. To update, replace the folder.</p>
+{% for pkg in [r.windows.setup, r.windows.zip] %}<div class="package"><a aria-label="Windows {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="Windows {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}
+<p>The packages have no Windows publisher certificate, so SmartScreen may show “Windows protected your PC”. Choose <strong>More info → Run anyway</strong>.</p>
+{% else %}<p>The first Windows packages come with CresoEdit 4.0.0: a setup program that needs no admin rights, and a portable ZIP. <a href="{{ repo }}/releases">Check the releases</a>.</p>
+{% endif %}<p><a href="/windows/">CresoEdit on Windows</a></p></section>
 </div>
 {% set history=get_section(path="changelog/_index.md") %}
 <p><a href="{{ history.pages.0.path }}">What’s new in v{{ history.pages.0.title }} →</a></p>

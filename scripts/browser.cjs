@@ -32,6 +32,7 @@ async function mobile(p) {
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
   assert.equal(await p.locator('.intro .meta').isVisible(), false);
   assert(await p.locator('.screen video').evaluate(v => v.paused));
+  await film(p);
   await delegation(p,'portrait');
   const toggle = p.locator('.menu summary');
   await toggle.click();
@@ -106,6 +107,15 @@ async function delegation(p,format) {
   await demo.evaluate(v=>v.pause());
 }
 
+async function film(p) {
+  const video=p.locator('#film video');
+  if(!await video.count())return;
+  assert(await video.evaluate(v=>v.paused && v.controls && v.preload==='none' && v.poster.endsWith('/media/film/wide.webp')));
+  await p.locator('.paths a[href="#film"]').click();
+  await p.waitForFunction(()=>document.querySelector('#film video').currentTime>.1);
+  await video.evaluate(v=>v.pause());
+}
+
 async function positioning(p) {
   const heading=await p.locator('#delegation').count()?'Codex builds. Claude reviews.':'One editor. Multiple AI agents.';
   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),heading);
@@ -119,6 +129,7 @@ async function desktop(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
   await positioning(p);
+  await film(p);
   await delegation(p,'wide');
   assert.equal(await p.locator('.closer .direct').getAttribute('href'),'/download/#linux');
   await p.evaluate(()=>scrollTo(0,0));
@@ -205,6 +216,17 @@ async function desktop(p) {
       assert.match(await p.locator('.closer .direct').innerText(),/Apple Silicon/);
       assert.match(await p.locator('.intro .direct').innerText(),/Apple Silicon/);
     });
+    await test(browser,{userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, async p=>{
+      await visit(p,'/');
+      for(const area of ['.intro','.closer']){
+        assert.match(await p.locator(area+' .direct').innerText(),/for Windows \(x64\)/);
+        assert.match(await p.locator(area+' .direct').getAttribute('href'),/-windows-x86_64-setup\.exe$|^\/download\/#windows$/);
+        assert(await p.locator(area+' .meta .windows').isVisible());
+      }
+      await visit(p,'/download/');
+      assert.equal(await p.locator('.platforms section').first().getAttribute('id'),'windows');
+      await visit(p,'/windows/');
+    });
     await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
       await visit(p,'/');
       await positioning(p);
@@ -213,7 +235,9 @@ async function desktop(p) {
       assert.ok(await p.locator('#requirements').evaluate(heading =>
         heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top
       ), 'Download requirements must appear below their heading');
-      assert.equal(await p.locator('.platforms a[href*="/releases/download/"]:visible').count(),13);
+      // One macOS ZIP and six Linux packages with checksums; Windows adds a button and two packages with checksums.
+      const windows=await p.locator('#windows .button').count()?5:0;
+      assert.equal(await p.locator('.platforms a[href*="/releases/download/"]:visible').count(),13+windows);
     });
     assert.deepEqual(failures,[]);
     console.log('Desktop, mobile and no-JavaScript browser checks passed.');

@@ -28,9 +28,8 @@
   }
   const screens=all('img[src^="/captures/espresso/"]:not(.swatch img)');
   const video=one('.screen video');
-  const demo=one('#delegation video');
-  if(demo){
-    one('.paths a[href="#delegation"]').onclick=()=>demo.play().catch(()=>{});
+  for(const demo of all('#film video,#delegation video')){
+    one('.paths a[href="#'+demo.parentElement.id+'"]').onclick=()=>demo.play().catch(()=>{});
   }
   const control=one('.play');
   let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;

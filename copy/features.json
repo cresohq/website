@@ -31,7 +31,7 @@
     "features",
     "Source control",
     "Keep the changes you want.",
-    "Switch branches with Ctrl+Shift+B on Linux or ⌘⇧B on macOS. Check inline blame, stage your edits and ask an agent to draft the commit message.",
+    "Switch branches with Ctrl+Shift+B on Linux and Windows or ⌘⇧B on macOS. Check inline blame, stage your edits and ask an agent to draft the commit message.",
     "git-branch-switcher"
   ],
   [

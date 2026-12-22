@@ -1,0 +1,13 @@
+<div id="delegation">
+<video controls playsinline preload="none" aria-label="Codex adds discount codes and Claude Opus reviews the changes" aria-describedby="review-setup">
+<source media="(max-width: 600px)" src="/media/delegation/portrait.mp4" type="video/mp4">
+<source src="/media/delegation/wide.mp4" type="video/mp4">
+<track kind="captions" src="/media/delegation/en.vtt" srclang="en" label="English">
+</video>
+<script>document.querySelector('#delegation video').poster='/media/delegation/'+(matchMedia('(max-width:600px)').matches?'portrait':'wide')+'.webp'</script>
+<details id="review-setup"><summary>How to get a second opinion automatically</summary>
+<p>In <strong>Settings → AI → Delegation</strong>, enable delegation and give Claude Opus the read-only <strong>review</strong> role. Add this rule to <code>AGENTS.md</code> in your project:</p>
+<blockquote>Always use a subagent to review your changes.</blockquote>
+<p>Turn on <strong>Delegation</strong> in your Codex chat. In this demo, one request adds discount codes. Codex asks Opus to check the changes, and Opus reports that all three tests pass. You can also swap their roles and have Codex review Claude’s work.</p>
+</details>
+</div>

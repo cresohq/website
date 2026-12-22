@@ -1,6 +1,6 @@
 const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const os=root.dataset.os, appearance=one('.appearance');
-if(os==='linux' && one('.platforms'))one('.platforms').prepend(one('#linux'));
+if(/linux|windows/.test(os) && one('.platforms'))one('.platforms').prepend(one('#'+os));
 for(const menu of [one('.menu'),appearance]){
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && menu.open){
@@ -15,7 +15,7 @@ for(const menu of [one('.menu'),appearance]){
 if(os!=='other'){
   all('.direct').forEach(a=>{
     a.href=a.dataset[os];
-    a.lastElementChild.textContent=os==='mac'?' for Mac (Apple Silicon)':' for Linux';
+    a.lastElementChild.textContent=os==='mac'?' for Mac (Apple Silicon)':os==='windows'?' for Windows (x64)':' for Linux';
   });
 }
 if(navigator.clipboard)all('.copy').forEach(b=>{

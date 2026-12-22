@@ -16,7 +16,7 @@
   ],
   [
     "performance",
-    "Native on Linux and macOS",
+    "Native on Linux, macOS and Windows",
     "Rust and GPUI draw the editor on your GPU. Search, indexing and Git run in the background."
   ],
   [

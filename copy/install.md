@@ -8,7 +8,9 @@ Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull reque
 
 **macOS** uses Sparkle to check hourly while the app is open. Choose **CresoEdit → Check for Updates…** to check manually.
 
-On either platform, disable automatic checks in **Settings → Application**.
+**Windows** checks daily. A setup installation downloads the new setup program, checks its signature and installs it when you choose **Restart and Install**. To update the portable ZIP, quit CresoEdit and replace the unpacked folder. To check manually, choose **Check for Updates…** in the window menu.
+
+On every platform, disable automatic checks in **Settings → Application**.
 
 On start, CresoEdit also checks for newer versions of your installed extensions and offers **Update all**. Turn this off under **Settings → Extensions**.
 
@@ -18,8 +20,10 @@ On Linux, delete the AppImage, remove the files extracted from the tarball or ru
 
 On Mac, remove CresoEdit from Applications or run `brew uninstall --cask cresoedit` for a Homebrew installation.
 
-To also remove your settings and data, back up anything you want to keep, including local history. The default folders are `~/.config/cresoedit`, `~/.local/share/cresoedit` and `~/.local/state/cresoedit` on Linux and `~/Library/Application Support/cresoedit` on Mac.
+On Windows, uninstall CresoEdit under **Installed apps** in Windows Settings, or delete the unpacked folder of the portable ZIP.
+
+To also remove your settings and data, back up anything you want to keep, including local history. The default folders are `~/.config/cresoedit`, `~/.local/share/cresoedit` and `~/.local/state/cresoedit` on Linux, `~/Library/Application Support/cresoedit` on Mac and `%APPDATA%\cresoedit` on Windows.
 
 ## Other platforms
 
-[Build from source](/docs/build-from-source/) on Linux or macOS. Windows support is planned. Follow progress in [Discussions](https://github.com/cresohq/cresoedit/discussions).
+[Build from source](/docs/build-from-source/) on Linux, macOS or Windows. For a system without a package, ask in [Discussions](https://github.com/cresohq/cresoedit/discussions).

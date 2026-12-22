@@ -7,3 +7,7 @@ Run `uname -m` to identify your machine. Choose the **ARM64 (aarch64)** package 
 ## Mac
 
 Open **About This Mac**. You need an Apple Silicon chip and macOS 13 or later. [Download the ZIP or install with Homebrew](/download/#mac). Intel Macs are unsupported.
+
+## Windows
+
+You need Windows on x64. Choose the setup program unless you want a portable folder: it needs no admin rights and can update itself. [Download the Windows packages](/download/#windows). For SmartScreen, agents and updates, see [CresoEdit on Windows](/windows/).

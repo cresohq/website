@@ -9,5 +9,4 @@ try {theme=localStorage.appearance} catch {}
 if(themeNames.includes(previewTheme))theme=previewTheme;
 if(themeNames.includes(theme))root.dataset.theme=theme==='linen'?'light':theme;
 const ua=navigator.userAgentData?.platform||navigator.userAgent;
-root.dataset.os=/Android|Mobile|iPhone|iPad/.test(navigator.userAgent)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?'other':/mac/i.test(ua)?'mac':/Linux/.test(ua)?'linux':'other';
-if(/Windows/.test(navigator.userAgent))root.dataset.windows='';
+root.dataset.os=/Android|Mobile|iPhone|iPad/.test(navigator.userAgent)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?'other':/mac/i.test(ua)?'mac':/win/i.test(ua)?'windows':/Linux/.test(ua)?'linux':'other';

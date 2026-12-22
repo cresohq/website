@@ -2,13 +2,13 @@
 
 1. Open **Settings → Providers**. Find **{provider}** and install or enable its CLI ({cli}).
 2. Connect your provider account if required. {notes}
-3. Return to your project, press `Ctrl+L` on Linux or `⌘L` on macOS and pick **{name}** in the chat header.
+3. Return to your project, press `Ctrl+L` on Linux and Windows or `⌘L` on macOS and pick **{name}** in the chat header.
 
-{profile} Available models and permissions depend on {provider}.
+{windows_note}{profile} Available models and permissions depend on {provider}.
 
 ## Work with {name}
 
-Select a function and press `Ctrl+Shift+L` on Linux or `⌘⇧L` on macOS to attach it to a chat. Ask for a test case, then open **Changed files** to inspect the diff or undo the edits for that message. For a longer session, press `Ctrl+I` on Linux or `⌘I` on macOS to expand the chat.
+Select a function and press `Ctrl+Shift+L` on Linux and Windows or `⌘⇧L` on macOS to attach it to a chat. Ask for a test case, then open **Changed files** to inspect the diff or undo the edits for that message. For a longer session, press `Ctrl+I` on Linux and Windows or `⌘I` on macOS to expand the chat.
 
 For a second task, start a new chat in the same project. Give each agent a different file to edit and [review both changes together](/guides/claude-code-and-codex/).
 

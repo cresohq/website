@@ -50,14 +50,28 @@ for arch, deb in [("x86_64", "amd64"), ("aarch64", "arm64")]:
         package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb"),
         package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz")
     ]))
+# The first release with Windows packages is 4.0.0.
+windows = None
+if tuple(map(int, v.split("."))) >= (4, 0, 0):
+    windows = dict(setup=package("Setup", f"cresoedit-{v}-windows-x86_64-setup.exe"),
+                   zip=package("Portable ZIP", f"cresoedit-{v}-windows-x86_64.zip"))
+# The app moves its README links in a separate job, which can finish after this build.
+readme = re.sub(rf"\[`([^`]*?)(\d+\.\d+\.\d+)([^`]*)`\]\({re.escape(repo)}/releases/download/v\2/\1\2\3\)",
+                rf"[`\g<1>{v}\g<3>`]({repo}/releases/download/v{v}/\g<1>{v}\g<3>)", readme)
 delegation = tuple(map(int, v.split("."))) > (3, 6, 0)
 demo = Path("static/media/delegation")
 if demo.exists():
     shutil.rmtree(demo)
 if delegation:
     shutil.copytree("assets/delegation", demo)
+# The film ends with the three systems, so it needs a release for all of them.
+film = Path("static/media/film")
+if film.exists():
+    shutil.rmtree(film)
+if windows:
+    shutil.copytree("assets/film", film)
 save("data/release.json", dict(tag=tag, delegation=delegation, date=release["published_at"][:10],
-     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", False), linux=linux,
+     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", False), linux=linux, windows=windows,
      stars=cache("repo")["stargazers_count"]))
 
 themes = []
@@ -248,24 +262,25 @@ in_search_index = false
 
 (content / "_index.md").write_text("+++\n+++\n")
 og("home", "One editor. Multiple AI agents.")
-page("download", "Download CresoEdit", "For Linux on x86_64 or aarch64 and macOS 13 or later on Apple Silicon.",
+page("download", "Download CresoEdit", "For Linux on x86_64 or aarch64, macOS 13 or later on Apple Silicon and Windows on x64.",
      Path("copy/install.md").read_text())
 page("alternatives/conductor", "A Conductor alternative for Linux",
      "Run parallel coding agents in a native Linux editor. Use Git worktrees to separate changes and review the diffs in CresoEdit.",
      Path("copy/conductor.md").read_text())
 page("guides/claude-code-and-codex", "Run Claude Code and Codex side by side",
-     "Give Claude Code a bug to fix and Codex a test to write. Try both in one Git repository on Linux or macOS.",
+     "Give Claude Code a bug to fix and Codex a test to write. Try both in one Git repository on Linux, macOS or Windows.",
      Path("copy/parallel.md").read_text())
 for slug, title, intro, name in [
     ("pilot", "Automate GitHub issues with Creso Pilot", "Turn a GitHub issue into a pull request with Claude Code, Codex or another agent. You choose which issues to queue and when to merge.", "Creso Pilot"),
     ("linux", "CresoEdit on Linux", "A native workspace for Wayland and X11 on Intel, AMD and ARM.", "Linux"),
+    ("windows", "CresoEdit on Windows", "The native editor for Windows x64, with a setup program that needs no admin rights.", "Windows"),
     ("features", "Inside the editor", "Jump to a definition, run tests and stage your changes in one workspace.", "Editor"),
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
     ("performance", "How fast is CresoEdit?", "Startup, memory and CPU budgets, with a way to reproduce each measurement.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
     ("remote", "Remote Companion", "Follow your agents, approve plans, attach images and check Git from your phone.", "Remote Companion"),
 ]:
-    body = rewrite(section(name, "###" if name == "Linux" else "##"))
+    body = rewrite(section(name, "###" if name in ("Linux", "Windows") else "##"))
     if slug == "features":
         body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
         body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
@@ -290,7 +305,7 @@ for slug, title, intro, name in [
     page(slug, title, intro, body)
 
 custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))
-page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press Ctrl+Shift+K on Linux or ⌘⇧K on macOS to change the editor and terminal together.", custom)
+page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press Ctrl+Shift+K on Linux and Windows or ⌘⇧K on macOS to change the editor and terminal together.", custom)
 agents = []
 aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",
            "xAI Grok Build": "Grok", "GitHub Copilot": "GitHub Copilot"}
@@ -304,12 +319,18 @@ for row in supported.split("| --- | --- | :---: | --- |")[1].strip().split("\n\n
     profile = {"✓": "Use isolated profiles to switch accounts from the chat header.",
                "": "Account switching is managed through the provider CLI.",
                "via browser sign-in": "Use browser sign-in to change accounts."}[profiles]
+    # CresoEdit installs these CLIs on Windows; the others need a manual install with an .exe.
+    on_windows = slug in ("claude-code", "codex", "antigravity", "grok")
+    systems = ["Linux", "macOS"] + ["Windows"] * on_windows
+    either, both = (f"{', '.join(systems[:-1])} {word} {systems[-1]}" for word in ("or", "and"))
+    windows_note = "" if on_windows else (
+        f"On Windows, CresoEdit cannot install {name} yet. Install a version with an `.exe` yourself and restart CresoEdit.\n\n")
     body = Path("copy/agent.md").read_text().format(**locals())
     if slug in ("claude-code", "codex"):
         body = "[Run Claude Code and Codex side by side](/guides/claude-code-and-codex/)\n\n" + body
     page(f"agents/{slug}", f"{name}, with a real editor around it",
-         f"Set up {provider} in CresoEdit on Linux or macOS and start a chat beside your code.", body,
-         seo=f"Use {name} on Linux and macOS")
+         f"Set up {provider} in CresoEdit on {either} and start a chat beside your code.", body,
+         seo=f"Use {name} on {both}")
 save("data/agents.json", agents)
 page("agents", "Coding agents", "Keep your accounts and switch providers without losing your place.",
      "[Try Claude Code and Codex together](/guides/claude-code-and-codex/) · "
@@ -333,8 +354,8 @@ for slug, title, source, intro in [
 ]:
     page("docs/" + slug, title, intro, rewrite((app / source).read_text().split("\n", 1)[1], source.split("/")[0]))
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
-page("docs/shortcuts", "Keyboard shortcuts", "Default bindings, Linux shortcuts and Emacs presets.", section("Keyboard shortcuts"))
-page("docs/build-from-source", "Build from source", "Compile the editor on a Linux or macOS workstation.",
+page("docs/shortcuts", "Keyboard shortcuts", "Default bindings for macOS, Linux and Windows and the Emacs preset.", section("Keyboard shortcuts"))
+page("docs/build-from-source", "Build from source", "Compile the editor on Linux, macOS or Windows.",
      rewrite(section("Build from source")) +
      f"\n\nTo send a change, read the [contributing guide]({repo}#contributing).")
 save("data/docs.json", docs)

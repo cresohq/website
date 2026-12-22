@@ -25,7 +25,7 @@
   ],
   [
     "Which systems does CresoEdit support?",
-    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements."
+    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, macOS 13 or later on Apple Silicon and, as a preview, [Windows](/windows/) on x64. See the [package guide](/download/) for system requirements."
   ],
   [
     "Is CresoEdit free?",

@@ -24,7 +24,7 @@ class Check(HTMLParser):
             if info["id"] in ids[path]:
                 errors.append(f"{path}: duplicate id {info['id']}")
             ids[path].add(info["id"])
-        for attr in ("src", "poster", "href", "data-mac", "data-linux"):
+        for attr in ("src", "poster", "href", "data-mac", "data-linux", "data-windows"):
             if attr in info:
                 links.append((path, info[attr]))
         if info.get("property") == "og:image":
@@ -75,9 +75,14 @@ assert (root / "media/delegation").exists() == featured
 if featured:
     for layout in ("wide", "portrait"):
         assert 0 < (root / f"media/delegation/{layout}.mp4").stat().st_size < 7_000_000
+assert ("film" in ids[root / "index.html"]) == bool(release["windows"])
+if release["windows"]:
+    # Cloudflare Pages refuses files over 25 MiB.
+    assert 0 < (root / "media/film/wide.mp4").stat().st_size < 25_000_000
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
 assert all(x["url"] in (root / "download/index.html").read_text()
-           for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]])
+           for x in [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]]
+           + list((release["windows"] or {}).values()))
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
 # Theme switching rewrites /captures/espresso/… to the active theme. Every WebP
 # under espresso must therefore exist (non-empty) in every other theme folder,
@@ -102,7 +107,7 @@ for theme in json.loads(Path("data/themes.json").read_text()):
     assert min(videos) > 0 and sum(videos) <= 3000000, slug
 assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
 assert "cargo run" in (root / "docs/build-from-source/index.html").read_text()
-assert {"linux", "mac"} <= ids[root / "download/index.html"]
+assert {"linux", "mac", "windows"} <= ids[root / "download/index.html"]
 assert all("/docs/" in url or url == base for url in
            json.loads((root / "search_index.en.json").read_text())["documentStore"]["docs"])
 if errors:

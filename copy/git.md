@@ -4,7 +4,7 @@ If two agents worked in the same checkout, inspect **Changed files** in each cha
 
 ## Switch branches
 
-Press `Ctrl+Shift+B` on Linux or `⌘⇧B` on macOS to open the branch switcher. Search for a local or remote branch, or choose **New branch**.
+Press `Ctrl+Shift+B` on Linux and Windows or `⌘⇧B` on macOS to open the branch switcher. Search for a local or remote branch, or choose **New branch**.
 
 ![Local and remote branches](/media/git-branch-switcher.webp)
 
