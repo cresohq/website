@@ -22,12 +22,15 @@ The next surprise was a save that failed now and then because another program wa
 
 Installing CresoEdit, signing in to Claude and pairing a phone all worked in the first test on a real PC. Dictation did not: Whisper took far too long. The cause was one missing compiler flag. With the Visual Studio generator, the build replaced CMake’s release flags and lost `/O2`, so the speech model ran without optimization. In our virtual machine, a 3.5 second sentence took 30.5 seconds. With the flag back, it takes 2.7. The packaging script now refuses to build without it.
 
+## In-app updates work
+
+*Added on December 23, 2026.* When this post went up, no newer version existed to update to. Since then, an installed 4.0.0 has updated itself to [4.1.0](/changelog/4-1-0/) with the real release key. It checked the signature, restarted, and opened the same project and tabs.
+
 ## What doesn’t work yet
 
 - **Some agents need a manual install.** CresoEdit installs Claude Code, Codex, Antigravity and Grok for you. It starts agent CLIs only as `.exe` files, so Cursor, Copilot, OpenCode, Qwen Code and Pi need a version with an `.exe` that you install yourself.
 - **SSH projects log in for every operation.** OpenSSH for Windows can’t share one connection. Your password or passphrase is kept in memory, so you type it once, but each step takes a little longer. A host that wants a one-time code at every login needs a key instead.
 - **Creso Pilot shows no desktop notifications.**
-- **The first real in-app update is still ahead.** Updating, refusing a bad signature and going back after a failure all passed our tests with throwaway keys. The next release is the first one an installed copy can update to.
 - **Some hardware is untested.** Monitors with different scaling, dead keys and input methods for languages such as Japanese have not been checked one by one.
 
 The [Windows port notes](https://github.com/cresohq/cresoedit/blob/main/docs/windows-port.md) list every check and what is still open.

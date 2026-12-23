@@ -1,4 +1,5 @@
 {
+  "4.1.0": "Resolve merge conflicts in the editor, run chats on your own LM Studio or llama.cpp server, give every agent one global AGENTS.md, and work faster in large projects.",
   "4.0.0": "CresoEdit runs on Windows as a preview, dictation always stays on your computer, the Remote Companion shows your usage limits, and extensions can edit whole files and report problems on their own.",
   "3.8.0": "More accurate offline dictation with the new Large Turbo Whisper model and your own vocabulary, a full guide for writing color themes, and no more double-sent messages from the Remote Companion.",
   "3.7.0": "Agents can ask an agent from another provider for a read-only review, run subagents in the background with follow-up questions, and switch providers from your phone.",

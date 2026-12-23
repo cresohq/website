@@ -3,7 +3,7 @@
     "agents",
     "Parallel chats",
     "One agent fixes the bug. Another writes the test.",
-    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal.",
+    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal. Codex, OpenCode, Copilot and Qwen Code also run on your own LM Studio or llama.cpp server.",
     "agents"
   ],
   [
@@ -31,7 +31,7 @@
     "features",
     "Source control",
     "Keep the changes you want.",
-    "Switch branches with Ctrl+Shift+B on Linux and Windows or ⌘⇧B on macOS. Check inline blame, stage your edits and ask an agent to draft the commit message.",
+    "Switch branches with Ctrl+Shift+B on Linux and Windows or ⌘⇧B on macOS. Check inline blame, stage your edits and ask an agent to draft the commit message. Resolve merge conflicts one by one in the editor, or let an agent propose the solution.",
     "git-branch-switcher"
   ],
   [

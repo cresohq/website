@@ -13,7 +13,7 @@
   ],
   [
     "Can an agent change my CresoEdit settings?",
-    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on (off by default), an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
+    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on, which the setup wizard suggests, an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
   ],
   [
     "Can I add my own MCP servers?",
@@ -34,6 +34,10 @@
   [
     "Do I need a new account for my agents?",
     "Use your existing [agent CLIs and accounts](/agents/). Each provider’s pricing and usage limits still apply."
+  ],
+  [
+    "Can I use local models?",
+    "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models. The model has to support tool calls, and Codex needs a server with the Responses API. **Local models** on the same page sets up Ollama."
   ],
   [
     "What does Creso Pilot need?",
