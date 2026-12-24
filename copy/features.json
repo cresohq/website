@@ -3,14 +3,14 @@
     "agents",
     "Parallel chats",
     "One agent fixes the bug. Another writes the test.",
-    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal. Codex, OpenCode, Copilot and Qwen Code also run on your own LM Studio or llama.cpp server.",
+    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal. Claude Code, Codex, OpenCode, Copilot and Qwen Code also run on your own LM Studio or llama.cpp server.",
     "agents"
   ],
   [
     "linux",
     "Linux",
     "Choose your package and your shortcuts.",
-    "Run CresoEdit on Wayland or X11, on Intel, AMD or ARM64. Download an AppImage, a Debian package or a tarball. Use Ctrl shortcuts or switch to the macOS layout on Super.",
+    "Run CresoEdit on Wayland or X11, on Intel, AMD or ARM64. Download an AppImage, a Debian or pacman package, or a tarball. Use Ctrl shortcuts or switch to the macOS layout on Super.",
     "linux/editor"
   ],
   [

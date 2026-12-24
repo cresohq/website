@@ -244,10 +244,10 @@ async function desktop(p) {
       assert.ok(await p.locator('#requirements').evaluate(heading =>
         heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top
       ), 'Download requirements must appear below their heading');
-      // One macOS ZIP and six Linux packages with checksums; Windows adds a button and two packages with checksums.
+      // One macOS ZIP and eight Linux packages with checksums; Windows adds a button and two packages with checksums.
       const windows=await p.locator('#windows .button').count();
-      assert.equal(await p.locator('.platforms a[href^="/get/"]:visible').count(),7+3*windows);
-      assert.equal(await p.locator('.platforms a[href$=".sha256"]:visible').count(),6+2*windows);
+      assert.equal(await p.locator('.platforms a[href^="/get/"]:visible').count(),9+3*windows);
+      assert.equal(await p.locator('.platforms a[href$=".sha256"]:visible').count(),8+2*windows);
     });
     assert.deepEqual(failures,[]);
     console.log('Desktop, mobile and no-JavaScript browser checks passed.');

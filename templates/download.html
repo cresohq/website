@@ -10,6 +10,7 @@
 {% for pkg in arch.packages %}<div class="package"><a aria-label="{{ arch.arch }} {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="{{ arch.arch }} {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}</div>{% endfor %}</div>
 <h3>AppImage</h3><p>Make the download executable, then run it.</p>{{ ui::command(text="chmod +x CresoEdit-*.AppImage") }}
 <h3>Debian / Ubuntu</h3>{{ ui::command(text="sudo apt install ./cresoedit_*.deb") }}
+<h3>Arch / Omarchy</h3>{{ ui::command(text="sudo pacman -U ./cresoedit-*.pkg.tar.zst") }}
 <h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}
 <p><a href="/linux/">Linux keyboard shortcuts and port notes</a></p></section>
 <section id="windows"><h2>Windows</h2><p>x64 · Preview</p>

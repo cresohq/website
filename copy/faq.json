@@ -37,7 +37,7 @@
   ],
   [
     "Can I use local models?",
-    "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models. The model has to support tool calls, and Codex needs a server with the Responses API. **Local models** on the same page sets up Ollama."
+    "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models. The model has to support tool calls. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** on the same page sets up Ollama."
   ],
   [
     "What does Creso Pilot need?",

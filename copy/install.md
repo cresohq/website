@@ -4,7 +4,7 @@ Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull reque
 
 ## Updates
 
-**Linux** checks daily. AppImage and tarball installations verify the checksum and replace themselves. Debian installations download a new package for the system installer. AppImage managers such as AppManager, Gear Lever and AppImageUpdate can also update the AppImage, downloading only the changed parts. To check manually, choose **Check for Updates…** in the window menu.
+**Linux** checks daily. AppImage and tarball installations verify the checksum and replace themselves. Debian installations download a new package for the system installer. pacman installations download the new package and show the command that installs it. AppImage managers such as AppManager, Gear Lever and AppImageUpdate can also update the AppImage, downloading only the changed parts. To check manually, choose **Check for Updates…** in the window menu.
 
 **macOS** uses Sparkle to check hourly while the app is open. Choose **CresoEdit → Check for Updates…** to check manually.
 
@@ -16,7 +16,7 @@ On start, CresoEdit also checks for newer versions of your installed extensions 
 
 ## Uninstall
 
-On Linux, delete the AppImage, remove the files extracted from the tarball or run `sudo apt remove cresoedit` for a Debian package.
+On Linux, delete the AppImage, remove the files extracted from the tarball or uninstall the package with `sudo apt remove cresoedit` on Debian and Ubuntu or `sudo pacman -R cresoedit` on Arch.
 
 On Mac, remove CresoEdit from Applications or run `brew uninstall --cask cresoedit` for a Homebrew installation.
 

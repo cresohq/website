@@ -54,6 +54,7 @@ for arch, deb in [("x86_64", "amd64"), ("aarch64", "arm64")]:
     linux.append(dict(arch=arch, packages=[
         package("AppImage", f"CresoEdit-{v}-{arch}.AppImage", "linux" if arch == "x86_64" else "linux/arm64"),
         package("Debian / Ubuntu", f"cresoedit_{v}_{deb}.deb", f"linux/{deb}/deb"),
+        package("Arch / Omarchy", f"cresoedit-{v}-1-{arch}.pkg.tar.zst", f"linux/{deb}/pacman"),
         package("Tarball", f"cresoedit-{v}-linux-{arch}.tar.gz", f"linux/{deb}/tar")
     ]))
 # The first release with Windows packages is 4.0.0.
