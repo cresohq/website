@@ -29,10 +29,36 @@ Links zu GitHub und anderen Diensten sowie Downloads der App (über GitHub Relea
 
 Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f (Art. 21). Schreiben Sie dazu an hello@creso.dev. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
 
-### Datenschutz in der App
+### CresoEdit für Android und iPhone (Handy-App)
 
-Diese Erklärung gilt für die Website. Was die CresoEdit-App selbst ins Netz sendet, steht auf der Seite [What leaves your machine?](/privacy-first/).
+Dieser Abschnitt gilt für die Handy-App „CresoEdit“ von CresoHQ (`dev.creso.edit`). Sie verbindet Ihr Handy mit CresoEdit auf Ihrem eigenen Computer. Die App hat kein Benutzerkonto, zeigt keine Werbung und enthält keine Analyse- oder Tracking-Dienste. Ich erhalte über die App keine Daten von Ihnen.
+
+- **Verbindung zu Ihren Computern:** Die App sendet Ihre Nachrichten, angehängte Fotos, Freigaben und Einstellungen nur an die Computer, die Sie mit ihr koppeln, dazu einen Namen für Ihr Handy (zum Beispiel das Modell), den Sie vorher ändern können. Von dort lädt sie die Chats und Projektinformationen, die sie anzeigt. Welche Dienste Ihr Computer danach nutzt, etwa den Anbieter Ihres KI-Agenten, bestimmen Sie dort. Mit einer `http://`-Adresse ist die Verbindung nicht verschlüsselt; nutzen Sie sie nur in Ihrem eigenen Netzwerk oder über ein VPN, sonst eine `https://`-Adresse.
+- **Kamera und Fotos:** Die Kamera wird nur verwendet, wenn Sie einen QR-Code scannen oder ein Foto aufnehmen. Der QR-Code wird auf dem Handy ausgewertet. Die App liest nur die Fotos, die Sie auswählen.
+- **Lokales Netzwerk:** Mit dieser Berechtigung erreicht die App Ihren Computer im selben WLAN.
+- **Speicherung auf dem Handy:** Die App speichert die gekoppelten Computer mit ihrer Adresse, die zuletzt geöffnete Ansicht, noch nicht gesendete Entwürfe und Ihre Einstellungen. Zugangsschlüssel werden verschlüsselt gespeichert. Chats werden nicht dauerhaft auf dem Handy gespeichert.
+- **Löschen:** Wenn Sie einen Computer in der App entfernen, löscht die App ihre Zugangsdaten dafür. Wenn Sie die App unter Android deinstallieren, werden alle ihre Daten vom Handy gelöscht. Chats auf Ihrem Computer löschen Sie dort.
+- **App-Stores:** Wenn Sie die App aus einem Store installieren, verarbeitet dessen Betreiber Daten nach seinen eigenen Bestimmungen, bei Google Play nach der [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de). Die Stores können mir zusammengefasste Statistiken und Absturzberichte ohne Ihren Namen bereitstellen. Ich nutze sie nur, um Fehler zu beheben und die App zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).
+
+### Testgruppe für Android
+
+Wenn Sie der Google-Gruppe „CresoEdit Android Testers“ beitreten, sehe ich Ihren dort angezeigten Namen und Ihre E-Mail-Adresse. Andere Mitglieder sehen die Mitgliederliste nicht. Ich verwende die Angaben nur, um Ihnen den Test bei Google Play zu ermöglichen und Sie darüber zu informieren (Art. 6 Abs. 1 lit. b DSGVO). Sie können die Gruppe jederzeit verlassen. Wenn der Test nicht mehr gebraucht wird, lösche ich die Gruppe. Anbieter der Gruppe ist Google.
+
+### Datenschutz im Editor
+
+Was CresoEdit auf dem Computer selbst ins Netz sendet, steht auf der Seite [What leaves your machine?](/privacy-first/).
 
 ## Privacy policy (summary)
 
-The controller is CresoHQ ([hello@creso.dev](mailto:hello@creso.dev)). This website sets no cookies and uses no tracking scripts, advertising or forms. I use aggregate Cloudflare statistics for page requests and download requests by package. Links under `/get/` redirect to GitHub Releases. Requests can include bots and do not measure installations. It is served by Cloudflare Pages, which processes connection data such as your IP address to deliver and protect the site (Art. 6(1)(f) GDPR). Your light/dark choice is stored only in your browser. Email to hello@creso.dev is forwarded through Cloudflare Email Routing to Gmail and used only to reply. You have the rights of access, rectification, erasure, restriction, portability and objection, and you can complain to a data protection authority. The German version above is the legally binding one. [How the app handles your data](/privacy-first/).
+The controller is CresoHQ ([hello@creso.dev](mailto:hello@creso.dev)). This website sets no cookies and uses no tracking scripts, advertising or forms. I use aggregate Cloudflare statistics for page requests and download requests by package. Links under `/get/` redirect to GitHub Releases. Requests can include bots and do not measure installations. It is served by Cloudflare Pages, which processes connection data such as your IP address to deliver and protect the site (Art. 6(1)(f) GDPR). Your light/dark choice is stored only in your browser. Email to hello@creso.dev is forwarded through Cloudflare Email Routing to Gmail and used only to reply. You have the rights of access, rectification, erasure, restriction, portability and objection, and you can complain to a data protection authority. The German version above is the legally binding one. [How the editor handles your data](/privacy-first/).
+
+### CresoEdit for Android and iPhone
+
+This section covers the phone app “CresoEdit” by CresoHQ (`dev.creso.edit`). It has no user account, no ads and no analytics or tracking. I receive no data from you through the app.
+
+- **Your computers:** the app sends your messages, attached photos, approvals and settings only to the computers you pair, together with a name for your phone that you can change first. It loads the chats and project information it shows from there. Which services your computer uses after that, such as the provider of your AI agent, is up to you. A connection to an `http://` address is not encrypted: use one only in your own network or through a VPN, and an `https://` address otherwise.
+- **Camera, photos and local network:** the camera is used only when you scan a QR code or take a photo, and the code is read on the phone. The app reads only the photos you choose. It needs access to the local network to reach your computer on the same Wi-Fi.
+- **On the phone:** the app stores the paired computers with their addresses, the last open view, unsent drafts and your settings. Access tokens are stored encrypted. Chats are not stored permanently on the phone.
+- **Deletion:** removing a computer in the app deletes the app's access data for it. Uninstalling the app on Android deletes all its data from the phone. Delete chats on your computer.
+- **App stores:** a store processes data under its own terms, Google Play under the [Google Privacy Policy](https://policies.google.com/privacy). Stores can give me aggregate statistics and crash reports without your name, which I use only to fix and improve the app.
+- **Android test group:** when you join the Google Group “CresoEdit Android Testers”, I see the name shown there and your email address. Other members do not see the member list. I use this only to give you access to the test on Google Play and to tell you about it. You can leave the group at any time, and I delete it when the test is no longer needed.
