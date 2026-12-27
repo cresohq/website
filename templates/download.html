@@ -13,7 +13,7 @@
 <h3>Arch / Omarchy</h3>{{ ui::command(text="sudo pacman -U ./cresoedit-*.pkg.tar.zst") }}
 <h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}
 <p><a href="/linux/">Linux keyboard shortcuts and port notes</a></p></section>
-<section id="windows"><h2>Windows</h2><p>x64 · Preview</p>
+<section id="windows"><h2>Windows</h2><p>x64</p>
 {% if r.windows %}<a class="button" href="{{ r.windows.setup.url }}">{{ ui::icon(name="download") }} Download setup · {{ r.windows.setup.size }}</a>
 <h3>Setup</h3><p>Installs for your Windows user, without admin rights. It asks before it adds CresoEdit to the Explorer menu or your <code>PATH</code>, and it updates itself from inside the app.</p>
 <h3>Portable ZIP</h3><p>Unpack the folder anywhere and start <code>cresoedit.exe</code>. To update, replace the folder.</p>
