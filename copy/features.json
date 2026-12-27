@@ -38,7 +38,7 @@
     "features",
     "Remote SSH",
     "Work where the code lives.",
-    "Open a remote folder with your existing SSH config and keys. Terminals, search, Git and agents run on the host. Unsaved changes survive a dropped connection.",
+    "Open a remote folder with your existing SSH config and keys. Terminals, search, Git and agents run on the host. Unsaved changes survive a dropped connection. If you only have a terminal, the creso command (Beta) chats with your agents on macOS and Linux.",
     "ssh"
   ],
   [

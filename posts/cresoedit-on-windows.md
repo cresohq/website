@@ -4,6 +4,8 @@ Version 4.0.0 brings a native Windows preview, with a setup program, signed upda
 
 [CresoEdit 4.0.0](/changelog/4-0-0/) is the first release with Windows packages. It is the same Rust and GPUI editor as on macOS and Linux, drawn on your GPU: projects, Git, terminals, agent chats, Creso Pilot, SSH projects, the Remote Companion and native extensions. It needs Windows on x64, and it is a preview.
 
+*Update, December 27, 2026:* since [4.6.0](/changelog/4-6-0/), CresoEdit for Windows is a regular release and no longer a preview. The rest of this post describes 4.0.0.
+
 [Download the setup program or the portable ZIP](/download/#windows). Neither needs admin rights or a Visual C++ runtime. Setup installs for your user and asks before it adds an Explorer menu entry or touches your `PATH`.
 
 ## SmartScreen will ask

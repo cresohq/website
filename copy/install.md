@@ -2,6 +2,16 @@
 
 Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull requests. Pi needs Node.js 22.19 or later. Claude Code needs Node.js and npm only if you install its adapter manually with npm. [Check the setup for your agent](/agents/).
 
+## The creso command
+
+`creso` (Beta) chats with your agents in a terminal, without the editor. Install it on macOS or Linux:
+
+```sh
+brew install cresohq/tap/creso
+```
+
+[Download it without Homebrew or read the guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md).
+
 ## Updates
 
 **Linux** checks daily. AppImage and tarball installations verify the checksum and replace themselves. Debian installations download a new package for the system installer. pacman installations download the new package and show the command that installs it. AppImage managers such as AppManager, Gear Lever and AppImageUpdate can also update the AppImage, downloading only the changed parts. To check manually, choose **Check for Updates…** in the window menu.
