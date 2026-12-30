@@ -94,7 +94,7 @@
 </a>
 {% endfor %}
 </section>
-<section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 | markdown(inline=true) | safe }}</p></details>{% endfor %}</section>
+<section class="faq"><h2>Frequently asked questions</h2>{% for q in faq %}<details><summary>{{ q.0 }}</summary><p>{{ q.1 | markdown(inline=true) | safe }}</p></details>{% endfor %}<p><a href="/docs/faq/">All questions →</a></p></section>
 <section class="closer"><h2>Bring your agents to CresoEdit.</h2>{{ ui::install(release=r,brew=config.extra.brew) }}
 <p><a href="{{ repo }}">Star CresoEdit on GitHub</a> · <a href="{{ repo }}/discussions">Join the discussion</a></p></section>
 </div>

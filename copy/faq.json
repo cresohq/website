@@ -1,78 +1,97 @@
-[
-  [
-    "Can Claude Code and Codex work on the same project?",
-    "Yes. [Start a separate chat for each agent](/guides/claude-code-and-codex/). Chats in the same checkout share files. Agents can check which files others have touched, but this does not lock them. Use [separate Git worktrees](/alternatives/conductor/) for overlapping edits."
+{
+  "Before you start": [
+    {
+      "q": "Is CresoEdit free?",
+      "a": "Yes. CresoEdit is free and open source under GPL-3.0. You can edit code without an AI subscription.",
+      "home": 1
+    },
+    {
+      "q": "Do I need a new account for my agents?",
+      "a": "No. CresoEdit uses the [agent CLIs and accounts](/agents/) you already have. Each provider’s pricing and usage limits still apply.",
+      "home": 2
+    },
+    {
+      "q": "Which systems does CresoEdit support?",
+      "a": "[Linux](/linux/) on x86_64 or ARM64, [Windows](/windows/) on x64 and macOS 13 or later on Apple Silicon. The [download page](/download/) lists the requirements. There is also a [phone app](/phone/).",
+      "home": 3
+    },
+    {
+      "q": "Is CresoEdit a VS Code fork?",
+      "a": "No. CresoEdit is written from scratch in Rust using GPUI.",
+      "home": 4
+    },
+    {
+      "q": "Does CresoEdit collect data?",
+      "a": "The editor has no telemetry or analytics. [See which services it contacts](/privacy-first/). When you use an AI agent, its provider’s data policies apply.",
+      "home": 5
+    },
+    {
+      "q": "Which languages does the interface have?",
+      "a": "English and Simplified Chinese (Beta). Change it under **Settings → Application → Language**. Native speakers can [send corrections](https://github.com/cresohq/cresoedit/issues/676)."
+    }
   ],
-  [
-    "Can I undo one agent’s changes?",
-    "Use the undo control on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
+  "Agents": [
+    {
+      "q": "Can Claude Code and Codex work on the same project?",
+      "a": "Yes. [Start a separate chat for each agent](/guides/claude-code-and-codex/). They share the files of the checkout. Use [separate Git worktrees](/alternatives/conductor/) if both edit the same places.",
+      "home": 6
+    },
+    {
+      "q": "Can one agent hand work to another?",
+      "a": "Yes. Allow agents under **Settings → AI → Delegation**, then turn on **Delegation** in a chat’s header. A Codex chat can ask Claude Code for a read-only review, or the other way round: CresoEdit prefers a reviewer from another provider and skips accounts at their usage limit. Subagents can also run in the background and answer follow-up questions on the same card. [Read how it works](/blog/codex-writes-claude-reviews/)."
+    },
+    {
+      "q": "Can I undo one agent’s changes?",
+      "a": "Use the undo control on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
+    },
+    {
+      "q": "Can I use local models?",
+      "a": "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models.",
+      "home": 7
+    },
+    {
+      "q": "What does my local model server need?",
+      "a": "The model has to support tool calls. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** under **Settings → Providers** sets up Ollama."
+    },
+    {
+      "q": "What does Creso Pilot need?",
+      "a": "A trusted GitHub repository, Git, the GitHub CLI (gh) signed in and at least one configured agent. [Set up Pilot](/pilot/) with a trusted issue. Agents can run commands and push branches without asking at each step."
+    }
   ],
-  [
-    "Can one agent hand work to another?",
-    "Yes. Allow agents under **Settings → AI → Delegation**, then turn on **Delegation** in a chat’s header. A Codex chat can ask Claude Code for a read-only review, or the other way round: CresoEdit prefers a reviewer from another provider and skips accounts at their usage limit. Subagents can also run in the background and answer follow-up questions on the same card. [Read how it works](/blog/codex-writes-claude-reviews/)."
+  "Setup and speech": [
+    {
+      "q": "Can an agent change my CresoEdit settings?",
+      "a": "Only with your approval. With **Allow agents to propose changes to CresoEdit** on, which the setup wizard suggests, an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
+    },
+    {
+      "q": "Can I add my own MCP servers?",
+      "a": "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`. With **Allow agents to propose MCP servers** on (off by default), a chat can also suggest a new server for your approval. You enter secret values yourself."
+    },
+    {
+      "q": "Can I extend CresoEdit?",
+      "a": "Install language packs, themes and tools like Creso Tables, Hex Editor or PDF Viewer under **Extensions**. You can also [build your own extension in Rust](/docs/rust-extensions/). The SDK is on [crates.io](https://crates.io/crates/creso-extension-api) (`cargo add creso-extension-api`), with its API on [docs.rs](https://docs.rs/creso-extension-api). It is licensed under MIT or Apache-2.0, so your extension can use any license."
+    },
+    {
+      "q": "Can I dictate prompts offline?",
+      "a": "Yes. Download a Whisper model under **Settings → Speech** and click the microphone in a chat's message box. **Large Turbo** is the most accurate, also when you mix languages. Add names and technical terms under **Vocabulary** so Whisper spells them right. Your voice never leaves your computer. On Linux and Windows, Whisper uses a graphics card with Vulkan if you have one."
+    },
+    {
+      "q": "Can CresoEdit read replies aloud?",
+      "a": "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Finished replies then get a speaker button. The voice speaks ten languages, including English, German, Spanish, French, Chinese and Japanese, and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
+    }
   ],
-  [
-    "Can an agent change my CresoEdit settings?",
-    "Only with your approval. With **Allow agents to propose changes to CresoEdit** on, which the setup wizard suggests, an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
-  ],
-  [
-    "Can I add my own MCP servers?",
-    "Yes. Add a command, arguments and environment variables under **Settings → MCP Servers**, for all projects or just one. Secret variables are stored outside `config.toml`. With **Allow agents to propose MCP servers** on (off by default), a chat can also suggest a new server for your approval. You enter secret values yourself."
-  ],
-  [
-    "Can I dictate prompts offline?",
-    "Yes. Download a Whisper model under **Settings → Speech** and click the microphone in a chat's message box. **Large Turbo** is the most accurate, also when you mix languages. Add names and technical terms under **Vocabulary** so Whisper spells them right. Your voice never leaves your computer. On Linux and Windows, Whisper uses a graphics card with Vulkan if you have one."
-  ],
-  [
-    "Can CresoEdit read replies aloud?",
-    "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Finished replies then get a speaker button. The voice speaks ten languages, including English, German, Spanish, French, Chinese and Japanese, and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
-  ],
-  [
-    "Can I use my agents in a terminal, without the editor?",
-    "Yes, with `cresocli` on macOS, Linux and Windows. Install it in CresoEdit under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli` on macOS and Linux, or [download it](/cli/). It uses your existing agents and accounts, works over SSH and shows the same chats as the editor. [See what it can do](/cli/)."
-  ],
-  [
-    "Which languages does the interface have?",
-    "English and Simplified Chinese (Beta). Change it under **Settings → Application → Language**. Native speakers can [send corrections](https://github.com/cresohq/cresoedit/issues/676)."
-  ],
-  [
-    "Which systems does CresoEdit support?",
-    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, [Windows](/windows/) on x64 and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements. There is also a native [phone app](/phone/) for iPhone, iPad and Android."
-  ],
-  [
-    "Is there a phone app?",
-    "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer and includes a built-in demo you can try right away."
-  ],
-  [
-    "Is CresoEdit free?",
-    "Yes. CresoEdit is free and open source under GPL-3.0. You can edit code without an AI subscription."
-  ],
-  [
-    "Do I need a new account for my agents?",
-    "Use your existing [agent CLIs and accounts](/agents/). Each provider’s pricing and usage limits still apply."
-  ],
-  [
-    "Can I use local models?",
-    "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models. The model has to support tool calls. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** on the same page sets up Ollama."
-  ],
-  [
-    "What does Creso Pilot need?",
-    "A trusted GitHub repository, Git, the GitHub CLI (gh) signed in and at least one configured agent. [Set up Pilot](/pilot/) with a trusted issue. Agents can run commands and push branches without asking at each step."
-  ],
-  [
-    "Does CresoEdit collect data?",
-    "The editor has no telemetry or analytics. [See which services it contacts](/privacy-first/). When you use an AI agent, its provider’s data policies apply."
-  ],
-  [
-    "Can I work on a remote server?",
-    "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup."
-  ],
-  [
-    "Can I extend CresoEdit?",
-    "Install language packs, themes and tools like Creso Tables, Hex Editor or PDF Viewer under **Extensions**. You can also [build your own extension in Rust](/docs/rust-extensions/). The SDK is on [crates.io](https://crates.io/crates/creso-extension-api) (`cargo add creso-extension-api`), with its API on [docs.rs](https://docs.rs/creso-extension-api). It is licensed under MIT or Apache-2.0, so your extension can use any license."
-  ],
-  [
-    "Is CresoEdit a VS Code fork?",
-    "No. CresoEdit is written from scratch in Rust using GPUI."
+  "Away from the editor": [
+    {
+      "q": "Can I use my agents in a terminal, without the editor?",
+      "a": "Yes, with `cresocli` on macOS, Linux and Windows. Install it in CresoEdit under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli` on macOS and Linux, or [download it](/cli/). It uses your existing agents and accounts, works over SSH and shows the same chats as the editor. [See what it can do](/cli/)."
+    },
+    {
+      "q": "Is there a phone app?",
+      "a": "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer and includes a built-in demo you can try right away."
+    },
+    {
+      "q": "Can I work on a remote server?",
+      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup."
+    }
   ]
-]
+}

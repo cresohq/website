@@ -389,6 +389,13 @@ for slug, title, source, intro in [
     ("extensions", "Package extensions", "extensions/README.md", "Install, package and sign extensions and language packs."),
 ]:
     page("docs/" + slug, title, intro, anchors(rewrite((app / source).read_text().split("\n", 1)[1], posixpath.dirname(source))))
+questions = json.loads(Path("copy/faq.json").read_text())
+# The home page shows only the questions with a place in "home".
+save("data/faq.json", [[item["q"], item["a"]] for item in sorted(
+    (item for group in questions.values() for item in group if "home" in item), key=lambda item: item["home"])])
+page("docs/faq", "Questions and answers", "Short answers about accounts, agents, setup and the phone app.",
+     "\n\n".join(f"## {name}\n\n" + "\n\n".join(f"### {item['q']}\n\n{item['a']}" for item in group)
+                 for name, group in questions.items()))
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
 page("docs/shortcuts", "Keyboard shortcuts", "Default bindings for macOS, Linux and Windows and the Emacs preset.", section("Keyboard shortcuts"))
 page("docs/build-from-source", "Build from source", "Compile the editor on Linux, macOS or Windows.",

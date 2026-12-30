@@ -123,6 +123,8 @@ async function film(p,format) {
 }
 
 async function positioning(p) {
+  assert.equal(await p.locator('.faq details').count(),7);
+  assert(await p.locator('.faq a[href="/docs/faq/"]').isVisible());
   const heading=await p.locator('#delegation').count()?'Codex builds. Claude reviews.':'One editor. Multiple AI agents.';
   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),heading);
   assert(await p.locator('.paths a[href="/guides/claude-code-and-codex/"]').isVisible());
