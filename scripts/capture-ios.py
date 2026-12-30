@@ -3,7 +3,7 @@
 
     python3 scripts/capture-ios.py <app checkout> <tag> [<theme> ...]
 
-The tag names the released app to show, for example mobile-v1.0.1, so the site never shows a feature
+The tag names the released app to show, for example mobile-v1.2.1, so the site never shows a feature
 that is not in the App Store. The pictures show only the app's built-in demo: the script writes the
 state that the app itself saves (demo computer, open screen, chosen theme) and starts the app. They go
 to static/captures/<theme>/phone-<scene>.webp. Needs a Mac with Xcode, an iOS simulator and
