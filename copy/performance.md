@@ -29,7 +29,32 @@ CresoEdit draws its interface on the GPU with its own UI kit in Rust, [`creso-ki
 
 ## Compared with other editors
 
-We last compared editors in December 2026, with **CresoEdit 2.9.0**. It used 128 MiB 14 seconds after launch, Zed 246 MiB and VS Code 1,228 MiB, all on the same Linux PC with the same project. CresoEdit and Zed started about equally fast. We haven’t repeated this with 5.0 yet, so don’t mix these numbers with the ones above. [Video, method and what is still slow](/blog/editor-race-linux/).
+The same Linux PC, the same project with 3,608 Rust files, one file opened on start:
+
+| Editor | Code on screen | Memory after 14 s |
+| --- | ---: | ---: |
+| CresoEdit 5.0.0 | 0.18 s | 97 MiB |
+| Zed 1.33.0 | 0.24 s | 258 MiB |
+| VS Code 1.151.1 | 0.69 s | 1,195 MiB |
+
+Then a bit of real work with ten files open:
+
+| | CresoEdit | Zed | VS Code |
+| --- | ---: | ---: | ---: |
+| Project and ten files open | 106 MiB | 276 MiB | 1,266 MiB |
+| After two million lines in the terminal | 147 MiB | 324 MiB | 967 MiB |
+| After a project search | 164 MiB | 1,514 MiB | 968 MiB |
+| One minute later | 164 MiB | 1,514 MiB | 962 MiB |
+
+How to read this:
+
+- **Machine:** Intel Core Ultra 9 285K, 62 GB of memory, everything drawn by the integrated Intel graphics in a 1920 × 1080 window. Each value is the median of five starts or three work runs after a warm-up, measured on December 30, 2026.
+- **Memory** is the proportional set size of all processes an editor started, without graphics memory. In CresoEdit, that includes the program that runs your agents.
+- **Not the numbers from above:** these come from a separate setup with a file open, so CresoEdit needs a little more here than in the first table.
+- **Setup:** fresh profiles with default layouts. Zed ran without language servers, VS Code without extensions and AI features. With them, both need more, and they can do things CresoEdit doesn’t.
+- **Search:** CresoEdit lists at most 200 matches. Zed and VS Code listed all 1,100, and Zed opens every one of them with the code around it, ready to edit.
+
+An [older comparison with a video](/blog/editor-race-linux/) shows CresoEdit 2.9.0 and explains where the differences come from.
 
 ## What every release has to pass
 
