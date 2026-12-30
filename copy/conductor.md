@@ -8,9 +8,9 @@
 | --- | --- |
 | Isolate two tasks | Open a separate Git worktree for each task. [Creso Pilot](/pilot/) creates one automatically for each issue it picks up. |
 | Run agents in parallel | Start separate chats with [Claude Code and Codex](/guides/claude-code-and-codex/). Each uses its own provider account. |
-| Review the result | Open **Changed files** in the chat to inspect the diff. Stage individual files in the [Git sidebar](/docs/git/). |
+| Review the result | Click a changed file above the message box to see its diff. Stage individual files in the [Git sidebar](/docs/git/). |
 
-You can keep your Git branches. Start fresh chats in CresoEdit and bring over any instructions the agents still need. CresoEdit runs on your machine, so keep it awake for background work. Your chosen agents can still send code to their providers. [See what leaves your machine](/privacy-first/).
+You can keep your Git branches. Start fresh chats in CresoEdit and bring over any instructions the agents still need. CresoEdit runs on your machine. Agents keep working when you close the window, but not while the computer sleeps. On external power, CresoEdit keeps it awake while they work, if your desktop supports that. Your chosen agents can still send code to their providers. [See what leaves your machine](/privacy-first/).
 
 ## Try it on Linux
 

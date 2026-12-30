@@ -1,12 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
-{% if r.windows %}
 <link rel="preload" href="/media/film/portrait.webp" media="(max-width:600px)" as="image" fetchpriority="high">
 <link rel="preload" href="/media/film/wide.webp" media="(min-width:601px)" as="image" fetchpriority="high">
-{% elif r.delegation %}
-<link rel="preload" href="/media/delegation/portrait.webp" media="(max-width:600px)" as="image" fetchpriority="high">
-<link rel="preload" href="/media/delegation/wide.webp" media="(min-width:601px)" as="image" fetchpriority="high">
-{% endif %}
 <link rel="preload" href="/dusk-small.webp" media="(max-width:760px)" as="image" fetchpriority="high">
 <link rel="preload" href="/dusk.webp" media="(min-width:761px)" as="image" fetchpriority="high">
 <script type="application/ld+json">
@@ -21,17 +16,11 @@
 <div class="landscape"></div>
 <div class="intro wrap">
 <a href="/changelog/" class="version"><i></i>{{ r.tag }}<span>Free &amp; open source</span></a>
-{% if r.delegation %}
-<h1>Codex builds. <em>Claude reviews.</em></h1>
-<p>Give Codex one prompt. Claude Code can check the diff, run tests and report back in the same chat. You choose the reviewer in CresoEdit, a native code editor for Linux, macOS and Windows.</p>
-{% else %}
-<h1>One editor. <em>Multiple AI agents.</em></h1>
-<p>Run Claude Code and Codex side by side in a native code editor for Linux, macOS and Windows. Review each agent’s changes or let Creso Pilot turn GitHub issues into pull requests.</p>
-{% endif %}
+<h1>Your coding agents. <em>Wherever you work.</em></h1>
+<p>Run Claude Code, Codex and {{ agents | length - 2 }} more in a native editor for Linux, macOS and Windows. Go on with the same chats in the terminal and on your phone.</p>
 {{ ui::install(release=r,brew=config.extra.brew) }}
 </div>
-<div class="paths">{% if r.windows %}<a href="#film">Watch the film · 98s ↓</a>{% endif %}{% if r.delegation %}<a href="#delegation">Watch the review · 48s ↓</a>{% endif %}<a href="/guides/claude-code-and-codex/">Try two agents together →</a><a href="/pilot/">Explore Creso Pilot →</a></div>
-{% if r.windows %}
+<div class="paths"><a href="#film">Watch the film · 98s ↓</a><a href="/features/">Editor →</a><a href="/cli/">Terminal →</a><a href="/phone/">Phone app →</a></div>
 <div id="film">
 <video controls playsinline preload="none" aria-label="CresoEdit in 98 seconds: nine agents in one window, a review by Claude, four GitHub issues merged by Creso Pilot, the phone companion and the themes">
 <source media="(max-width: 600px)" src="/media/film/portrait.mp4" type="video/mp4">
@@ -40,42 +29,26 @@
 </video>
 <script>document.querySelector('#film video').poster='/media/film/'+(matchMedia('(max-width:600px)').matches?'portrait':'wide')+'.webp'</script>
 </div>
-{% elif r.delegation %}
-{% include "delegation.html" %}
-{% else %}
-{% include "tour.html" %}
-{% endif %}
 </section>
 <div class="wrap">
 <section class="partners"><h2>Works with</h2><div class="chips">{% for a in agents %}<a href="/agents/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}</div></section>
-{% if r.windows and r.delegation %}
-<section class="why"><h2>Watch Claude review Codex</h2>
-{% include "delegation.html" %}
-</section>
-{% endif %}
-<section class="why"><h2>Why CresoEdit?</h2>
-<div class="grid">
-{% for cell in load_data(path="copy/why.json") %}
-<a href="/{{ cell.0 }}/"><h3>{{ cell.1 | replace(from="COUNT",to=agents | length | as_str) }}</h3>{{ cell.2 }}</a>
-{% endfor %}</div></section>
 {% for feature in load_data(path="copy/features.json") %}
 <section class="row"><div><a class="label" href="/{{ feature.0 }}/">{{ feature.1 }}</a><h2>{{ feature.2 }}</h2><p>{{ feature.3 }}</p>
-{% if loop.first %}
-<details class="prompts"><summary>Show both prompts</summary>
-<strong>Claude Code</strong><p>Clear the results when the search field is empty. Edit only the search implementation and show me the diff.</p>
-<strong>Codex</strong><p>Search for a known item, clear the query and check that no results remain. Only edit the test file.</p>
-<a href="/guides/claude-code-and-codex/">Follow the walkthrough →</a></details>
-{% elif feature.0 == "linux" %}<a class="package-link" href="/download/#linux">Choose a Linux package →</a>
+{% if feature.0 == "agents" %}<a class="package-link" href="/guides/claude-code-and-codex/">Try two agents together →</a>
 {% elif feature.0 == "cli" %}<a class="package-link" href="/cli/">Get cresocli →</a>
-{% elif feature.0 == "remote" %}<a class="package-link" href="/phone/">Get the phone app for iPhone &amp; Android →</a>
-{% endif %}</div>
-{% if feature.0 == "cli" %}<div class="visual"><a href="/media/cli/approve.webp"><img loading="lazy" src="/media/cli/approve.webp" width="1760" height="1200" alt="Scripted sample chat in cresocli: the agent asks before it runs a command"></a></div>{% elif feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="phone-chats",alt="Chat list in the iPhone app, with two chats waiting for approval") }}{% endif %}</div>{% endif %}</section>
+{% elif feature.0 == "phone" %}<a class="package-link" href="/phone/">Get the phone app →</a>
+{% else %}<a class="package-link" href="/pilot/">See how Pilot works →</a>{% endif %}</div>
+<div class="visual {{ feature.0 }}-preview">{% if feature.0 == "cli" %}<a href="/media/cli/approve.webp"><img loading="lazy" src="/media/cli/approve.webp" width="1760" height="1200" alt="Scripted sample chat in cresocli: the agent asks before it runs a command"></a>{% else %}{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "phone" %}{{ ui::picture(file="phone-chats",alt="Chat list in the iPhone app, with two chats waiting for approval") }}{% endif %}{% endif %}</div></section>
 {% endfor %}
-{% if r.delegation %}
-<section class="why"><h2>Tour the editor</h2>
-{% include "tour.html" %}
+<section class="why"><h2>Let one agent check the other.</h2>
+<p class="intro-line">Codex writes the change, Claude reads the diff, runs the tests and reports back in the same chat. Or the other way round.</p>
+{% include "delegation.html" %}
 </section>
-{% endif %}
+<section class="why"><h2>A complete editor around it.</h2>
+<div class="grid six">
+{% for cell in load_data(path="copy/why.json") %}
+<a href="/{{ cell.0 }}/"><h3>{{ cell.1 }}</h3>{{ cell.2 }}</a>
+{% endfor %}</div></section>
 {% include "theme-slider.html" %}
 <noscript><a href="/themes/">Browse all themes</a></noscript>
 <section class="stats"><h2>CresoEdit 5.0 in numbers</h2>

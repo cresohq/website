@@ -1,27 +1,8 @@
 [
-  [
-    "agents",
-    "COUNT agents, one editor",
-    "Run Claude Code and Codex in separate chats, let one review the other’s changes, or switch providers mid-conversation."
-  ],
-  [
-    "guides/claude-code-and-codex",
-    "Undo one reply",
-    "Review a chat’s diff and undo a single reply. Local history preserves later edits where possible."
-  ],
-  [
-    "pilot",
-    "From issue to review",
-    "Give Pilot a GitHub issue. Follow the agent in its own worktree and review the pull request."
-  ],
-  [
-    "performance",
-    "Native on Linux, macOS and Windows",
-    "Written in Rust, with our own UI kit that draws on your GPU. Search, indexing and Git run in the background."
-  ],
-  [
-    "privacy-first",
-    "Open source, no telemetry",
-    "Read the GPL-3.0 source and see which services the editor contacts. Your agent provider’s data policies still apply."
-  ]
+  ["docs/git", "Git and pull requests", "Stage changes, resolve conflicts, read a failed job’s log and merge without leaving the window."],
+  ["docs/ssh", "Remote projects", "Open a folder over SSH. Terminals, search, Git and agents run on the host."],
+  ["extensions", "Extensions", "Edit spreadsheets, PDFs and images, add a language, or build your own tool in Rust."],
+  ["docs/local-history", "Local history", "Go back to an earlier version of a file, even if you never committed it."],
+  ["performance", "Native and light", "Written in Rust with our own UI kit. No Electron, and nothing is drawn while nothing changes."],
+  ["privacy-first", "Open source, no telemetry", "Read the GPL-3.0 source and see every connection the editor makes."]
 ]

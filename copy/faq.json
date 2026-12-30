@@ -38,20 +38,20 @@
     },
     {
       "q": "Can one agent hand work to another?",
-      "a": "Yes. Allow agents under **Settings → AI → Delegation**, then turn on **Delegation** in a chat’s header. A Codex chat can ask Claude Code for a read-only review, or the other way round: CresoEdit prefers a reviewer from another provider and skips accounts at their usage limit. Subagents can also run in the background and answer follow-up questions on the same card. [Read how it works](/blog/codex-writes-claude-reviews/)."
+      "a": "Yes. Turn on **Let chats delegate to other agents** under **Settings → AI → Delegation** and add the agents. Then click the delegation icon in a chat’s header. A Codex chat can ask Claude Code for a read-only review, or the other way round: CresoEdit prefers a reviewer from another provider and skips accounts at their usage limit. Subagents can also run in the background and answer follow-up questions on the same card. [Read how it works](/blog/codex-writes-claude-reviews/)."
     },
     {
       "q": "Can I undo one agent’s changes?",
-      "a": "Use the undo control on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
+      "a": "Yes. Choose **Undo Changes** on the reply you want to reverse. CresoEdit tries to keep later edits intact. If changes conflict, inspect the skipped files in **Local History**."
     },
     {
       "q": "Can I use local models?",
-      "a": "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models.",
+      "a": "Yes. Start a server such as LM Studio, llama.cpp or vLLM and add it under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, GitHub Copilot and Qwen Code can then use its models. The model has to support tool calls. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** on the same page sets up Ollama.",
       "home": 7
     },
     {
-      "q": "What does my local model server need?",
-      "a": "The model has to support tool calls. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** under **Settings → Providers** sets up Ollama."
+      "q": "Do my agents keep working when I close CresoEdit?",
+      "a": "Yes, on Linux and macOS. The chat shows everything that happened when you are back, and a notification tells you when an agent needs an answer. On Windows, agents end with the last open CresoEdit or `cresocli`. Creso Pilot and routines start nothing new while CresoEdit is closed."
     },
     {
       "q": "What does Creso Pilot need?",
@@ -61,7 +61,7 @@
   "Setup and speech": [
     {
       "q": "Can an agent change my CresoEdit settings?",
-      "a": "Only with your approval. With **Allow agents to propose changes to CresoEdit** on, which the setup wizard suggests, an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
+      "a": "Only with your approval. With **Allow agents to propose changes to CresoEdit** on, which the first-run setup suggests, an agent shows its proposed changes in one dialog, and only the ones you leave checked are applied. Permissions, secrets, Git identity and remote access stay out of reach."
     },
     {
       "q": "Can I add my own MCP servers?",
@@ -73,11 +73,11 @@
     },
     {
       "q": "Can I dictate prompts offline?",
-      "a": "Yes. Download a Whisper model under **Settings → Speech** and click the microphone in a chat's message box. **Large Turbo** is the most accurate, also when you mix languages. Add names and technical terms under **Vocabulary** so Whisper spells them right. Your voice never leaves your computer. On Linux and Windows, Whisper uses a graphics card with Vulkan if you have one."
+      "a": "Yes. Download a Whisper model under **Settings → Speech** and click the microphone in a chat’s message box. **Large Turbo** is the most accurate, also when you mix languages. Add names and technical terms under **Vocabulary** so Whisper spells them right. Your voice never leaves your computer. On Linux and Windows, Whisper uses a graphics card with Vulkan if you have one."
     },
     {
       "q": "Can CresoEdit read replies aloud?",
-      "a": "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Finished replies then get a speaker button. The voice speaks ten languages, including English, German, Spanish, French, Chinese and Japanese, and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
+      "a": "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Then click the speaker button on a reply. The voice speaks ten languages, including English, German, Spanish, French, Chinese and Japanese, and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
     }
   ],
   "Away from the editor": [
@@ -87,11 +87,11 @@
     },
     {
       "q": "Is there a phone app?",
-      "a": "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer and includes a built-in demo you can try right away."
+      "a": "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer. A demo works without one."
     },
     {
       "q": "Can I work on a remote server?",
-      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup."
+      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup. If the other computer runs CresoEdit too, choose **Connect to another computer…** in the Projects sidebar to work with its agent chats."
     }
   ]
 }

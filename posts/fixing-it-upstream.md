@@ -4,6 +4,8 @@ Ten CresoEdit patches merged into gpui-kit and gpui-fast, from long-line shaping
 
 CresoEdit’s editor and most of its controls come from [gpui-kit](https://github.com/longbridge/gpui-kit), the component library for GPUI, and from [gpui-fast](https://github.com/longbridge/gpui-fast), which adds retained views on top. When CresoEdit needs a change in one of them, the change starts as a small patch in the repository. Each patch is marked in the code and documented with its reason and a way to test it, so it can be offered upstream. Ten of them have been merged so far.
 
+*Update, December 30, 2026:* CresoEdit now has its own UI kit, `creso-kit`, which grew out of GPUI, gpui-fast and gpui-kit and is part of its repository. It no longer carries patches for these libraries, so the list linked at the end is empty. [Where `creso-kit` comes from](https://github.com/cresohq/cresoedit/blob/main/kit/ORIGIN.md) names every part.
+
 ## Long lines, one window at a time
 
 Open a SQL dump without soft wrap, and every visible line used to be shaped in full on every frame. With 60 visible rows of 6–69 KB each, a frame shaped and walked about 400,000 glyphs to show about 200 columns per row. Fast scrolling reshaped almost every row on every frame and stuttered.

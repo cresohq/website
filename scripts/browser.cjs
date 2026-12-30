@@ -31,7 +31,6 @@ async function mobile(p) {
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
   assert.equal(await p.locator('.intro .meta').isVisible(), false);
-  assert(await p.locator('.screen video').evaluate(v => v.paused));
   await film(p,'portrait');
   await delegation(p,'portrait');
   await p.evaluate(()=>scrollTo(0,0));
@@ -79,13 +78,20 @@ async function mobile(p) {
   assert(!await p.locator('dialog').isVisible());
   await visit(p,'/docs/');
   assert(!await p.locator('.guides a').first().isVisible());
-  await p.locator('.guides summary').click();
+  await p.locator('.guides > summary').click();
   assert(await p.locator('.guides a').first().isVisible());
   for(const [query,route] of [['git','/docs/git/'],['ARM64','/docs/downloads/'],['Pilot','/docs/pilot/']]){
     await p.fill('input[type=search]',query);
     await p.waitForSelector('.results a span');
-    assert.equal(await p.locator('.results a').first().getAttribute('href'),route,query);
+    assert.equal((await p.locator('.results a').first().getAttribute('href')).split('#')[0],route,query);
   }
+  for(const route of ['settings','agent-chats','shortcuts','cli','remote','themes','rust-extensions','performance','downloads'])await visit(p,`/docs/${route}/`);
+  await visit(p,'/docs/settings/');
+  assert.equal(await p.locator('.records').count()>0,true);
+  assert(!await p.locator('.chapters a').first().isVisible());
+  await p.locator('.chapters summary').click();
+  await p.locator('.chapters a[href="#appearance"]').click();
+  assert((await p.locator('#appearance').boundingBox()).y<200);
   await visit(p,'/');
   const latest = p.locator('.updates > a').first();
   const notes = await latest.getAttribute('href');
@@ -105,7 +111,7 @@ async function delegation(p,format) {
   assert.equal(await demo.getAttribute('poster'),'/media/delegation/'+format+'.webp');
   assert(await demo.evaluate((v,fmt)=>getComputedStyle(v).backgroundImage.endsWith('/media/delegation/'+fmt+'.webp")'),format));
   assert(await demo.evaluate(v=>v.paused && v.controls && v.preload==='none'));
-  await p.locator('.paths a[href="#delegation"]').click();
+  await demo.evaluate(v=>v.play());
   await p.waitForFunction(()=>document.querySelector('#delegation video').currentTime>.1);
   assert(await demo.evaluate((v,fmt)=>v.currentSrc.endsWith('/'+fmt+'.mp4'),format));
   await demo.evaluate(v=>v.pause());
@@ -125,15 +131,36 @@ async function film(p,format) {
 async function positioning(p) {
   assert.equal(await p.locator('.faq details').count(),7);
   assert(await p.locator('.faq a[href="/docs/faq/"]').isVisible());
-  const heading=await p.locator('#delegation').count()?'Codex builds. Claude reviews.':'One editor. Multiple AI agents.';
-  assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),heading);
-  assert(await p.locator('.paths a[href="/guides/claude-code-and-codex/"]').isVisible());
-  await p.locator('.prompts summary').click();
-  assert.equal(await p.locator('.prompts strong:visible').count(),2);
-  await p.locator('.prompts summary').click();
+  assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),'Your coding agents. Wherever you work.');
+  for(const route of ['/features/','/cli/','/phone/'])assert(await p.locator('.paths a[href="'+route+'"]').isVisible(),route);
+  assert.equal(await p.locator('.row').count(),4);
+}
+
+async function documentation(p) {
+  await visit(p,'/docs/');
+  const pages=await p.locator('.guide-groups a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+  assert.deepEqual(await p.locator('.guides a').evaluateAll(as=>as.slice(1).map(a=>a.getAttribute('href'))),pages);
+  for(const route of pages){
+    await visit(p,route);
+    const current=p.locator('.guides [aria-current=page]');
+    assert.equal(await current.getAttribute('href'),route);
+    assert(await current.evaluate(a=>{
+      const link=a.getBoundingClientRect(),list=a.closest('aside').getBoundingClientRect();
+      return link.top>=list.top-1 && link.bottom<=Math.min(list.bottom,innerHeight)+1;
+    }),route);
+  }
+  await visit(p,'/docs/settings/');
+  assert(await p.locator('.chapters a').first().isVisible());
+  await p.fill('input[type=search]','blame');
+  await p.waitForSelector('.results a span');
+  assert(await p.locator('aside').evaluate(list=>list.scrollTop===0));
+  await p.keyboard.press('Escape');
+  await p.locator('.near [rel=prev]').click();
+  assert.equal(new URL(p.url()).pathname,'/docs/shortcuts/');
 }
 
 async function desktop(p) {
+  await documentation(p);
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'),'/download/#linux');
   await positioning(p);
@@ -143,10 +170,6 @@ async function desktop(p) {
   await p.evaluate(()=>scrollTo(0,0));
   const links = await p.locator('.intro .package-link').evaluateAll(as=>as.map(a=>a.href));
   assert.deepEqual(links.map(link=>new URL(link).pathname), ['/get/linux','/get/linux/arm64']);
-  await p.locator('.play').click();
-  await p.waitForFunction(() => document.querySelector('.screen video').currentTime > .1);
-  assert(await p.locator('.screen video').evaluate(v=>v.videoWidth>0 && v.currentSrc.includes('/captures/espresso/tour.')));
-  await p.locator('.play').click();
   await visit(p,'/download/');
   await p.locator('header .button').focus();
   await p.keyboard.press('Tab');
@@ -183,7 +206,6 @@ async function desktop(p) {
   for(const src of brandLogos)assert.match(src,/^\/media\/icons\/creso-forest-[a-f0-9]{12}\.webp$/);
   const selected=p.locator('.deck [data-step="0"]');
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
-  assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/forest/poster.webp');
   assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/agents.webp');
   assert.equal(await p.locator('.visual img[src^="/captures/forest/phone-"]').count(),2);
   await p.getByRole('button',{name:'Next theme'}).click();
@@ -191,8 +213,7 @@ async function desktop(p) {
   await p.keyboard.press('ArrowLeft');
   assert.equal(await appearance.innerText(),'Forest');
   await p.locator('.colors [title="Sand"]').click();
-  assert.equal(await p.locator('.remote-preview a[href^="/captures/sand/phone-"]').count(),2);
-  assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/sand/poster.webp');
+  assert.equal(await p.locator('.phone-preview a[href^="/captures/sand/phone-"]').count(),2);
   await selected.click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/workspace.webp')));
   await p.keyboard.press('Escape');
@@ -201,8 +222,8 @@ async function desktop(p) {
   assert.equal(await p.locator('html').getAttribute('data-theme'),'');
   assert.equal(await selected.getAttribute('href'),'/captures/espresso/workspace.webp');
   await p.emulateMedia({colorScheme:'light'});
-  await p.waitForFunction(()=>document.querySelector('.screen video').poster.endsWith('/linen/poster.webp'));
-  for(const route of ['/','/blog/remote-ssh-projects/']){
+  await p.waitForFunction(()=>document.querySelector('.visual img').src.endsWith('/linen/agents.webp'));
+  for(const route of ['/blog/remote-ssh-projects/']){
     await visit(p,route);
     const ssh=p.locator('img[src$="/ssh.webp"]').first();
     assert.equal(await ssh.getAttribute('src'),'/captures/linen/ssh.webp');
@@ -254,6 +275,8 @@ async function desktop(p) {
       await visit(p,'/');
       await positioning(p);
       await workflows(p);
+      for(const route of ['/docs/','/docs/settings/','/docs/agent-chats/'])await visit(p,route);
+      assert(await p.locator('.guides a').first().isVisible());
       await visit(p,'/download/');
       assert.ok(await p.locator('#requirements').evaluate(heading =>
         heading.getBoundingClientRect().bottom <= heading.nextElementSibling.getBoundingClientRect().top

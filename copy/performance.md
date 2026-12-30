@@ -25,7 +25,7 @@ Measured on a Linux PC with an Intel and an NVIDIA graphics card and on a Mac wi
 - **Freed memory goes back** after a project was indexed, a tab closed or a chat archived.
 - **Heavy parts wait until you need them.** Grammars and speech models load on first use.
 
-CresoEdit draws its interface on the GPU with its own UI kit in Rust, [`creso-kit`](https://github.com/cresohq/cresoedit/blob/main/kit/README.md). It grew out of [GPUI](https://www.gpui.rs/), [gpui-fast](https://github.com/longbridge/gpui-fast) and [gpui-kit](https://github.com/longbridge/gpui-kit). Having the kit in our own hands made most of these changes possible.
+CresoEdit draws its interface on the GPU with its own UI kit in Rust, [`creso-kit`](https://github.com/cresohq/cresoedit/blob/main/kit/README.md). It grew out of [GPUI](https://gpui.rs/), [gpui-fast](https://github.com/longbridge/gpui-fast) and [gpui-kit](https://github.com/longbridge/gpui-kit). Having the kit in our own hands made most of these changes possible.
 
 ## Compared with other editors
 
@@ -38,7 +38,7 @@ We last compared editors in December 2026, with **CresoEdit 2.9.0**. It used 128
 | Start to first window | ≤ 800 ms |
 | Idle memory, all processes | ≤ 220 MiB |
 | Idle CPU | ≤ 2 % |
-| Program size | ≤ 75 MiB |
+| Program size on macOS | ≤ 75 MiB |
 
 These are upper limits that catch mistakes, not typical values. A second check counts how often each part of the window is drawn while you type and scroll, and fails when it becomes more.
 

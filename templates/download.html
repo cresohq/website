@@ -11,7 +11,7 @@
 <h3>AppImage</h3><p>Make the download executable, then run it.</p>{{ ui::command(text="chmod +x CresoEdit-*.AppImage") }}
 <h3>Debian / Ubuntu</h3>{{ ui::command(text="sudo apt install ./cresoedit_*.deb") }}
 <h3>Arch / Omarchy</h3>{{ ui::command(text="sudo pacman -U ./cresoedit-*.pkg.tar.zst") }}
-<h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}
+<h3>Tarball</h3>{{ ui::command(text="mkdir -p ~/.local && tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1") }}<p>Start it once with <code>~/.local/bin/cresoedit</code>, so the application menu finds it.</p>
 <p><a href="/linux/">Linux keyboard shortcuts and port notes</a></p></section>
 <section id="windows"><h2>Windows</h2><p>x64</p>
 {% if r.windows %}<a class="button" href="{{ r.windows.setup.url }}">{{ ui::icon(name="download") }} Download setup · {{ r.windows.setup.size }}</a>
@@ -19,9 +19,7 @@
 <h3>Portable ZIP</h3><p>Unpack the folder anywhere and start <code>cresoedit.exe</code>. To update, replace the folder.</p>
 {% for pkg in [r.windows.setup, r.windows.zip] %}<div class="package"><a aria-label="Windows {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="Windows {{ pkg.label }} SHA-256">SHA-256</a></div>{% endfor %}
 <p>The packages have no Windows publisher certificate, so SmartScreen may show “Windows protected your PC”. Choose <strong>More info → Run anyway</strong>.</p>
-{% else %}<p>The first Windows packages come with CresoEdit 4.0.0: a setup program that needs no admin rights, and a portable ZIP.</p>
-<p><a href="{{ repo }}/releases">All releases on GitHub</a></p>
-{% endif %}<p><a href="/windows/">CresoEdit on Windows</a></p></section>
+{% endif %}<p><a href="/windows/">Smart App Control, updates and more about CresoEdit on Windows</a></p></section>
 <section id="cli"><h2>Terminal</h2><p>cresocli · Agent chat without the editor · macOS, Linux and Windows</p>
 {{ ui::command(text=config.extra.brew_cli) }}
 <p><a href="/cli/">What cresocli does and all downloads →</a></p></section>

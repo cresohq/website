@@ -10,4 +10,4 @@ Open **About This Mac**. You need an Apple Silicon chip and macOS 13 or later. [
 
 ## Windows
 
-You need Windows on x64. Choose the setup program unless you want a portable folder: it needs no admin rights and can update itself. [Download the Windows packages](/download/#windows). For SmartScreen, agents and updates, see [CresoEdit on Windows](/windows/).
+You need Windows on x64. Choose the setup program unless you want a portable folder: it needs no admin rights and can update itself. [Download the Windows packages](/download/#windows). For SmartScreen, Smart App Control and updates, see [CresoEdit on Windows](/windows/).

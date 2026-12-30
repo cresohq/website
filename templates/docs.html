@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+{% if not page %}{% set page=section %}{% endif %}
+{% set groups=load_data(path="data/docs.json") %}
+{% set chapters=[] %}
+{% for heading in page.toc %}{% if heading.level==2 %}{% set_global chapters=chapters | concat(with=heading) %}{% endif %}{% endfor %}
+<div class="wrap interior documentation{% if key!="docs" and chapters | length > 3 %} chaptered{% endif %}">
+<aside>
+<input type="search" hidden placeholder="Search docs" aria-label="Search docs">
+<div class="results" aria-live="polite"></div>
+<details class="guides" open><summary>Browse guides</summary>
+<nav aria-label="Documentation"><a {% if key=="docs" %}aria-current="page"{% endif %} href="/docs/">Overview</a>
+{% for group in groups %}{% set here=group.pages | filter(attribute="path",value=page.path) %}<details{% if here or key=="docs" and loop.index<3 %} open{% endif %}><summary>{{ group.name }}</summary>
+{% for item in group.pages %}<a {% if item.path==page.path %}aria-current="page"{% endif %} href="{{ item.path }}">{{ item.title }}</a>
+{% endfor %}</details>{% endfor %}</nav></details></aside>
+<script>{% include "search.js.html" %}</script>
+<script defer src="/docs.js?v={{ get_hash(path='static/docs.js',sha_type=256) | truncate(length=12,end='') }}"></script>
+<article>
+<div class="label">{% if key=="docs" %}CresoEdit{% else %}{% for group in groups %}{% for item in group.pages %}{% if item.path==page.path %}{{ group.name }}{% endif %}{% endfor %}{% endfor %}{% endif %}</div>
+<h1>{{ page.title }}</h1><p class="lead">{{ page.description }}</p>
+{% if key=="docs" %}
+<div class="prose">{{ page.extra.start | markdown | safe }}</div>
+<div class="guide-groups">{% for group in groups %}<section>
+<h2>{{ group.name }}</h2>
+<ul>{% for item in group.pages %}<li><a href="{{ item.path }}">{{ item.title }}</a><span>{{ item.intro }}</span></li>{% endfor %}</ul>
+</section>{% endfor %}</div>
+{% elif chapters | length > 3 %}
+<details class="chapters"><summary>On this page</summary>
+<nav aria-label="On this page">{% for heading in chapters %}<a href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}</nav></details>
+<script>{const chapters=document.querySelector('.chapters'),wide=matchMedia('(min-width:1240px)');(wide.onchange=()=>chapters.open=wide.matches)()}</script>
+{% endif %}
+<div class="prose page-{{ key }}">{{ page.content | safe }}</div>
+{% if key!="docs" %}<nav class="near" aria-label="More guides">
+{% if page.extra.prev %}<a rel="prev" href="{{ page.extra.prev.0 }}"><small>Previous</small>{{ page.extra.prev.1 }}</a>{% endif %}
+{% if page.extra.next %}<a rel="next" href="{{ page.extra.next.0 }}"><small>Next</small>{{ page.extra.next.1 }}</a>{% endif %}
+</nav>{% endif %}
+</article>
+</div>
+{% endblock %}

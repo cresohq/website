@@ -114,13 +114,20 @@ for theme in json.loads(Path("data/themes.json").read_text()):
     missing = espresso_shots - shots
     assert not missing, (slug, sorted(missing))
     assert all((folder / shot).stat().st_size > 0 for shot in espresso_shots), slug
-    videos = [(folder / f"tour.{ext}").stat().st_size for ext in ("mp4", "webm")]
-    assert min(videos) > 0 and sum(videos) <= 3000000, slug
 assert "Build from source</h2>" not in (root / "linux/index.html").read_text()
 assert "cargo run" in (root / "docs/build-from-source/index.html").read_text()
 assert {"linux", "mac", "windows"} <= ids[root / "download/index.html"]
 assert all("/docs/" in url or url == base for url in
            json.loads((root / "search_index.en.json").read_text())["documentStore"]["docs"])
+# Every page of the documentation is listed once, and no page sends readers to GitHub for a guide.
+guides = [p["path"] for group in json.loads(Path("data/docs.json").read_text()) for p in group["pages"]]
+assert len(guides) == len(set(guides))
+assert set(guides) == {f"/docs/{p.name}/" for p in (root / "docs").iterdir() if p.is_dir()}
+assert set(guides) <= {link for path, link in links if path == root / "docs/index.html"}
+errors.extend(f"{path}: {link} has a page on this site" for path, link in links
+              if re.match(r"https://github\.com/cresohq/cresoedit/(blob|tree)/main/docs/user/", link))
+# The search index loads on the first use of the field.
+assert len(gzip.compress((root / "search_index.en.json").read_bytes())) <= 400_000
 if errors:
     raise SystemExit("\n".join(errors))
 (root / "_headers").write_text(f"""/*

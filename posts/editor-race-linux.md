@@ -6,6 +6,8 @@ CresoEdit, Zed and VS Code launched side by side on the same machine and project
 
 Three editors, one desktop, one project. Each one launches into the same Rust file, and a counter tracks its memory for the next 14 seconds. CresoEdit settles at 128 MiB, Zed at 246 MiB and VS Code at 1,228 MiB. Code appears on screen in about the same time in CresoEdit and Zed, and VS Code needs about a second.
 
+*Update, December 30, 2026:* these numbers are for CresoEdit 2.9.0, and the slow parts at the end have changed. Agent CLIs are checked only when you first use an agent, the first start with an empty shader cache is [faster since 4.1.0](/blog/git-status-in-large-repos/), and [5.0](/changelog/5-0-0/) needs much less memory. The [performance page](/performance/) has current numbers.
+
 ## Results
 
 | Editor | Code on screen | Memory after 14 s |

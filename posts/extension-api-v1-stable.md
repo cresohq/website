@@ -4,6 +4,8 @@ CresoEdit 3.2 stabilizes Extension API v1 and session protocol v1 under the N-1 
 
 CresoEdit 3.2.0 declares both Extension API v1 and session protocol v1 stable. From here on, breaking changes follow the N-1 rule: CresoEdit keeps a compatibility adapter for the immediately preceding version, so installed extensions keep working across editor updates instead of breaking on every release.
 
+*Update, December 30, 2026:* the SDK is now on [crates.io](https://crates.io/crates/creso-extension-api), so the template no longer needs a git tag. The [extension guide](/docs/rust-extensions/) has the current version. Extension API v1 is still the stable version.
+
 ## Native sidebar panels
 
 Extensions can now add their own sidebar panels alongside Explorer, Search and Git, with a header, a searchable list, a detail section and a form — for example a database browser or a task board. A panel can open project files, switch an open tab of its own custom editor, and show query results as a table or monospace text.

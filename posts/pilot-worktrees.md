@@ -4,6 +4,8 @@ How Creso Pilot handles dependencies, provider limits and decisions that need a 
 
 Take a small command-line tool with four open issues. One marks tasks as done, another rejects empty task titles, a third adds JSON output. The fourth adds a summary line to the task list, and it only makes sense once tasks can be done. Label all four `agent:ready` and write `Depends on #1` in the fourth. Creso Pilot works through the first three and holds the fourth back until issue #1 is closed.
 
+*Update, December 30, 2026:* since [3.5.0](/changelog/3-5-0/), Pilot can work on up to four issues at the same time. One is still the default. Providers can have priorities, and `platform:windows` works like the other platform labels. The [Pilot guide](/docs/pilot/) describes the current version.
+
 ![Creso Pilot working on issue #3 while issue #4 waits for #1, with manual test notes from two finished issues](/media/creso-pilot.webp)
 
 ## Which issue comes next

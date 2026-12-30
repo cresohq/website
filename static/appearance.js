@@ -27,15 +27,9 @@
     one('.picker-controls span').textContent=(current+1)+' / '+count;
   }
   const screens=all('img[src^="/captures/espresso/"]:not(.swatch img)');
-  const video=one('.screen video');
   for(const demo of all('#film video,#delegation video')){
-    one('.paths a[href="#'+demo.parentElement.id+'"]').onclick=()=>demo.play().catch(()=>{});
-  }
-  const control=one('.play');
-  let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function play(){
-    if(!video.src)video.src=video.dataset.tour;
-    video.play().catch(()=>{});
+    const link=one('.paths a[href="#'+demo.parentElement.id+'"]');
+    if(link)link.onclick=()=>demo.play().catch(()=>{});
   }
   function updateMedia(){
     const mode=root.dataset.theme||(systemLight.matches?'light':'dark');
@@ -64,15 +58,6 @@
       image.src=path;
       if(link)link.href=path;
     }
-    if(!video||video.getAttribute('poster')===base+'poster.webp')return;
-    const playing=!video.paused;
-    video.poster=base+'poster.webp';
-    video.dataset.tour=base+(video.canPlayType('video/webm; codecs="av01.0.08M.08"')?'tour.webm':'tour.mp4');
-    if(video.src){
-      video.removeAttribute('src');
-      video.load();
-      if(playing)play();
-    }
   }
   systemLight.addEventListener('change',updateMedia);
   function showTheme(value){
@@ -98,18 +83,6 @@
     try {if(value)localStorage.appearance=value;else localStorage.removeItem('appearance')} catch {}
   }
   showTheme(root.dataset.theme);
-  if(video){
-    control.hidden=false;
-    video.onplay=video.onpause=()=>{
-      control.dataset.playing=!video.paused;
-      control.setAttribute('aria-label',video.paused?'Play tour':'Pause tour');
-    };
-    video.onpause();
-    control.onclick=()=>{auto=video.paused;if(auto)play();else video.pause()};
-    new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)video.pause();else if(auto)play();
-    }).observe(video);
-  }
   appearance.hidden=false;
   for(const button of choices)button.onclick=()=>{
     applyTheme(button.value);

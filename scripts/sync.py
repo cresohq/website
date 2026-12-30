@@ -173,31 +173,148 @@ def gallery(match):
     return '<div class="gallery">' + "".join(cards) + '</div>'
 
 
-def rewrite(md, folder=""):
+def headings(md):
+    """Yield (line number, level, text) of every heading outside code blocks."""
+    fence = ""
+    for number, line in enumerate(md.splitlines()):
+        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        if mark and (not fence or line.strip().startswith(fence)):
+            fence = "" if fence else mark[1]
+        elif not fence and (match := re.match(r"(#{1,6}) +(.+?)\s*$", line)):
+            yield number, len(match[1]), match[2]
+
+
+def cut(md, name):
+    """Split Markdown into the section below a heading and everything around it."""
+    lines = md.splitlines()
+    found = list(headings(md))
+    start, level = next(((number, level) for number, level, text in found if text == name), (None, 0))
+    if start is None:
+        print(f"No section {name}", file=sys.stderr)
+        return "", md, ""
+    end = next((number for number, depth, _ in found if number > start and depth <= level), len(lines))
+    return "\n".join(lines[start + 1:end]).strip(), "\n".join(lines[:start]), "\n".join(lines[end:])
+
+
+def anchor_map(md, page):
+    """Map the anchors GitHub gives the headings of a file to the ones Zola gives them on a page."""
+    links, seen = {}, {}
+    for _, _, text in headings(md):
+        text = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", text)
+        slugs = [re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-"),
+                 re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")]
+        count = seen.get(slugs[0], 0)
+        seen[slugs[0]] = count + 1
+        links["-".join([slugs[0]] + [str(count)] * bool(count))] = (
+            page + "#" + "-".join([slugs[1]] + [str(count)] * bool(count)))
+    return links
+
+
+# The order of the documentation. Every guide from docs/user/ belongs to it: one that is
+# still missing appears under "More", so that a release never waits for this list.
+doc_groups = json.loads(Path("copy/docs-nav.json").read_text())
+listed = {entry.get("source") for group in doc_groups for entry in group["pages"]}
+unlisted = [path for path in sorted((app / "docs/user").glob("*.md"))
+            if path.name != "README.md" and f"docs/user/{path.name}" not in listed]
+if unlisted:
+    print("Not in copy/docs-nav.json:", ", ".join(path.name for path in unlisted), file=sys.stderr)
+    doc_groups.append(dict(name="More", pages=[
+        dict(slug=path.stem, title=path.read_text().split("\n", 1)[0].lstrip("# "),
+             intro="", source=f"docs/user/{path.name}") for path in unlisted]))
+doc_pages = [entry for group in doc_groups for entry in group["pages"]]
+doc_titles = {}
+doc_anchors = {}
+# Files of the app whose topic has a page here, with the page to open without an anchor.
+routes = {"docs/creso-pilot.md": "/docs/pilot/", "docs/remote-companion.md": "/docs/remote/",
+          "docs/user/README.md": "/docs/", "CHANGELOG.md": "/changelog/"}
+for entry in doc_pages:
+    entry["path"] = f"/docs/{entry['slug']}/"
+    if source := entry.get("source"):
+        text = (app / source).read_text()
+        if "sections" in entry:
+            text = "\n".join(f"## {name}\n{cut(text, name)[0]}" for name in entry["sections"])
+        links = anchor_map(text, entry["path"])
+        for name, title in entry.get("sections", {}).items():
+            links[next(iter(anchor_map("## " + name, "")))] = next(iter(anchor_map("## " + title, entry["path"]).values()))
+        doc_anchors.setdefault(source, {}).update(links)
+        routes.setdefault(source, entry["path"])
+        if source.startswith("docs/user/") or source == "docs/extension-api.md":
+            doc_titles[Path(source).stem] = (entry["title"], entry["path"])
+
+
+def doc_route(target):
+    """Return the address on this site for a file of the app, or None."""
+    source, _, anchor = target.partition("#")
+    if source == "CHANGELOG.md" and re.fullmatch(r"\d{3}", anchor):
+        return "/changelog/#" + "-".join(anchor)
+    if source not in routes:
+        return None
+    if not anchor:
+        return routes[source]
+    known = doc_anchors.get(source, {}).get(anchor)
+    if not known and source.startswith("docs/user/"):
+        print(f"No heading for {target}", file=sys.stderr)
+    return known or routes[source]
+
+
+def site_links(md):
+    """Point links to the app's files on GitHub at the pages of this site."""
+    def github(match):
+        route = doc_route(match[1])
+        return f"]({route})" if route else match[0]
+    md = re.sub(r"\]\(" + re.escape(repo) + r"/(?:blob|tree)/main/([^)\s]+)\)", github, md)
+    return md.replace("](https://edit.creso.dev/", "](/")
+
+
+def rewrite(md, folder="", source=""):
     def link(match):
         target = match[1]
+        if target.startswith("#"):
+            return f"]({doc_route(source + target)})" if source else match[0]
         absolute = posixpath.normpath(posixpath.join(folder, target))
-        routes = {"docs/creso-pilot.md": "/docs/pilot/", "docs/performance.md": "/docs/performance/",
-                  "docs/remote-companion.md": "/docs/remote/", "docs/linux-port.md": "/docs/linux/",
-                  "extensions/README.md": "/docs/extensions/", "docs/extension-api.md": "/docs/rust-extensions/",
-                  "docs/user/cli.md": "/docs/cli/",
-                  "CHANGELOG.md": "/changelog/",
-                  "CHANGELOG.md#140": "/changelog/#1-4-0"}
         if absolute.startswith("docs/media/"):
             return "](" + absolute[4:].replace(".png", ".webp") + ")"
-        return "](" + routes.get(absolute, repo + "/blob/main/" + absolute) + ")"
+        return "](" + (doc_route(absolute) or repo + "/blob/main/" + absolute) + ")"
 
-    md = re.sub(r"\]\((?!https?://|/|#)([^)]+)\)", link, md)
-    md = md.replace("](https://edit.creso.dev/phone/)", "](/phone/)")
+    md = re.sub(r"\]\((?!https?://|/)([^)]+)\)", link, md)
+    md = site_links(md)
     md = md.replace('src="docs/media/linux/editor.png"', 'src="/media/linux/editor.webp"')
     md = re.sub(r"^(\|.+\|)\n\|[ :|-]+\|\n(\| !\[.*?/media/remote-mobile-.*\|)$",
                 gallery, md, flags=re.M)
     return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
 
 
-def anchors(md):
-    """GitHub keeps several hyphens in a heading's anchor, Zola only one."""
-    return re.sub(r"\]\(#([^)]+)\)", lambda m: "](#" + re.sub("-+", "-", m[1]) + ")", md)
+def guide(entry):
+    """Turn a document of the app into the body of its page."""
+    source = entry["source"]
+    text = (app / source).read_text()
+    if "sections" in entry:
+        # The parts become chapters of their own page, so their headings move up.
+        parts = []
+        for name, heading in entry["sections"].items():
+            body = cut(text, name)[0]
+            depth = min([level for _, level, _ in headings(body)], default=3)
+            lines = body.splitlines()
+            for number, level, title in headings(body):
+                lines[number] = "#" * (level - depth + 3) + " " + title
+            parts.append(f"## {heading}\n\n" + re.sub(r"\n+---\s*$", "", "\n".join(lines)))
+        text = "\n\n".join(parts)
+    else:
+        text = text.split("\n", 1)[1]
+    if source == "docs/user/getting-started.md":
+        # The page "Install" shows this part.
+        _, before, after = cut(text, "Install")
+        text = f"{before}\n## Install\n\n[Choose a package and install CresoEdit](/docs/downloads/).\n\n{after}"
+    for name, scene in entry.get("pictures", {}).items():
+        text = re.sub(rf"^(#+ {re.escape(name)}\n\n.+\n)", rf"\1\n![{scenes[scene]}](/media/{scene}.webp)\n",
+                      text, count=1, flags=re.M)
+    # Agents read the guides as "topics". Here they are pages.
+    def topic(match):
+        title, path = doc_titles.get(match[1], (None, None))
+        return f"[{title}]({path}) page" if title else match[0]
+    text = re.sub(r"`([a-z-]+)` topic\b", topic, text)
+    text = text.replace(" `docs/extension-api.md` in the CresoEdit repository", " [Build a Rust extension](/docs/rust-extensions/)")
+    return rewrite(text, posixpath.dirname(source), source)
 
 
 def credits(md):
@@ -222,7 +339,6 @@ def og(key, title):
                     "CresoEdit", "-colors", "256", out], check=True)
 
 
-docs = []
 scenes = {
     "agents": "A Claude Code chat with a search fix, next to a Codex chat in the chat list",
     "workspace": "Pilot retry code with an agent chat and the project tree",
@@ -259,11 +375,11 @@ def page(path, title, description, body="", **extra):
     dest = content / ("docs/_index.md" if path == "docs" else path + ".md")
     dest.parent.mkdir(parents=True, exist_ok=True)
     og(key, title)
-    if path.startswith("docs/"):
-        docs.append(dict(title=title, path=f"/{path}/"))
     front = dict(title=title, description=description, in_search_index=path.startswith("docs"))
     if path == "docs":
-        front["template"] = "page.html"
+        front["template"] = "docs.html"
+    elif path.startswith("docs/"):
+        front["template"] = "docs.html"
     if path.startswith("blog/"):
         front["authors"] = ["CresoEdit"]
     if "date" in extra:
@@ -275,7 +391,7 @@ def page(path, title, description, body="", **extra):
         # A trailing backslash in Markdown would escape the closing tag.
         body = re.sub(r"`([⌘⌥⇧][^`]*|Ctrl[^`]*|F12)`",
                       lambda m: "<kbd>" + html.escape(m[1]).replace("\\", "&#92;") + "</kbd>", body)
-    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + themed_shots(body) + "\n")
+    dest.write_text("+++\n" + "\n".join(lines) + "\n+++\n" + site_links(themed_shots(body)) + "\n")
 
 
 def feed_section(path, title):
@@ -309,28 +425,23 @@ for slug, title, intro, name in [
     ("pilot", "Automate GitHub issues with Creso Pilot", "Turn a GitHub issue into a pull request with Claude Code, Codex or another agent. You choose which issues to queue and when to merge.", "Creso Pilot"),
     ("linux", "CresoEdit on Linux", "A native workspace for Wayland and X11 on Intel, AMD and ARM.", "Linux"),
     ("windows", "CresoEdit on Windows", "The native editor for Windows x64, with a setup program that needs no admin rights.", "Windows"),
-    ("features", "Inside the editor", "Jump to a definition, run tests and stage your changes in one workspace.", "Editor"),
+    ("features", "Inside the editor", "Write code, run tests, review changes and work on remote machines in one native window.", "Editor"),
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
     ("performance", "How fast is CresoEdit?", "What CresoEdit 5.0 needs, what changed since 4.6, and how to measure it yourself.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
-    ("remote", "Remote Companion", "Follow your agents, approve plans, attach images and check Git from your phone.", "Remote Companion"),
+    ("remote", "Remote Companion", "Reach your agents from a phone, a browser or another computer.", "Remote Companion"),
 ]:
-    body = (Path("copy/performance.md").read_text() if slug == "performance" else
-            rewrite(section(name, "###" if name in ("Linux", "Windows") else "##")))
-    if slug == "features":
-        body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
-        body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
+    if slug in ("features", "performance", "remote"):
+        body = Path("copy/" + slug.replace("features", "editor") + ".md").read_text()
+        body = body.replace("{themes}", str(len(themes)))
+        body = body.replace("{gallery}", next((part for part in rewrite(section(name)).split("\n\n")
+                                               if part.startswith('<div class="gallery">')), "") if slug == "remote" else "")
+    else:
+        body = rewrite(section(name, "###" if name in ("Linux", "Windows") else "##"))
     if slug == "linux":
         body = "[Looking for a Conductor alternative on Linux?](/alternatives/conductor/)\n\n" + body
         body = body.replace("#### Mac keyboards", "## Mac keyboards")
         body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
-    if slug == "remote":
-        body += ("\n\n## Choose a theme on your phone\n\n"
-                 "Open **App Settings → Appearance**. Select **Desktop** to follow CresoEdit, "
-                 "**System** to follow your phone, or **Choose** to pick a theme just for this device."
-                 "\n\n![Theme selection in Remote Companion on a phone](/media/remote-mobile-themes.webp)")
-        body += "\n\n## Desktop settings"
-        body += "\n\n![Desktop Companion](/media/remote-desktop.webp)"
     if slug == "pilot":
         body = Path("copy/pilot.md").read_text() + "\n\n" + body
         body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
@@ -371,36 +482,40 @@ page("agents", "Coding agents", "Keep your accounts and switch providers without
      "[Coming from Conductor on Linux?](/alternatives/conductor/)\n\n" +
      rewrite(section("Agents").split("### Supported agents")[0]) + "\n## Supported agents\n" + supported +
      "\n\n![Agent chat on Linux](/media/linux/agent-chat.webp)")
-page("docs", "Documentation", "From your first project to a custom extension.", Path("copy/start.md").read_text())
-page("docs/git", "Git and branches", "Review changes, switch branches and publish your work.",
-     Path("copy/git.md").read_text())
-page("docs/downloads", "Install CresoEdit", "Choose the right package for your computer.",
-     Path("copy/packages.md").read_text())
-page("docs/agents", "Set up an agent", "Install a CLI and connect your account.", supported)
-for slug, title, source, intro in [
-    ("pilot", "Creso Pilot", "docs/creso-pilot.md", "Configure the queue, fallback providers and pull request review."),
-    ("remote", "Remote Companion", "docs/remote-companion.md", "Pair a phone or install the Companion as a web app."),
-    ("cli", "Terminal chat (cresocli)", "docs/user/cli.md", "Install cresocli and look up its commands, keys and settings."),
-    ("linux", "Linux port", "docs/linux-port.md", "Platform differences and Linux development notes."),
-    ("performance", "Measuring performance", "docs/performance.md", "Reproduce the benchmark and render counts."),
-    ("rust-extensions", "Build a Rust extension", "docs/extension-api.md",
-     "Add commands, status bar items, sidebar trees and editor tabs."),
-    ("extensions", "Package extensions", "extensions/README.md", "Install, package and sign extensions and language packs."),
-]:
-    page("docs/" + slug, title, intro, anchors(rewrite((app / source).read_text().split("\n", 1)[1], posixpath.dirname(source))))
+# The steps for a first project move below one heading of the start page.
+page("docs", "Documentation", "How to use CresoEdit, cresocli and the phone app, and how to extend them.",
+     "## First steps\n\n" + re.sub(r"^## ", "### ", Path("copy/start.md").read_text(), flags=re.M),
+     start=Path("copy/docs-start.md").read_text().strip())
 questions = json.loads(Path("copy/faq.json").read_text())
 # The home page shows only the questions with a place in "home".
 save("data/faq.json", [[item["q"], item["a"]] for item in sorted(
     (item for group in questions.values() for item in group if "home" in item), key=lambda item: item["home"])])
-page("docs/faq", "Questions and answers", "Short answers about accounts, agents, setup and the phone app.",
-     "\n\n".join(f"## {name}\n\n" + "\n\n".join(f"### {item['q']}\n\n{item['a']}" for item in group)
-                 for name, group in questions.items()))
-page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
-page("docs/shortcuts", "Keyboard shortcuts", "Default bindings for macOS, Linux and Windows and the Emacs preset.", section("Keyboard shortcuts"))
-page("docs/build-from-source", "Build from source", "Compile the editor on Linux, macOS or Windows.",
-     rewrite(section("Build from source")) +
-     f"\n\nTo send a change, read the [contributing guide]({repo}#contributing).")
-save("data/docs.json", docs)
+special = {
+    "faq": "\n\n".join(f"## {name}\n\n" + "\n\n".join(f"### {item['q']}\n\n{item['a']}" for item in group)
+                       for name, group in questions.items()),
+    "agents": supported + "\n\nAccounts, profiles and custom servers are described under "
+                          "[Agent chats](/docs/agent-chats/#providers-and-accounts).",
+    "build": rewrite(section("Build from source")) +
+             f"\n\nTo send a change, read the [contributing guide]({repo}#contributing).",
+}
+for number, entry in enumerate(doc_pages):
+    if "special" in entry:
+        body = special[entry["special"]]
+    elif "copy" in entry:
+        body = Path("copy", entry["copy"]).read_text()
+    else:
+        body = guide(entry)
+    if entry["slug"] == "downloads":
+        install = cut((app / "docs/user/getting-started.md").read_text(), "Install")[0]
+        body += "\n\n## Details for each package\n\n" + rewrite(install, "docs/user", "docs/user/getting-started.md")
+    near = {}
+    if number:
+        near["prev"] = [doc_pages[number - 1][key] for key in ("path", "title")]
+    if number + 1 < len(doc_pages):
+        near["next"] = [doc_pages[number + 1][key] for key in ("path", "title")]
+    page("docs/" + entry["slug"], entry["title"], entry["intro"], body, **near)
+save("data/docs.json", [dict(name=group["name"], pages=[
+    {key: entry[key] for key in ("path", "title", "intro")} for entry in group["pages"]]) for group in doc_groups])
 for slug, title in [("imprint", "Imprint · Impressum"), ("privacy", "Privacy · Datenschutz")]:
     page("legal/" + slug, title, "CresoEdit website · " + title, Path("copy/" + slug + ".md").read_text())
 

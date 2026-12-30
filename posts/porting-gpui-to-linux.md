@@ -1,6 +1,6 @@
 2026-12-10
 Who gets Super+I on Linux?
-Porting a GPUI editor to Linux meant sharing keyboard shortcuts with the desktop.
+Porting CresoEdit to Linux meant sharing keyboard shortcuts with the desktop.
 
 ![CresoEdit on Linux with its own title bar, a Rust file, the integrated terminal and the Files sidebar](/media/linux/editor.webp)
 

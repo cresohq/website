@@ -53,6 +53,6 @@ The two rows were measured differently, so compare the versions, not the systems
 
 ## Also in 5.0
 
-CresoEdit can now [open the projects of another computer](/docs/remote/) that runs CresoEdit, with its chats, Creso Pilot and routines. The [phone app](/phone/) is in the App Store for iPhone and iPad, and in testing on Google Play. The [changelog](/changelog/5-0-0/) has the rest.
+CresoEdit can now [open the projects of another computer](/docs/remote/#open-projects-of-another-computer) that runs CresoEdit, with its chats, Creso Pilot and routines. The [phone app](/phone/) is in the App Store for iPhone and iPad, and in testing on Google Play. The [changelog](/changelog/5-0-0/) has the rest.
 
 [Download CresoEdit 5.0](/download/), give an agent something long to do, and quit. If something is missing when you come back, [tell us](https://github.com/cresohq/cresoedit/discussions).

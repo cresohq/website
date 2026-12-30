@@ -1,7 +1,10 @@
 {
   "5.0.0": "Agents keep working when you close CresoEdit on macOS and Linux, cresocli shows the same chats in the terminal, and CresoEdit needs about half the memory. You can also open projects of another computer.",
-  "4.6.0": "Chat with your agents in the terminal with the new creso command, let CresoEdit read replies aloud, dictate faster on Linux and Windows with your graphics card, and work in a calmer AI workspace. Windows is no longer a preview.",
+  "4.6.0": "Chat with your agents in the terminal with the new creso command (now cresocli), let CresoEdit read replies aloud, dictate faster on Linux and Windows with your graphics card, and work in a calmer AI workspace. Windows is no longer a preview.",
+  "4.5.0": "CresoEdit keeps your computer awake while agents work, lets you mark chats to come back to, offers missing language packs when you open a file, and keeps the Remote Companion up to date on slow connections.",
+  "4.4.0": "Agent CLIs update themselves, new Claude models arrive without a CresoEdit release, and Claude Code chats on Ollama never use your Anthropic address or key.",
   "4.3.0": "Run Claude Code chats on your own LM Studio or llama.cpp server, play sound files in a tab, install CresoEdit on Arch-based Linux with pacman, and take photos for a chat from your phone.",
+  "4.2.0": "More room on Linux and Windows without the separate title bar, a cleaner message box in agent chats, dictation that keeps the text you type, and a shorter Windows setup.",
   "4.1.0": "Resolve merge conflicts in the editor, run chats on your own LM Studio or llama.cpp server, give every agent one global AGENTS.md, and work faster in large projects.",
   "4.0.0": "CresoEdit runs on Windows as a preview, dictation always stays on your computer, the Remote Companion shows your usage limits, and extensions can edit whole files and report problems on their own.",
   "3.8.0": "More accurate offline dictation with the new Large Turbo Whisper model and your own vocabulary, a full guide for writing color themes, and no more double-sent messages from the Remote Companion.",

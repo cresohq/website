@@ -4,6 +4,8 @@ CresoEdit 3.6.0 lets agent chats explain and configure CresoEdit, delegate subta
 
 Until now, an agent chat in CresoEdit could work on your code but knew nothing about the editor around it. Asking "how do I turn on sticky scroll?" got a guess. Asking for a review from a second agent meant opening a second chat and pasting the diff yourself. CresoEdit 3.6.0 changes both.
 
+*Update, December 30, 2026:* the delegation settings are now under **Settings → AI → Delegation**, and the switch in a chat’s header is an icon with two linked boxes. If you allow it, agents can also propose new MCP servers. The [agent guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/agents.md#subagents-and-delegation) describes the current version.
+
 ## Ask the editor's own docs
 
 CresoEdit now ships its user documentation inside the app: every setting with its `config.toml` key and default, the keyboard shortcuts, agents, [Creso Pilot](/pilot/), routines, extensions, Git, Local History, [Remote Companion](/remote/), SSH projects, speech input and updates. The built-in MCP server that [lets agents see each other](/blog/agents-see-each-other/) has two new read-only tools, `search_docs` and `get_doc`. An agent answers from these files instead of guessing.

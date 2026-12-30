@@ -1,64 +1,6 @@
 [
-  [
-    "agents",
-    "Parallel chats",
-    "One agent fixes the bug. Another writes the test.",
-    "Ask Claude Code to change the search logic and Codex to cover the empty query, or let Codex hand its diff to Claude for a read-only review in the same chat. Open Changed files in each chat to compare the edits, then run the test in the terminal. Claude Code, Codex, OpenCode, Copilot and Qwen Code also run on your own LM Studio or llama.cpp server.",
-    "agents"
-  ],
-  [
-    "linux",
-    "Linux",
-    "Choose your package and your shortcuts.",
-    "Run CresoEdit on Wayland or X11, on Intel, AMD or ARM64. Download an AppImage, a Debian or pacman package, or a tarball. Use Ctrl shortcuts or switch to the macOS layout on Super.",
-    "linux/editor"
-  ],
-  [
-    "pilot",
-    "Creso Pilot",
-    "Turn a GitHub issue into a pull request.",
-    "Label a trusted issue agent:ready and press Play. Pilot starts the agent in a separate Git worktree. Follow the chat live and review the pull request before merging.",
-    "creso-pilot"
-  ],
-  [
-    "pilot",
-    "Pull requests and Actions",
-    "See why the build failed.",
-    "Read the diff, ask an agent for a review and check the failed job’s logs. Rerun the job or merge the pull request from the same window.",
-    "pull-requests"
-  ],
-  [
-    "features",
-    "Source control",
-    "Keep the changes you want.",
-    "Switch branches with Ctrl+Shift+B on Linux and Windows or ⌘⇧B on macOS. Check inline blame, stage your edits and ask an agent to draft the commit message. Resolve merge conflicts one by one in the editor, or let an agent propose the solution.",
-    "git-branch-switcher"
-  ],
-  [
-    "features",
-    "Remote SSH",
-    "Work where the code lives.",
-    "Open a remote folder with your existing SSH config and keys. Terminals, search, Git and agents run on the host. Unsaved changes survive a dropped connection.",
-    "ssh"
-  ],
-  [
-    "cli",
-    "Terminal",
-    "The same chats, without the editor.",
-    "cresocli brings your agents to any terminal on macOS, Linux and Windows, also over SSH. Chats appear in the editor and on your phone while they happen. Switch the agent in the middle of a chat, or hand subtasks to another one."
-  ],
-  [
-    "extensions",
-    "Extensions",
-    "Open a spreadsheet beside your code.",
-    "Edit CSV files and Excel workbooks in a grid, or inspect a binary file byte by byte. Update every extension in one click and build your own commands, panels and agent tools in Rust.",
-    "tables"
-  ],
-  [
-    "remote",
-    "Remote Companion",
-    "Approve the next step from your phone.",
-    "Pair with a one-time QR code in the native app for iPhone, iPad and Android or in a browser. Read replies, approve tool requests, switch a chat to another provider, start a Live voice call or start a new chat while you’re away from your desk.",
-    "phone-approve"
-  ]
+  ["agents", "Agents", "One window for all your agents.", "Give Claude Code the fix and Codex the test. Each agent has its own chat, shows what it changed and asks before it runs a command. Undo a single reply, or switch to another agent and keep the conversation.", "agents"],
+  ["cli", "Terminal", "The same chats, without the editor.", "cresocli brings your agents to any terminal on macOS, Linux and Windows, also over SSH. On macOS and Linux, they keep working when you close the terminal or the editor."],
+  ["phone", "Phone app", "Approve the next step from your phone.", "Scan a QR code once. Then read replies, approve commands and plans, and start new chats on your iPhone, iPad or Android phone while your computer does the work.", "phone-approve"],
+  ["pilot", "Creso Pilot", "Turn a GitHub issue into a pull request.", "Label an issue you trust and press Play. Pilot starts an agent in its own Git worktree and opens a pull request. You review it and decide when to merge.", "creso-pilot"]
 ]

@@ -10,7 +10,7 @@ Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull reque
 brew install cresohq/tap/cresocli
 ```
 
-If you still have `creso` from 4.6.0, `brew update && brew upgrade` replaces it.
+If you installed `creso` 4.6.0 with Homebrew, `brew update && brew upgrade` replaces it.
 
 [See what cresocli does, or download it for macOS, Linux or Windows](/cli/).
 
@@ -22,9 +22,9 @@ If you still have `creso` from 4.6.0, `brew update && brew upgrade` replaces it.
 
 **Windows** checks daily. A setup installation downloads the new setup program, checks its signature and installs it when you choose **Restart and Install**. To update the portable ZIP, quit CresoEdit and replace the unpacked folder. To check manually, choose **Check for Updates…** in the window menu.
 
-On every platform, disable automatic checks in **Settings → Application**.
+On every platform, disable automatic checks under **Settings → Application → Updates**. Agent CLIs update on their own and have a switch in the same place. `cresocli` updates with `cresocli update`, or with Homebrew.
 
-On start, CresoEdit also checks for newer versions of your installed extensions and offers **Update all**. Turn this off under **Settings → Extensions**.
+On start, CresoEdit also checks for newer versions of your installed extensions and offers to update them. Turn this off under **Settings → Extensions**.
 
 ## Uninstall
 

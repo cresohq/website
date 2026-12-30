@@ -8,7 +8,7 @@ Use Quick Open (`Ctrl+T` on Linux and Windows or `⌘T` on macOS) to find a file
 
 1. In **Settings → Providers**, install a [supported agent](/agents/) and sign in.
 2. Select a function and press `Ctrl+Shift+L` on Linux and Windows or `⌘⇧L` on macOS to attach it to a chat.
-3. Ask the agent to explain one edge case and write a test for it without changing the function. Open **Changed files** and check the diff.
+3. Ask the agent to explain one edge case and write a test for it without changing the function. Click a file in the list of changed files above the message box to check its diff.
 
 ## Run the test
 

@@ -1,0 +1,53 @@
+[
+  {"name": "Get started", "pages": [
+    {"slug": "downloads", "title": "Install", "intro": "Pick the right package for your computer and install it.", "copy": "packages.md"},
+    {"slug": "getting-started", "title": "Getting started", "intro": "Open a project, find your way around the window, search and edit.", "source": "docs/user/getting-started.md",
+     "pictures": {"The window": "workspace"}},
+    {"slug": "updates", "title": "Updates", "intro": "How CresoEdit, the agent CLIs and extensions are updated.", "source": "docs/user/updates.md"},
+    {"slug": "faq", "title": "Questions and answers", "intro": "Short answers about accounts, agents, setup and the phone app.", "special": "faq"}
+  ]},
+  {"name": "Agents", "pages": [
+    {"slug": "agents", "title": "Set up an agent", "intro": "Install the command-line tool of a coding agent and connect your account.", "special": "agents"},
+    {"slug": "agent-chats", "title": "Agent chats", "intro": "Chat with agents, approve what they do, review their changes and let them delegate.", "source": "docs/user/agents.md",
+     "pictures": {"Dock and AI workspace": "agents"}},
+    {"slug": "pilot", "title": "Creso Pilot", "intro": "Turn labeled GitHub issues into pull requests.", "source": "docs/user/creso-pilot.md",
+     "pictures": {"Controls": "creso-pilot"}},
+    {"slug": "pilot-templates", "title": "Pilot templates and prompt", "intro": "Set environment variables per kind of project, change the workflow prompt and find the Pilot's files.",
+     "source": "docs/creso-pilot.md", "sections": {"Templates": "Templates", "Workflow prompt": "Workflow prompt", "Where things are stored": "Where things are stored"}},
+    {"slug": "routines", "title": "Routines and tasks", "intro": "Run prompts on a schedule, save shell commands and use environments and the terminal.", "source": "docs/user/routines-and-tasks.md"},
+    {"slug": "speech", "title": "Speech", "intro": "Dictate messages and have replies read aloud.", "source": "docs/user/speech-input.md"}
+  ]},
+  {"name": "Editor", "pages": [
+    {"slug": "git", "title": "Git and GitHub", "intro": "Commit, switch branches, resolve conflicts and review pull requests.", "source": "docs/user/git-and-github.md",
+     "pictures": {"Branches": "git-branch-switcher", "Pull requests": "pull-requests"}},
+    {"slug": "local-history", "title": "Local history", "intro": "Restore an earlier version of a file or undo what an agent changed.", "source": "docs/user/local-history.md"},
+    {"slug": "ssh", "title": "SSH projects", "intro": "Work in a folder on another machine.", "source": "docs/user/ssh-projects.md"},
+    {"slug": "themes", "title": "Color themes", "intro": "Create a theme for the editor, the interface and the terminal.", "source": "docs/user/themes.md"},
+    {"slug": "shortcuts", "title": "Keyboard shortcuts", "intro": "Every default key on macOS, Linux and Windows, and how to change it.", "source": "docs/user/keyboard-shortcuts.md"},
+    {"slug": "settings", "title": "Settings", "intro": "Every setting with its page, its key in config.toml and its default.", "source": "docs/user/settings.md"}
+  ]},
+  {"name": "Terminal and phone", "pages": [
+    {"slug": "cli", "title": "cresocli", "intro": "Chat with your agents in the terminal, with or without the editor.", "source": "docs/user/cli.md"},
+    {"slug": "remote", "title": "Remote Companion", "intro": "Follow and answer your chats from a phone, a browser or another computer.", "source": "docs/user/remote-companion.md",
+     "pictures": {"Turning it on": "remote-desktop"}},
+    {"slug": "remote-server", "title": "Reverse proxy and API", "intro": "Put the Remote Companion behind nginx or Tailscale, and see how its API works.",
+     "source": "docs/remote-companion.md", "sections": {
+       "Option 2: Behind a Local nginx Reverse Proxy (Custom Domain + HTTPS + PWA Install)": "nginx",
+       "Option 3: Tailscale Serve (Remote Access Anywhere with Automatic HTTPS)": "Tailscale",
+       "API: which channel carries what": "API",
+       "Security Model": "Security"}}
+  ]},
+  {"name": "Extend", "pages": [
+    {"slug": "extensions", "title": "Extensions", "intro": "Install extensions and language packs and change their settings.", "source": "docs/user/extensions.md",
+     "pictures": {"Finding and installing": "language-extensions"}},
+    {"slug": "rust-extensions", "title": "Build a Rust extension", "intro": "Add commands, sidebar views, editors and language tools with the SDK.", "source": "docs/extension-api.md"},
+    {"slug": "package-extensions", "title": "Package extensions", "intro": "Build the official extensions, write Wasm ones and publish to the catalog.", "source": "extensions/README.md"}
+  ]},
+  {"name": "Develop CresoEdit", "pages": [
+    {"slug": "build-from-source", "title": "Build from source", "intro": "Compile the editor on Linux, macOS or Windows.", "special": "build"},
+    {"slug": "translating", "title": "Translate the interface", "intro": "Correct a text or add a language.", "source": "docs/translating.md"},
+    {"slug": "linux", "title": "Linux port", "intro": "What differs in the code on Linux, and what is checked.", "source": "docs/linux-port.md"},
+    {"slug": "windows", "title": "Windows port", "intro": "What differs in the code on Windows, and what is checked.", "source": "docs/windows-port.md"},
+    {"slug": "performance", "title": "Measure performance", "intro": "Run the benchmarks and render counts, and read past results.", "source": "docs/performance.md"}
+  ]}
+]
