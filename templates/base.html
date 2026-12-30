@@ -81,5 +81,5 @@
 </div></footer>
 <script>{% include "site.js.html" %}</script>
 {% if key=="home" or key=="docs" or page %}<script defer src="/viewer.js?v={{ get_hash(path='static/viewer.js',sha_type=256) | truncate(length=12,end='') }}"></script>{% endif %}
-{% if page %}<script defer src="/tables.js?v={{ get_hash(path='static/tables.js',sha_type=256) | truncate(length=12,end='') }}"></script>{% endif %}
+{% if page or key=="changelog" %}<script defer src="/tables.js?v={{ get_hash(path='static/tables.js',sha_type=256) | truncate(length=12,end='') }}"></script>{% endif %}
 </body></html>

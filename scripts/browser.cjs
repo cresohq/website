@@ -18,6 +18,24 @@ async function test(browser, options, cases) {
   try { await cases(page) } finally { await page.close() }
 }
 
+// The rows of a table fill its frame, also where phones and tablets show it differently.
+async function tables(p) {
+  const size=p.viewportSize();
+  for (const route of ['/performance/', '/docs/performance/', '/docs/rust-extensions/', '/blog/blinking-cursor/', '/changelog/']) {
+    await visit(p, route);
+    // Older releases on the changelog are closed, and nothing in them has a size.
+    await p.evaluate(()=>{for(const release of document.querySelectorAll('.release'))release.open=true});
+    for (const width of [320, 411, 600, 900]) {
+      await p.setViewportSize({width, height:900});
+      const gaps=await p.locator('.prose table').evaluateAll(all=>all.map(table=>
+        table.getBoundingClientRect().right-table.querySelector('tbody tr').getBoundingClientRect().right));
+      assert(gaps.length>0 && gaps.every(gap=>gap<3), `${route} at ${width}px: ${gaps}`);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth), 0, `${route} at ${width}px`);
+    }
+  }
+  await p.setViewportSize(size);
+}
+
 async function workflows(p) {
   for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/', '/cli/']) {
     await visit(p, route);
@@ -27,6 +45,7 @@ async function workflows(p) {
 }
 
 async function mobile(p) {
+  await tables(p);
   await workflows(p);
   await visit(p,'/');
   assert.equal(await p.locator('.intro .direct').getAttribute('href'), '/download/');
