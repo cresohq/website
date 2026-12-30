@@ -499,3 +499,4 @@ body:has(.viewer[open]){overflow:hidden}
  .documentation td:first-child code{white-space:nowrap}
  #what-is-different-on-windows + table th:last-child{width:36%}
 }
+.stats p a{text-decoration:underline;text-underline-offset:3px}
