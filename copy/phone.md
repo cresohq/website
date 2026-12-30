@@ -2,6 +2,8 @@
 
 ## What you can do
 
+> **Version 1.2.1 is in review at Apple and Google.** Until it is out, the App Store has 1.0.1. Live, dictation, notifications, the iPad layout, chat search, renaming chats, and sharing from other apps arrive with the update.
+
 - **Follow and answer chats live:** stream replies, inspect thinking and tool calls, attach or paste photos, share text and images from other apps, use `/` commands and skills, pick `@` project files, search active and archived chats, rename or archive chats, and copy or share replies.
 - **Approve requests, plans, and setup changes:** approve or reject tool permissions, reject a plan with a reason, and confirm setup changes an agent proposes.
 - **Connect several computers:** pair multiple Macs, Linux PCs, or Windows PCs and switch between them at the top. On iPad and Android tablets, the chat list sits next to the open chat with hardware keyboard shortcuts.

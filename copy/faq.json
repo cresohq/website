@@ -25,11 +25,11 @@
   ],
   [
     "Can CresoEdit read replies aloud?",
-    "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Finished replies then get a speaker button. The voice speaks English and German and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
+    "Yes. Download the voice under **Settings → Speech → Voice** (about 1.3 GB) and turn on **Read replies aloud**. Finished replies then get a speaker button. The voice speaks ten languages, including English, German, Spanish, French, Chinese and Japanese, and runs on your computer. [Read how it works](/blog/talk-to-your-agents/)."
   ],
   [
     "Can I use my agents in a terminal, without the editor?",
-    "Yes, with `creso` (Beta) on macOS and Linux. Install it with `brew install cresohq/tap/creso` or [download it](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md#download). It uses your existing agents and accounts and works over SSH. Chats are not saved yet."
+    "Yes, with `cresocli` on macOS, Linux and Windows. Install it in CresoEdit under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli` on macOS and Linux, or [download it](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md#download). It uses your existing agents and accounts, works over SSH and shows the same chats as the editor. [Read how it works](/blog/close-the-editor/)."
   ],
   [
     "Which languages does the interface have?",
@@ -69,7 +69,7 @@
   ],
   [
     "Can I extend CresoEdit?",
-    "Install language packs, themes and tools like Creso Tables, Hex Editor or PDF Viewer under **Extensions**. You can also [build your own extension in Rust](/docs/rust-extensions/)."
+    "Install language packs, themes and tools like Creso Tables, Hex Editor or PDF Viewer under **Extensions**. You can also [build your own extension in Rust](/docs/rust-extensions/). The SDK is on [crates.io](https://crates.io/crates/creso-extension-api) (`cargo add creso-extension-api`), with its API on [docs.rs](https://docs.rs/creso-extension-api). It is licensed under MIT or Apache-2.0, so your extension can use any license."
   ],
   [
     "Is CresoEdit a VS Code fork?",

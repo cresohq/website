@@ -1,4 +1,5 @@
 {
+  "5.0.0": "Agents keep working when you close CresoEdit on macOS and Linux, cresocli shows the same chats in the terminal, and CresoEdit needs about half the memory. You can also open projects of another computer.",
   "4.6.0": "Chat with your agents in the terminal with the new creso command, let CresoEdit read replies aloud, dictate faster on Linux and Windows with your graphics card, and work in a calmer AI workspace. Windows is no longer a preview.",
   "4.3.0": "Run Claude Code chats on your own LM Studio or llama.cpp server, play sound files in a tab, install CresoEdit on Arch-based Linux with pacman, and take photos for a chat from your phone.",
   "4.1.0": "Resolve merge conflicts in the editor, run chats on your own LM Studio or llama.cpp server, give every agent one global AGENTS.md, and work faster in large projects.",

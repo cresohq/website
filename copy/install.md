@@ -2,15 +2,17 @@
 
 Install Git for the Git panel and the GitHub CLI (`gh`) for Pilot and pull requests. Pi needs Node.js 22.19 or later. Claude Code needs Node.js and npm only if you install its adapter manually with npm. [Check the setup for your agent](/agents/).
 
-## The creso command
+## The cresocli command
 
-`creso` (Beta) chats with your agents in a terminal, without the editor. Install it on macOS or Linux:
+`cresocli` chats with your agents in a terminal, with or without the editor, and shows the same chats. In CresoEdit, install it under **Settings → Application → Terminal Command**. With Homebrew on macOS or Linux:
 
 ```sh
-brew install cresohq/tap/creso
+brew install cresohq/tap/cresocli
 ```
 
-[Download it without Homebrew or read the guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md).
+If you still have `creso` from 4.6.0, `brew update && brew upgrade` replaces it.
+
+[Download it for macOS, Linux or Windows, or read the guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md).
 
 ## Updates
 
