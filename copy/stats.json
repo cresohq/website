@@ -1,1 +1,1 @@
-[["≤ 800 ms","To first window"],["≤ 220 MiB","Idle memory"],["≤ 2%","Idle CPU"],["0","Telemetry"]]
+[["70 ms","Start to window, Linux"],["81 MiB","Memory, Linux"],["146 MB","Memory with a chat, Mac"],["0","Telemetry"]]

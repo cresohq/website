@@ -17,7 +17,7 @@
   [
     "performance",
     "Native on Linux, macOS and Windows",
-    "Rust and GPUI draw the editor on your GPU. Search, indexing and Git run in the background."
+    "Written in Rust, with our own UI kit that draws on your GPU. Search, indexing and Git run in the background."
   ],
   [
     "privacy-first",

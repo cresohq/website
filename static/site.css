@@ -443,3 +443,12 @@ body:has(.viewer[open]){overflow:hidden}
 }
 .page-cli img{width:100%}
 .platforms+p{margin-top:20px}
+.products{position:relative}
+.products summary{display:flex;align-items:center;gap:7px;list-style:none;min-height:44px}
+.products summary::-webkit-details-marker{display:none}
+.products summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.products[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.products>div{position:absolute;top:calc(100% + 10px);left:-24px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px #0004}
+.products>div a{padding:12px 14px;border-radius:9px;color:var(--muted);font-size:.86rem;line-height:1.45;font-weight:400}
+.products>div a:hover{background:var(--bg)}
+.products strong{display:block;color:var(--fg);font-size:.95rem;font-weight:650}

@@ -78,9 +78,9 @@
 {% endif %}
 {% include "theme-slider.html" %}
 <noscript><a href="/themes/">Browse all themes</a></noscript>
-<section class="stats"><h2>Release budgets</h2>
+<section class="stats"><h2>CresoEdit 5.0 in numbers</h2>
 <div>{% for s in load_data(path="copy/stats.json") %}<p><strong>{{ s.0 }}</strong>{{ s.1 }}</p>{% endfor %}</div>
-<a href="/performance/">How we measure</a></section>
+<p>With CresoEdit’s own source code open. <a href="/performance/">What we measured →</a></p></section>
 {% set history=get_section(path="changelog/_index.md") %}
 {% set highlights=load_data(path="copy/release-highlights.json") %}
 <section class="updates">

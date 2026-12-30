@@ -17,7 +17,7 @@
     },
     {
       "q": "Is CresoEdit a VS Code fork?",
-      "a": "No. CresoEdit is written from scratch in Rust using GPUI.",
+      "a": "No. CresoEdit is an editor of its own, written in Rust with its own UI kit. There is no Electron and no web view.",
       "home": 4
     },
     {

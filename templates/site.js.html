@@ -2,7 +2,7 @@ const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const os=root.dataset.os, appearance=one('.appearance');
 const osCard=/linux|windows/.test(os) && one('.platforms #'+os);
 if(osCard)one('.platforms').prepend(osCard);
-for(const menu of [one('.menu'),appearance]){
+for(const menu of [one('.menu'),one('.products'),appearance]){
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && menu.open){
       menu.open=false;

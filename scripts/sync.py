@@ -311,11 +311,12 @@ for slug, title, intro, name in [
     ("windows", "CresoEdit on Windows", "The native editor for Windows x64, with a setup program that needs no admin rights.", "Windows"),
     ("features", "Inside the editor", "Jump to a definition, run tests and stage your changes in one workspace.", "Editor"),
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
-    ("performance", "How fast is CresoEdit?", "Startup, memory and CPU budgets, with a way to reproduce each measurement.", "Performance"),
+    ("performance", "How fast is CresoEdit?", "What CresoEdit 5.0 needs, what changed since 4.6, and how to measure it yourself.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
     ("remote", "Remote Companion", "Follow your agents, approve plans, attach images and check Git from your phone.", "Remote Companion"),
 ]:
-    body = rewrite(section(name, "###" if name in ("Linux", "Windows") else "##"))
+    body = (Path("copy/performance.md").read_text() if slug == "performance" else
+            rewrite(section(name, "###" if name in ("Linux", "Windows") else "##")))
     if slug == "features":
         body = "![The editor, agents and project tree](/media/workspace.webp)\n\n" + body
         body += "\n\n![Git on Linux](/media/linux/git.webp)\n\n## Keyboard shortcuts\n\n" + section("Keyboard shortcuts")
@@ -335,8 +336,6 @@ for slug, title, intro, name in [
         body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
     if slug == "extensions":
         body += f"\n\n[Browse the catalog]({repo}-addons)"
-    if slug == "performance":
-        body += "\n\n" + Path("copy/benchmark.md").read_text()
     page(slug, title, intro, body)
 
 custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))

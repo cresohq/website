@@ -5,7 +5,8 @@
 {% set icons=load_data(path="data/icons.json") %}
 {% set faq=load_data(path="data/faq.json") %}
 {% set repo=config.extra.repo %}
-{% set nav=["Pilot","Agents","Features","Themes","Performance","Docs","Changelog","Blog"] %}
+{% set nav=["Docs","Changelog","Blog"] %}
+{% set products=load_data(path="copy/products.json") %}
 {% set title="CresoEdit – Code editor for Linux, macOS and Windows with AI agents" %}
 {% set desc="Run Claude Code and Codex side by side in a free, open-source native editor for Linux, macOS and Windows. Turn GitHub issues into pull requests with Creso Pilot." %}
 {% set key="home" %}
@@ -49,16 +50,16 @@
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
 {{ ui::brand() }}
-<nav aria-label="Main">{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}</nav>
+<nav aria-label="Main"><details class="products"><summary>Product</summary><div>{% for item in products %}<a href="/{{ item.0 }}/"><strong>{{ item.1 }}</strong>{{ item.2 }}</a>{% endfor %}</div></details>{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}</nav>
 <a class="github" href="{{ repo }}">{{ ui::icon(name="github") }} GitHub <span>★ {{ r.stars }}</span></a>
 <a class="button" href="/download/">Download</a>
 <details class="menu"><summary aria-label="Navigation">{{ ui::icon(name="menu") }}</summary>
-<nav aria-label="Mobile">{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}<a href="{{ repo }}">GitHub ★ {{ r.stars }}</a></nav></details>
+<nav aria-label="Mobile">{% for item in products %}<a href="/{{ item.0 }}/">{{ item.1 }}</a>{% endfor %}{% for name in nav %}<a href="/{{ name | lower }}/">{{ name }}</a>{% endfor %}<a href="{{ repo }}">GitHub ★ {{ r.stars }}</a></nav></details>
 </div></header>
 <main id="main">{% block body %}{% endblock %}</main>
 <footer><div class="wrap">
 <div class="foot">
-<div>{{ ui::brand() }}<p>GPL-3.0 licensed<br>Made with Rust &amp; GPUI</p>
+<div>{{ ui::brand() }}<p>GPL-3.0 licensed<br>Native, written in Rust</p>
 <details hidden class="appearance">
 <summary></summary>
 <div role="group" aria-label="Appearance">
@@ -70,8 +71,9 @@
 {% endif %}{% endfor %}
 </div>
 </details></div>
-<div><strong>Product</strong><a href="/download/">Download</a><a href="/phone/">Phone app</a><a href="/cli/">cresocli</a><a href="/linux/">Linux</a><a href="/windows/">Windows</a><a href="/remote/">Remote</a><a href="/extensions/">Extensions</a></div>
-<div><strong>Resources</strong><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/privacy-first/">Editor privacy</a></div>
+<div><strong>Product</strong>{% for item in products %}<a href="/{{ item.0 }}/">{{ item.1 }}</a>{% endfor %}<a href="/remote/">Remote Companion</a></div>
+<div><strong>Get it</strong><a href="/download/">Download</a><a href="/linux/">Linux</a><a href="/windows/">Windows</a><a href="/themes/">Themes</a><a href="/performance/">Performance</a></div>
+<div><strong>Resources</strong><a href="/docs/">Docs</a><a href="/docs/faq/">Questions</a><a href="/changelog/">Changelog</a><a href="/blog/">Blog</a><a href="/privacy-first/">Editor privacy</a></div>
 <div><strong>Community</strong><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/discussions">Discussions</a><a href="{{ repo }}/issues/new">Report a bug</a></div>
 <div><strong>Website</strong><a href="/legal/privacy/">Privacy</a><a href="/legal/imprint/">Imprint</a></div>
 </div>
