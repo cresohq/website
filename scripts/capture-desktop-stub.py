@@ -35,6 +35,14 @@ if (needle === "") {
 ```
 
 I only changed `src/search.ts`. The ranking is the same as before."""
+SHORT_REPLY = """An empty query returned before the old results were removed. Now it clears them first:
+
+```ts
+if (needle === "") {
+  results.clear();
+  return [];
+}
+```"""
 NEW_TEST = '''
 test("clearing the query removes the old results", () => {
   const results = new ResultList();
@@ -71,7 +79,8 @@ def script(prompt, cwd):
     if "clear" in prompt.lower() and "test" not in prompt.lower():
         return [("title", "Clear stale results"), ("tool", "read", "src/search.ts", "src/search.ts", ""),
                 ("edit", "src/search.ts", OLD_SEARCH, NEW_SEARCH),
-                ("tool", "execute", "npm test", None, "# pass 4\n# fail 0"), ("say", SEARCH_REPLY)]
+                ("tool", "execute", "npm test", None, "# pass 4\n# fail 0"),
+                ("say", SEARCH_REPLY if "Edit only" in prompt else SHORT_REPLY)]
     if "test" in prompt.lower():
         return [("title", "Test the empty query"), ("edit", "test/search.test.ts", "", NEW_TEST),
                 ("say", TEST_REPLY), ("ask", "npm test")]

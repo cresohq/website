@@ -1,29 +1,12 @@
 # Recording captures on Linux
 
-How to record the desktop captures (`static/captures/<theme>/*.webp`) on Linux with Hyprland (0.57, Lua config) without touching the real screen or CresoEdit profile. First used on 2026-12-14 for `ssh.webp` in all 19 themes.
+`scripts/capture-desktop.py` takes the desktop pictures (`static/captures/<theme>/*.webp`) of all scenes in all themes. Its first lines explain the options.
 
-## Screen
-
-```sh
-hyprctl output create headless SSHCAP
-hyprctl eval 'hl.monitor({ output = "SSHCAP", mode = "2880x1620@60", position = "0x3000", scale = 2 })'
-```
-
-Set the mode again before every shot: a config reload silently drops it back to 1920x1080. Take the picture with `grim` and scale it down to 1440x810. Remove the output afterwards with `hyprctl output remove SSHCAP`.
-
-## CresoEdit
-
-- Start the AppImage with its own `XDG_*` folders and its own `XDG_RUNTIME_DIR`. Otherwise it hands over to the running instance.
-- Open it silently on the workspace of the headless output, then make it fullscreen by window address.
-- Copy `last-launched-release` into the profile to skip "What's Changed".
-- Send keys without taking the focus: `hl.dsp.send_shortcut({ mods = "", key = "Return", window = "address:0x..." })`.
-
-## SSH scenes
-
-- The host is a Podman container with `sshd`. `CRESO_SSH_CONFIG` points CresoEdit at a private SSH config.
-- Use `ProxyCommand socat - TCP:127.0.0.1:2222` without a `HostName`, so the status bar shows `SSH: <user>@devbox`.
-- Install `~/.cache/cresoedit/remote-helper.sh` in the container first (from `creso-ssh/src/helper.rs` in the app repository), so no helper prompt appears.
-- A `ssh://` project in `session.toml` opens a filled-in Connect dialog; Enter confirms it.
+- Every scene runs in its own headless Sway and a sandbox with the home folder `/home/demo`. Nothing appears on the desktop, and the installed CresoEdit, its chats and its settings stay untouched.
+- Agents and `gh` are scripted by `scripts/capture-desktop-stub.py`: no accounts, no cost. App and CLI updates are off. Only the extensions scene uses the network, for the public catalog.
+- Use `--scene` and `--theme` to try one picture first, and look at it in full size in a dark and a light theme.
+- Afterwards run `bash scripts/import-captures.sh <out folder>`, then rebuild and run `python3 scripts/check.py`.
+- The app repository uses the same pictures in the Paper theme in `docs/media/`, and `workspace` of every theme as `theme-*.webp`.
 
 ## Building the site
 

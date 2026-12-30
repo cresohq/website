@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Takes the desktop pictures of the website in every theme (Linux).
 
-    python3 -I capture-desktop.py --app SQUASHFS_ROOT --tools FOLDER --packs FOLDER --out FOLDER
-                                  [--scene NAME] [--theme NAME]
+    python3 -I capture-desktop.py --app SQUASHFS_ROOT --tools FOLDER --packs FOLDER --project FOLDER
+                                  --out FOLDER [--scene NAME] [--theme NAME]
 
 --app    the AppImage of the release, unpacked with --appimage-extract
 --tools  `scripts/` of the app repository at the same version: its private headless Sway is used here
 --packs  languages/*.zip and creso.tables.zip
+--project the sample shop (package.json, src/, test/, data/)
 --out    gets <theme>/<scene>.png and <theme>/done; import-captures.sh takes it from there
 
 Every scene opens in its own headless Sway and a sandbox with the home folder /home/demo, so nothing
@@ -27,7 +28,7 @@ THEMES = ("abyssal arctic carbon-hc daylight dusk-rose e-ink forest graphite lin
 PROVIDERS = "antigravity codex cursor claude opencode pi copilot qwen grok".split()
 TOOLS = ("git sh bash env cat uname true ls sed grep head tail find sort mkdir rm mv cp ln chmod stat readlink dirname "
          "basename mktemp tr cut wc id date test printf python3 ssh ssh-keygen sshd node sleep touch base64 od awk "
-         "cksum sha256sum dd tee xargs hostname realpath").split()
+         "cksum sha256sum tty dircolors tput dd tee xargs hostname realpath").split()
 CONFIG = """schema_version = 1
 onboarding_completed = true
 auto_check_updates = false
@@ -37,6 +38,7 @@ suggest_language_packs = false
 agent_chat_tips = false
 agent_message_times = false
 keep_awake = "off"
+editor_font_family = "JetBrainsMono Nerd Font"
 theme_id = "creso-{theme}"
 ui_scale = {scale}
 sidebar_width = 230.0
@@ -89,27 +91,37 @@ def write_storefront(stage, home):
     shutil.copytree(stage.project, folder)
     repository(folder, "storefront")
     commit(folder, "Load the products from a CSV file", 12, "package.json", "README.md", "data", "src/products.ts")
-    git(folder, "branch", "docs/setup")
     commit(folder, "Add product search", 6)
     for days, branch, text in ((4, "fix/empty-query", "Clear the results of an empty query"),
                                (3, "feature/price-filter", "Filter products by price"),
                                (1, "feature/stock-badge", "Show when a product is sold out")):
         git(folder, "checkout", "-q", "-b", branch, "main")
         commit(folder, text, days)
-        track(folder, branch)
     git(folder, "checkout", "-q", "main")
     track(folder)
-    subprocess.run(["git", "clone", "-q", "--bare", str(folder), str(home / ".origin/storefront.git")], check=True)
+    git(folder, "checkout", "-q", "--detach")
+    commit(folder, "Describe the CSV columns", 2)
+    csv = subprocess.run(["git", "-C", str(folder), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    git(folder, "checkout", "-q", "main")
+    # What a fetch from "GitHub" finds: main and one branch that is only there.
+    subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", str(folder), str(home / ".origin/storefront.git")], check=True)
+    git(folder, "push", "-q", str(home / ".origin/storefront.git"), f"{csv}:refs/heads/docs/csv-columns")
+    git(folder, "update-ref", "refs/remotes/origin/docs/csv-columns", csv)
 
 
 def write_harbor(stage, home):
     views, folder = stage.views, home / "harbor"
-    files = {name: text for name, text in views.FILES.items() if "notes" not in name}
+    files = {name: text for name, text in views.FILES.items() if "notes" not in name and ".cresoedit" not in name}
     for name, text in files.items():
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         (folder / name).write_text(text)
     repository(folder, "harbor")
-    commit(folder, "Plan the first berths", 9)
+    git(folder, "reset", "-q")
+    for days, text, names in ((9, "Plan the first berths", ("Cargo.toml", "README.md", ".gitignore", "logo.svg")),
+                              (7, "List the berths of the harbor", ("berths.csv",)),
+                              (5, "Add the time between two tides", ("src/tides.rs",)),
+                              (2, "Dock ships at the first free berth", ("src/main.rs",))):
+        commit(folder, text, days, *names)
     track(folder)
 
 
@@ -195,6 +207,7 @@ def rollup(readings: list[Reading]) -> list[Rollup]:
         for (sensor, hour), values in sorted(groups.items())
     ]
 ''',
+    "tests/__init__.py": "",
     "tests/test_rollup.py": '''import unittest
 from datetime import datetime, timezone
 
@@ -225,7 +238,7 @@ def write_ingest(stage, home):
         (folder / name).write_text(text)
     repository(folder, "ingest")
     commit(folder, "Hourly rollups", 2)
-    git(folder, "remote", "remove", "origin")
+    track(folder)
     path = folder / "ingest/rollup.py"
     path.write_text(path.read_text().replace("to its hour.", "to the start of its hour in UTC."))
     # `ssh devbox` talks to an sshd that ssh itself starts: no network, no open port.
@@ -284,8 +297,8 @@ def write_pilot(stage, home):
     (folder / "results.json").write_text(json.dumps([
         {"issue": number, "title": title, "kind": "pr_open", "url": f"https://github.com/example/storefront/pull/{pr}",
          "detail": f"PR #{pr}", "provider": provider, "finished_at": now - ago}
-        for number, title, pr, provider, ago in ((17, "Show when a product is sold out", 27, "claude", 1500),
-                                                 (15, "Keep the order of equal matches", 20, "codex", 4200))]))
+        for number, title, pr, provider, ago in ((15, "Keep the order of equal matches", 20, "codex", 4200),
+                                                 (17, "Show when a product is sold out", 27, "claude", 1500))]))
     (folder / "manual-tests.md").write_text("## [ ] #17 Show when a product is sold out\n\n"
                                             "- Open a sold-out product on a phone and check that the badge fits.\n")
 
@@ -294,12 +307,11 @@ def write_pilot(stage, home):
 
 BASHRC = r"""PS1='\[\e[1;36m\]\W\[\e[0m\] \[\e[35m\]$(git branch --show-current 2>/dev/null)\[\e[0m\] ❯ '
 unset PROMPT_COMMAND
+export PYTHONDONTWRITEBYTECODE=1
 """
 
 
-def make_stage(args, desk, proc, views):
-    desk.WIDTH, desk.HEIGHT = WIDTH, HEIGHT
-    desk.SWAY_CONFIG = desk.SWAY_CONFIG.replace("1920x1080", f"{WIDTH}x{HEIGHT}")
+def make_stage(args):
     tool = load(args.tools, "reference-screenshots")
     tool.desk.WIDTH, tool.desk.HEIGHT = WIDTH, HEIGHT
     tool.desk.SWAY_CONFIG = tool.desk.SWAY_CONFIG.replace("1920x1080", f"{WIDTH}x{HEIGHT}")
@@ -330,8 +342,9 @@ def make_stage(args, desk, proc, views):
                 "profiles": [{"id": f"{name}-default", "provider": name, "label": "Default", "account_hint": None,
                               "config_dir": None, "is_default": True} for name in PROVIDERS],
                 "active_profiles": {name: f"{name}-default" for name in PROVIDERS}}))
-            (home / ".bashrc").write_text(BASHRC)
-            (home / ".gitconfig").write_text(f'[user]\n\tname = Demo\n\temail = demo@example.com\n[safe]\n\tdirectory = *\n'
+            for name in (".bashrc", ".bash_profile"):
+                (home / name).write_text(BASHRC)
+            (home / ".gitconfig").write_text(f'[user]\n\tname = Demo\n\temail = demo@example.com\n[core]\n\tpager = cat\n[safe]\n\tdirectory = *\n'
                                              f'[url "{HOME}/.origin/"]\n\tinsteadOf = https://github.com/example/\n')
             scene.prepare(self, home)
             ids = f"{os.getuid()}:{os.getgid()}"
@@ -342,7 +355,7 @@ def make_stage(args, desk, proc, views):
                 pass
             started = time.monotonic()
             process, marker = self.spawn(self.sandbox(scene, base, home), self.env, "app/app.log", base)
-            return desk_app(tool.desk, process, marker, base, started)
+            return tool.desk.App(process, marker, base, started)
 
         def sandbox(self, scene, base, home):
             command = ["bwrap", "--dev-bind", "/", "/", "--tmpfs", "/tmp", "--tmpfs", "/home", "--tmpfs", "/run/user", "--tmpfs", "/usr/bin"]
@@ -353,7 +366,7 @@ def make_stage(args, desk, proc, views):
             command += ["--bind", str(home), str(HOME), "--ro-bind", str(args.app), "/tmp/app",
                         "--ro-bind", str(self.root / "rt" / self.env["WAYLAND_DISPLAY"]), "/tmp/wayland",
                         "--ro-bind", str(base / "passwd"), "/etc/passwd", "--ro-bind", str(base / "group"), "/etc/group",
-                        "--unshare-uts", "--hostname", "devbox", "--unshare-pid", "--proc", "/proc", "--die-with-parent",
+                        "--tmpfs", "/etc/ssh", "--unshare-uts", "--hostname", "devbox", "--unshare-pid", "--proc", "/proc", "--die-with-parent",
                         "--chdir", str(HOME), "--clearenv"]
             if not scene.network:
                 command.append("--unshare-net")
@@ -377,16 +390,12 @@ def make_stage(args, desk, proc, views):
     return Stage(), tool
 
 
-def desk_app(desk, process, marker, base, started):
-    return desk.App(process, marker, base, started)
-
-
 # --- scenes ----------------------------------------------------------------------------------
 
 class Scene:
-    def __init__(self, name, steps, open=(STORE, STORE / "src/search.ts"), prepare=write_storefront, config="", scale=1.15, network=False, patience=15):
+    def __init__(self, name, steps, open=(STORE, STORE / "src/search.ts"), prepare=write_storefront, config="", scale=1.15, network=False):
         self.name, self.steps, self.open, self.prepare = name, steps, open, prepare
-        self.config, self.scale, self.network, self.patience = config, scale, network, patience
+        self.config, self.scale, self.network = config, scale, network
 
 
 def scenes(v):
@@ -394,21 +403,30 @@ def scenes(v):
     SIDE, DOCK = "sidebar_visible = true\n", "agent_dock_visible = true\n"
     def run(name):
         return [K("ctrl+p"), P(400), W(f">{name}"), P(300), K("Return"), P(400)]
-    fix = "Clear the results when the search field is empty. Edit only the search."
+    def chat(x, y, text, wait=3500, composer=(860, 700)):
+        """Starts a chat with the + button at x, y and sends it a message."""
+        return [C(x, y), P(1500), C(*composer), P(300), W(text), K("Return"), P(wait)]
+    rank = "How are the search results ranked?"
+    test = "Add a test that clears the query and expects an empty list. Only edit the test file."
+    fix = "Clear the results when the search field is empty. Edit only the search implementation."
+    chats = [*chat(361, 19, rank), *chat(212, 19, test), *chat(312, 19, fix, 4500)]
+    dock = (195, 700)
     return {scene.name: scene for scene in (
-        Scene("workspace", [], config=SIDE + DOCK),
-        Scene("agents", [K("ctrl+i"), P(800)]),
-        Scene("creso-pilot", [K("ctrl+alt+p"), P(1500)], prepare=write_pilot),
-        Scene("pull-requests", [K("ctrl+i"), P(800)]),
+        Scene("workspace", chat(183, 57, "Clear the results when the search field is empty.", 4500, dock), config=SIDE + DOCK + "font_size = 13.0\n"),
+        Scene("agents", [K("ctrl+i"), P(800), *chats, C(860, 617), P(500), C(860, 232), P(500)]),
+        Scene("creso-pilot", [K("ctrl+alt+p"), P(2000), C(1014, 68), P(12000)], prepare=write_pilot),
+        Scene("pull-requests", [K("ctrl+i"), P(800), *chats, C(83, 112), P(2000)]),
         Scene("git-branch-switcher", [K("ctrl+shift+b")], config=SIDE),
-        Scene("language-extensions", [], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=SIDE, network=True),
-        Scene("tables", [], open=(STORE, STORE / "src/search.ts", STORE / "data/products.csv")),
-        Scene("remote-desktop", [K("ctrl+comma")]),
-        Scene("ssh", run("Remote: Connect"), open=(), prepare=write_ingest, config=SIDE),
-        Scene("linux/editor", [K("ctrl+j")], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=SIDE),
-        Scene("linux/agent-chat", [], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=DOCK + SIDE),
-        Scene("linux/git", [K("ctrl+shift+g")], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor_changes),
-        Scene("linux/themes", [K("ctrl+comma")]),
+        Scene("language-extensions", [C(1411, 22), P(2500), C(1300, 100), P(300), W("Rust"), P(800)], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=SIDE, network=True),
+        Scene("tables", [K("ctrl+backslash"), P(800), C(820, 176), P(300)], open=(STORE, STORE / "data/products.csv", STORE / "src/search.ts")),
+        Scene("remote-desktop", [K("ctrl+comma"), P(500), v.Mouse(290, 600), v.Wheel(10), P(400), C(290, 640), P(600), C(1222, 188), P(3000)]),
+        Scene("ssh", [*run("Remote: Connect"), W("devbox:/home/demo/ingest"), K("Return"), P(4000),
+                      K("ctrl+p"), P(1000), W("rollup.py"), P(800), K("Return"), P(1500), K("ctrl+j"), P(2500),
+                      W("git status --short"), K("Return"), P(800), W("python3 -m unittest"), K("Return"), P(1500)], open=(), prepare=write_ingest, config=SIDE),
+        Scene("linux/editor", [K("ctrl+j"), P(1500), W("git log --oneline"), K("Return"), P(500), W("git diff --stat HEAD~2"), K("Return"), P(500)], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=SIDE),
+        Scene("linux/agent-chat", chat(87, 57, "Why does a long ship never get a berth?", 4000, dock), open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor, config=DOCK + SIDE),
+        Scene("linux/git", [K("ctrl+shift+g"), P(800), C(1255, 282), P(800)], open=(HARBOR, HARBOR / "src/main.rs"), prepare=write_harbor_changes, config="sidebar_width = 276.0\n"),
+        Scene("linux/themes", [K("ctrl+comma"), P(500), C(290, 190), P(600)]),
     )}
 
 
@@ -418,26 +436,20 @@ def main():
         parser.add_argument(f"--{name}", type=lambda text: Path(text).expanduser().resolve(), required=True)
     parser.add_argument("--scene", action="append")
     parser.add_argument("--theme", action="append", choices=THEMES)
-    parser.add_argument("--try", dest="trial", help="Python list of further steps, to find out the next click")
     args = parser.parse_args()
-    proc, desk = load(args.tools, "bench-editors-linux"), load(args.tools, "bench-app-session")
-    stage, tool = make_stage(args, desk, proc, None)
+    stage, tool = make_stage(args)
     known = scenes(tool.views)
     themes = args.theme or THEMES
     failed = []
     for name in args.scene or known:
         scene = known[name]
-        steps = list(scene.steps)
-        if args.trial:
-            v = tool.views
-            steps += eval(args.trial, {"P": v.pause, "K": v.press, "W": v.write, "C": v.click, "Wheel": v.Wheel, "Move": v.Mouse})
         with stage:
             app = None
             try:
                 app = stage.open_scene(scene, themes[0])
                 stage.wait_for_window(app)
                 stage.calm_picture(app, 1.0)
-                stage.act(steps)
+                stage.act([*scene.steps, tool.views.Mouse(WIDTH - 1, HEIGHT - 1)])
                 before = None
                 for theme in themes:
                     stage.set_theme(theme)
@@ -458,8 +470,6 @@ def main():
                 print(app.log_tail() if app else "", flush=True)
             finally:
                 if app:
-                    if os.environ.get("KEEP_LOG"):
-                        shutil.copy(stage.root / "app/app.log", os.environ["KEEP_LOG"])
                     stage.stop_app(app)
     return int(bool(failed))
 

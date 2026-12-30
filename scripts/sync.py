@@ -341,8 +341,8 @@ def og(key, title):
 
 scenes = {
     "agents": "A Claude Code chat with a search fix, next to a Codex chat in the chat list",
-    "workspace": "Pilot retry code with an agent chat and the project tree",
-    "creso-pilot": "Pilot with three sample issues in the queue",
+    "workspace": "TypeScript code with an agent chat and the project tree",
+    "creso-pilot": "Pilot working on a sample issue, with three more in the queue",
     "pull-requests": "Sample pull requests with review and check status",
     "git-branch-switcher": "Git branch search and local branches",
     "language-extensions": "Rust in the Extensions sidebar",

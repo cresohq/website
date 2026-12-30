@@ -6,7 +6,7 @@ Take a small command-line tool with four open issues. One marks tasks as done, a
 
 *Update, December 30, 2026:* since [3.5.0](/changelog/3-5-0/), Pilot can work on up to four issues at the same time. One is still the default. Providers can have priorities, and `platform:windows` works like the other platform labels. The [Pilot guide](/docs/pilot/) describes the current version.
 
-![Creso Pilot working on issue #3 while issue #4 waits for #1, with manual test notes from two finished issues](/media/creso-pilot.webp)
+![Creso Pilot working on issue #18 while issue #21 waits for it, with a manual test note from a finished issue](/media/creso-pilot.webp)
 
 ## Which issue comes next
 
