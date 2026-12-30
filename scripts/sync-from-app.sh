@@ -23,4 +23,5 @@ for png in "$app"/docs/media/linux/*.png; do
 done
 "$im" assets/impasto.png -resize 96 static/media/impasto.png
 "$im" assets/impasto.png -resize 180 static/media/impasto-apple.png
+cp assets/app-store-qr.svg static/media/app-store-qr.svg
 python3 scripts/sync.py "$app"

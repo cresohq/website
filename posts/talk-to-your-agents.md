@@ -6,7 +6,7 @@ Your agents keep working when you leave the desk. With the [Remote Companion](/r
 
 “What’s going on?” gets you a summary of your chats. “Tell the login chat to add a test” sends the message. “Start a chat with Opus in the shop project: fix the search” opens a normal chat that you also see on your computer. When it’s done, Live tells you the result.
 
-> **Where you can get it.** The computer side ships with [CresoEdit 4.6.0](/changelog/4-6-0/) on macOS, Linux and Windows. On the phone, Live needs version 1.1.0 of our app, which is not in an app store or with our testers yet. Until then, you can [build the app from source](https://github.com/cresohq/cresoedit/tree/main/mobile). Reading replies aloud on your computer works today.
+> **Where you can get it.** Live works on macOS, Linux and Windows with the [CresoEdit phone app](/phone/) for iPhone, iPad and Android. Reading replies aloud on your computer works without a phone, too.
 
 ## One of your own agents does the talking
 

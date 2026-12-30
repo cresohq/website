@@ -19,7 +19,7 @@ async function test(browser, options, cases) {
 }
 
 async function workflows(p) {
-  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/']) {
+  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/']) {
     await visit(p, route);
     assert.equal(await p.locator('article h1').count(), 1);
     assert.equal(await p.locator('.download-cta a[href="/download/"]').count(), 1);
@@ -210,6 +210,12 @@ async function desktop(p) {
   await visit(p,'/linux/');
   await p.locator('.prose img').first().click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/linen/linux/editor.webp')));
+  await visit(p,'/phone/');
+  assert.equal(await p.locator('#iphone a[href="https://apps.apple.com/app/id6852706717"]').count(),1);
+  assert.equal(await p.locator('#android a[href="https://groups.google.com/g/cresoedit-android-testers/about"]').count(),1);
+  assert.equal(await p.locator('#android a[href="https://play.google.com/apps/testing/dev.creso.edit"]').count(),1);
+  const qr=p.locator('.phone-qr img');
+  await p.waitForFunction(img=>img.complete && img.naturalWidth>0,await qr.elementHandle());
 }
 
 (async()=>{

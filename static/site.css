@@ -54,6 +54,15 @@ header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}
 .bar .button{padding:10px 18px;border-radius:8px}
 .download-cta{display:flex;justify-content:flex-end}
 .platforms section>.button{display:flex;width:fit-content;margin-left:auto}
+.button-secondary{background:var(--panel);color:var(--fg);border:1px solid var(--border);box-shadow:none}
+.phone-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.phone-card>div{flex:1 1 320px}
+.phone-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.phone-note{font-size:.9rem}
+.phone-qr{margin:0;text-align:center;flex:0 0 auto}
+.phone-qr img{width:148px;height:148px;padding:8px;background:#fff;border-radius:12px;border:1px solid var(--border);margin:0 auto 8px}
+.phone-qr figcaption{font-size:.82rem;color:var(--muted)}
+@media(min-width:901px){.page-phone .gallery figure{flex:0 0 calc(20% - 10px)}}
 .menu{display:none}
 .hero{isolation:isolate;text-align:center;position:relative;overflow:hidden;padding-bottom:3px;background:linear-gradient(var(--top) 55%,var(--bg) 95%)}
 .landscape{z-index:-1;position:absolute;top:clamp(34px,4vw,70px);width:100%;height:clamp(565px,46vw,760px);mix-blend-mode:var(--mountains);background:url(/dusk.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent)}
@@ -393,6 +402,7 @@ body:has(.viewer[open]){overflow:hidden}
  .guides a{padding:10px 4px}
  .lead{font-size:1.1rem}
  .swatch pre{font-size:.78rem;padding:5%}
+ .phone-qr{display:none}
 }
 @media(max-width:900px){
  .gallery figure{flex-basis:100%}

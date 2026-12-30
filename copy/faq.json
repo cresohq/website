@@ -37,7 +37,11 @@
   ],
   [
     "Which systems does CresoEdit support?",
-    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, [Windows](/windows/) on x64 and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements."
+    "[Linux](/linux/) on x86_64 or ARM64 with Wayland or X11, [Windows](/windows/) on x64 and macOS 13 or later on Apple Silicon. See the [package guide](/download/) for system requirements. There is also a native [phone app](/phone/) for iPhone, iPad and Android."
+  ],
+  [
+    "Is there a phone app?",
+    "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer and includes a built-in demo you can try right away."
   ],
   [
     "Is CresoEdit free?",

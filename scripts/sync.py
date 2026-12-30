@@ -176,6 +176,7 @@ def rewrite(md, folder=""):
         return "](" + routes.get(absolute, repo + "/blob/main/" + absolute) + ")"
 
     md = re.sub(r"\]\((?!https?://|/|#)([^)]+)\)", link, md)
+    md = md.replace("](https://edit.creso.dev/phone/)", "](/phone/)")
     md = md.replace('src="docs/media/linux/editor.png"', 'src="/media/linux/editor.webp"')
     md = re.sub(r"^(\|.+\|)\n\|[ :|-]+\|\n(\| !\[.*?/media/remote-mobile-.*\|)$",
                 gallery, md, flags=re.M)
@@ -275,6 +276,9 @@ in_search_index = false
 og("home", "One editor. Multiple AI agents.")
 page("download", "Download CresoEdit", "For Linux on x86_64 or aarch64, macOS 13 or later on Apple Silicon and Windows on x64.",
      Path("copy/install.md").read_text())
+page("phone", "CresoEdit for iPhone & Android",
+     "Follow and answer your coding agents, approve plans, talk with Live and control Creso Pilot from your phone or tablet. Free, open source, no account and no ads.",
+     Path("copy/phone.md").read_text())
 page("alternatives/conductor", "A Conductor alternative for Linux",
      "Run parallel coding agents in a native Linux editor. Use Git worktrees to separate changes and review the diffs in CresoEdit.",
      Path("copy/conductor.md").read_text())
