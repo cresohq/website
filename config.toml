@@ -14,3 +14,4 @@ insert_anchor_links = "none"
 [extra]
 repo = "https://github.com/cresohq/cresoedit"
 brew = "brew install --cask cresohq/tap/cresoedit"
+brew_cli = "brew install cresohq/tap/cresocli"

@@ -66,9 +66,10 @@
 <strong>Codex</strong><p>Search for a known item, clear the query and check that no results remain. Only edit the test file.</p>
 <a href="/guides/claude-code-and-codex/">Follow the walkthrough →</a></details>
 {% elif feature.0 == "linux" %}<a class="package-link" href="/download/#linux">Choose a Linux package →</a>
+{% elif feature.0 == "cli" %}<a class="package-link" href="/cli/">Get cresocli →</a>
 {% elif feature.0 == "remote" %}<a class="package-link" href="/phone/">Get the phone app for iPhone &amp; Android →</a>
 {% endif %}</div>
-{% if feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="remote-mobile-chat",alt="Live chat on a phone") }}{% endif %}</div>{% endif %}</section>
+{% if feature.0 == "cli" %}<div class="visual"><a href="/media/cli/approve.webp"><img loading="lazy" src="/media/cli/approve.webp" width="1760" height="1200" alt="Scripted sample chat in cresocli: the agent asks before it runs a command"></a></div>{% elif feature.4 %}<div class="visual {{ feature.0 }}-preview">{{ ui::picture(file=feature.4,alt=feature.2) }}{% if feature.0 == "remote" %}{{ ui::picture(file="phone-chats",alt="Chat list in the iPhone app, with two chats waiting for approval") }}{% endif %}</div>{% endif %}</section>
 {% endfor %}
 {% if r.delegation %}
 <section class="why"><h2>Tour the editor</h2>

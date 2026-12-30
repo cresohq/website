@@ -441,3 +441,5 @@ body:has(.viewer[open]){overflow:hidden}
  .landscape{height:450px;background-size:100% 100%}
  .meta{font-size:.75rem}
 }
+.page-cli img{width:100%}
+.platforms+p{margin-top:20px}

@@ -29,7 +29,7 @@
   ],
   [
     "Can I use my agents in a terminal, without the editor?",
-    "Yes, with `cresocli` on macOS, Linux and Windows. Install it in CresoEdit under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli` on macOS and Linux, or [download it](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md#download). It uses your existing agents and accounts, works over SSH and shows the same chats as the editor. [Read how it works](/blog/close-the-editor/)."
+    "Yes, with `cresocli` on macOS, Linux and Windows. Install it in CresoEdit under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli` on macOS and Linux, or [download it](/cli/). It uses your existing agents and accounts, works over SSH and shows the same chats as the editor. [See what it can do](/cli/)."
   ],
   [
     "Which languages does the interface have?",

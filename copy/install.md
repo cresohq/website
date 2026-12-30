@@ -12,7 +12,7 @@ brew install cresohq/tap/cresocli
 
 If you still have `creso` from 4.6.0, `brew update && brew upgrade` replaces it.
 
-[Download it for macOS, Linux or Windows, or read the guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md).
+[See what cresocli does, or download it for macOS, Linux or Windows](/cli/).
 
 ## Updates
 

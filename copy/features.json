@@ -38,8 +38,14 @@
     "features",
     "Remote SSH",
     "Work where the code lives.",
-    "Open a remote folder with your existing SSH config and keys. Terminals, search, Git and agents run on the host. Unsaved changes survive a dropped connection. If you only have a terminal, cresocli chats with your agents on macOS, Linux and Windows.",
+    "Open a remote folder with your existing SSH config and keys. Terminals, search, Git and agents run on the host. Unsaved changes survive a dropped connection.",
     "ssh"
+  ],
+  [
+    "cli",
+    "Terminal",
+    "The same chats, without the editor.",
+    "cresocli brings your agents to any terminal on macOS, Linux and Windows, also over SSH. Chats appear in the editor and on your phone while they happen. Switch the agent in the middle of a chat, or hand subtasks to another one."
   ],
   [
     "extensions",
@@ -53,6 +59,6 @@
     "Remote Companion",
     "Approve the next step from your phone.",
     "Pair with a one-time QR code in the native app for iPhone, iPad and Android or in a browser. Read replies, approve tool requests, switch a chat to another provider, start a Live voice call or start a new chat while you’re away from your desk.",
-    "remote-mobile-pilot"
+    "phone-approve"
   ]
 ]

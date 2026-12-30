@@ -62,6 +62,17 @@ windows = None
 if tuple(map(int, v.split("."))) >= (4, 0, 0):
     windows = dict(setup=package("Setup", f"cresoedit-{v}-windows-x86_64-setup.exe", "windows"),
                    zip=package("Portable ZIP", f"cresoedit-{v}-windows-x86_64.zip", "windows/zip"))
+# cresocli for the terminal. A release may lack it for a system, which is then left out.
+cli = []
+for system, label, route, name in [
+    ("mac", "Apple Silicon", "cli/macos", f"cresocli-{v}-macos-arm64.tar.gz"),
+    ("linux", "x86_64", "cli/linux", f"cresocli-{v}-linux-x86_64.tar.gz"),
+    ("linux", "ARM64", "cli/linux/arm64", f"cresocli-{v}-linux-aarch64.tar.gz"),
+    ("windows", "x64 ZIP", "cli/windows", f"cresocli-{v}-windows-x86_64.zip"),
+]:
+    if name in assets and name + ".sha256" in assets:
+        cli.append(dict(os=system, **package(label, name, route)))
+shutil.copytree("assets/cli", "static/media/cli", dirs_exist_ok=True)
 # The app moves its README links in a separate job, which can finish after this build.
 readme = re.sub(rf"\[`([^`]*?)(\d+\.\d+\.\d+)([^`]*)`\]\({re.escape(repo)}/releases/download/v\2/\1\2\3\)",
                 rf"[`\g<1>{v}\g<3>`]({repo}/releases/download/v{v}/\g<1>{v}\g<3>)", readme)
@@ -78,7 +89,7 @@ if film.exists():
 if windows:
     shutil.copytree("assets/film", film)
 save("data/release.json", dict(tag=tag, delegation=delegation, date=release["published_at"][:10],
-     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", "macos", checksum=False), linux=linux, windows=windows,
+     mac=package("macOS", f"CresoEdit-{tag}-macOS-arm64.zip", "macos", checksum=False), linux=linux, windows=windows, cli=cli,
      stars=cache("repo")["stargazers_count"]))
 Path("static/_redirects").write_text("".join(
     f"{route} {target} 302\n" for route, target in redirects.items()))
@@ -169,6 +180,7 @@ def rewrite(md, folder=""):
         routes = {"docs/creso-pilot.md": "/docs/pilot/", "docs/performance.md": "/docs/performance/",
                   "docs/remote-companion.md": "/docs/remote/", "docs/linux-port.md": "/docs/linux/",
                   "extensions/README.md": "/docs/extensions/", "docs/extension-api.md": "/docs/rust-extensions/",
+                  "docs/user/cli.md": "/docs/cli/",
                   "CHANGELOG.md": "/changelog/",
                   "CHANGELOG.md#140": "/changelog/#1-4-0"}
         if absolute.startswith("docs/media/"):
@@ -181,6 +193,11 @@ def rewrite(md, folder=""):
     md = re.sub(r"^(\|.+\|)\n\|[ :|-]+\|\n(\| !\[.*?/media/remote-mobile-.*\|)$",
                 gallery, md, flags=re.M)
     return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
+
+
+def anchors(md):
+    """GitHub keeps several hyphens in a heading's anchor, Zola only one."""
+    return re.sub(r"\]\(#([^)]+)\)", lambda m: "](#" + re.sub("-+", "-", m[1]) + ")", md)
 
 
 def credits(md):
@@ -279,6 +296,9 @@ page("download", "Download CresoEdit", "For Linux on x86_64 or aarch64, macOS 13
 page("phone", "CresoEdit for iPhone & Android",
      "Follow and answer your coding agents, approve plans, talk with Live and control Creso Pilot from your phone or tablet. Free, open source, no account and no ads.",
      Path("copy/phone.md").read_text())
+page("cli", "Your coding agents in the terminal",
+     "cresocli chats with Claude Code, Codex and your other agents, without the editor and over SSH. It uses the accounts you already have.",
+     Path("copy/cli.md").read_text(), seo="cresocli, agent chat for the terminal")
 page("alternatives/conductor", "A Conductor alternative for Linux",
      "Run parallel coding agents in a native Linux editor. Use Git worktrees to separate changes and review the diffs in CresoEdit.",
      Path("copy/conductor.md").read_text())
@@ -361,13 +381,14 @@ page("docs/agents", "Set up an agent", "Install a CLI and connect your account."
 for slug, title, source, intro in [
     ("pilot", "Creso Pilot", "docs/creso-pilot.md", "Configure the queue, fallback providers and pull request review."),
     ("remote", "Remote Companion", "docs/remote-companion.md", "Pair a phone or install the Companion as a web app."),
+    ("cli", "Terminal chat (cresocli)", "docs/user/cli.md", "Install cresocli and look up its commands, keys and settings."),
     ("linux", "Linux port", "docs/linux-port.md", "Platform differences and Linux development notes."),
     ("performance", "Measuring performance", "docs/performance.md", "Reproduce the benchmark and render counts."),
     ("rust-extensions", "Build a Rust extension", "docs/extension-api.md",
      "Add commands, status bar items, sidebar trees and editor tabs."),
     ("extensions", "Package extensions", "extensions/README.md", "Install, package and sign extensions and language packs."),
 ]:
-    page("docs/" + slug, title, intro, rewrite((app / source).read_text().split("\n", 1)[1], source.split("/")[0]))
+    page("docs/" + slug, title, intro, anchors(rewrite((app / source).read_text().split("\n", 1)[1], posixpath.dirname(source))))
 page("docs/themes", "Create a theme", "Customize editor, interface and terminal colors.", custom)
 page("docs/shortcuts", "Keyboard shortcuts", "Default bindings for macOS, Linux and Windows and the Emacs preset.", section("Keyboard shortcuts"))
 page("docs/build-from-source", "Build from source", "Compile the editor on Linux, macOS or Windows.",

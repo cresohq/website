@@ -56,6 +56,8 @@ for path in root.rglob("*.html"):
 release = json.loads(Path("data/release.json").read_text())
 packages = [release["mac"]] + [p for arch in release["linux"] for p in arch["packages"]]
 packages.extend((release["windows"] or {}).values())
+editor_routes = {p["url"] for p in packages}
+packages.extend(release["cli"])
 prefix = f"https://github.com/cresohq/cresoedit/releases/download/{release['tag']}/"
 rules = (root / "_redirects").read_text().splitlines()
 assert sorted(rules) == sorted(f"{p['url']} {prefix}{p['name']} 302" for p in packages)
@@ -90,7 +92,8 @@ if release["windows"]:
     for layout in ("wide", "portrait"):
         assert 0 < (root / f"media/film/{layout}.mp4").stat().st_size < 25_000_000
 assert release["tag"].lstrip("v") in (root / "changelog/index.html").read_text()
-assert routes <= {link for path, link in links if path == root / "download/index.html"}
+assert editor_routes <= {link for path, link in links if path == root / "download/index.html"}
+assert routes - editor_routes <= {link for path, link in links if path == root / "cli/index.html"}
 assert sum(len(gzip.compress((root / p).read_bytes())) for p in ("index.html", "site.css")) <= 40960
 # Theme switching rewrites /captures/espresso/… to the active theme. Every WebP
 # under espresso must therefore exist (non-empty) in every other theme folder,
@@ -101,7 +104,7 @@ espresso_shots = {
 }
 assert espresso_shots, "espresso captures missing"
 feature_shots = {
-    f"{row[-1]}.webp" for row in json.loads(Path("copy/features.json").read_text())
+    f"{row[-1]}.webp" for row in json.loads(Path("copy/features.json").read_text()) if len(row) > 4
 }
 assert feature_shots <= espresso_shots, sorted(feature_shots - espresso_shots)
 for theme in json.loads(Path("data/themes.json").read_text()):

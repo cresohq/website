@@ -1,0 +1,13 @@
+<div class="platforms">
+<section id="mac"><h2>macOS</h2><p>Apple Silicon · macOS 13 or later</p>
+{{ ui::command(text=config.extra.brew_cli) }}
+{% for pkg in r.cli | filter(attribute="os",value="mac") %}{{ ui::package(pkg=pkg,name="cresocli macOS") }}{% endfor %}</section>
+<section id="linux"><h2>Linux</h2><p>x86_64 or ARM64 · no display needed</p>
+{{ ui::command(text=config.extra.brew_cli) }}
+{% for pkg in r.cli | filter(attribute="os",value="linux") %}{{ ui::package(pkg=pkg,name="cresocli Linux") }}{% endfor %}</section>
+{% set win=r.cli | filter(attribute="os",value="windows") %}{% if win | length > 0 %}
+<section id="windows"><h2>Windows</h2><p>x64 · Windows Terminal, PowerShell or Command Prompt</p>
+{% for pkg in win %}{{ ui::package(pkg=pkg,name="cresocli Windows") }}{% endfor %}
+<p>Unpack the ZIP and add its folder to your <code>PATH</code>. The <a href="/docs/cli/#windows">guide has the commands</a>.</p></section>{% endif %}
+</div>
+<p>Already use CresoEdit? Open <strong>Settings → Application → Terminal Command</strong> and choose <strong>Install</strong>. For the archives, see <a href="/docs/cli/#download">how to unpack them</a>.</p>

@@ -19,7 +19,7 @@ async function test(browser, options, cases) {
 }
 
 async function workflows(p) {
-  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/']) {
+  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/', '/cli/']) {
     await visit(p, route);
     assert.equal(await p.locator('article h1').count(), 1);
     assert.equal(await p.locator('.download-cta a[href="/download/"]').count(), 1);
@@ -183,13 +183,13 @@ async function desktop(p) {
   assert.equal(await selected.getAttribute('href'),'/captures/forest/workspace.webp');
   assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/forest/poster.webp');
   assert.equal(await p.locator('.visual a').first().getAttribute('href'),'/captures/forest/agents.webp');
-  assert.equal(await p.locator('.visual img[src^="/captures/forest/remote-mobile-"]').count(),2);
+  assert.equal(await p.locator('.visual img[src^="/captures/forest/phone-"]').count(),2);
   await p.getByRole('button',{name:'Next theme'}).click();
   assert.equal(await appearance.innerText(),'Graphite');
   await p.keyboard.press('ArrowLeft');
   assert.equal(await appearance.innerText(),'Forest');
   await p.locator('.colors [title="Sand"]').click();
-  assert.equal(await p.locator('.remote-preview a[href^="/captures/sand/remote-mobile-"]').count(),2);
+  assert.equal(await p.locator('.remote-preview a[href^="/captures/sand/phone-"]').count(),2);
   assert.equal(await p.locator('.screen video').getAttribute('poster'),'/captures/sand/poster.webp');
   await selected.click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/sand/workspace.webp')));
@@ -210,10 +210,16 @@ async function desktop(p) {
   await visit(p,'/linux/');
   await p.locator('.prose img').first().click();
   assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/linen/linux/editor.webp')));
+  await visit(p,'/cli/');
+  assert(await p.locator('#linux a[href^="/get/cli/linux"]').count()>0);
+  await p.locator('.prose img').first().click();
+  assert(await p.locator('dialog img').evaluate(img=>img.src.endsWith('/media/cli/approve.webp')));
+  await p.keyboard.press('Escape');
   await visit(p,'/phone/');
   assert.equal(await p.locator('#iphone a[href="https://apps.apple.com/app/id6852706717"]').count(),1);
   assert.equal(await p.locator('#android a[href="https://groups.google.com/g/cresoedit-android-testers/about"]').count(),1);
   assert.equal(await p.locator('#android a[href="https://play.google.com/apps/testing/dev.creso.edit"]').count(),1);
+  assert.equal(await p.locator('.gallery img[src^="/captures/linen/phone-"]').count(),5);
   const qr=p.locator('.phone-qr img');
   await p.waitForFunction(img=>img.complete && img.naturalWidth>0,await qr.elementHandle());
 }

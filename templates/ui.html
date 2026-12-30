@@ -26,6 +26,10 @@
 <a class="brand" href="/"><img src="/media/impasto.png?v={{ get_hash(path='static/media/impasto.png',sha_type=256) | truncate(length=12,end='') }}" width="36" height="36" alt="">CresoEdit</a>
 {% endmacro %}
 
+{% macro package(pkg,name) %}
+<div class="package"><a aria-label="{{ name }} {{ pkg.label }} · {{ pkg.size }}" href="{{ pkg.url }}">{{ pkg.label }} · {{ pkg.size }}</a><a href="{{ pkg.checksum }}" aria-label="{{ name }} {{ pkg.label }} SHA-256">SHA-256</a></div>
+{% endmacro %}
+
 {% macro picture(file,alt) %}
 {% set src="/captures/espresso/" ~ file ~ ".webp" %}
 {% set meta=get_image_metadata(path="static" ~ src) %}

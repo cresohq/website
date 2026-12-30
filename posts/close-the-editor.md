@@ -16,7 +16,7 @@ Agents now run in the chat manager, a small program without a window. CresoEdit 
 
 Start a chat in the terminal and it appears in the editor while the agent is still typing. Messages from all three share one queue. A question from the agent shows up everywhere, and the first answer counts.
 
-None of this needs the editor. On a server without a display, `cresocli remote` prints a QR code in the terminal. Scan it, and you can follow and answer the chats of that machine from your phone, even after you close the SSH connection. The [`cresocli` guide](https://github.com/cresohq/cresoedit/blob/main/docs/user/cli.md) shows how to set it up.
+None of this needs the editor. On a server without a display, `cresocli remote` prints a QR code in the terminal. Scan it, and you can follow and answer the chats of that machine from your phone, even after you close the SSH connection. The [`cresocli` page](/cli/) shows how to get it.
 
 Much of the new `cresocli` comes from [@triadwoozie](https://github.com/triadwoozie), who contributed the terminal interface, switching providers in the middle of a chat, and handing subtasks to other agents. Thank you!
 
