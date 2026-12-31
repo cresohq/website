@@ -523,6 +523,31 @@ save("data/docs.json", [dict(name=group["name"], pages=[
 for slug, title in [("imprint", "Imprint · Impressum"), ("privacy", "Privacy · Datenschutz")]:
     page("legal/" + slug, title, "CresoEdit website · " + title, Path("copy/" + slug + ".md").read_text())
 
+# Texts for coding agents: how to install CresoEdit, how to build an extension, and what the site has.
+rows = ["| System | Package | SHA-256 |", "| --- | --- | --- |"]
+for system, name in [("macOS arm64", f"CresoEdit-{tag}-macOS-arm64.zip")] + [
+        (f"Linux {arch['arch']}", pkg["name"]) for arch in linux for pkg in arch["packages"]] + [
+        ("Windows x64", windows["setup"]["name"])] * bool(windows):
+    digest = assets[name]["digest"].removeprefix("sha256:")
+    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise ValueError(f"No SHA-256 for {name}")
+    rows.append(f"| {system} | {assets[name]['browser_download_url']} | `{digest}` |")
+Path("static/install.md").write_text(
+    Path("copy/agent-install.md").read_text().replace("{version}", v).replace("{packages}", "\n".join(rows)))
+shutil.copy(app / "skills/cresoedit-extension/SKILL.md", "static/extension-skill.md")
+site = "https://edit.creso.dev"
+overview = ["# CresoEdit", "", "> A native, open-source code editor for Linux, macOS and Windows that runs Claude Code, "
+            "Codex and other coding agents side by side.", "", "## For agents", "",
+            f"- [Install CresoEdit]({site}/install.md): steps, packages and checksums of the current version",
+            f"- [Build an extension]({site}/extension-skill.md): skill for the Rust extension SDK"]
+for group in doc_groups:
+    overview += ["", f"## {group['name']}", ""]
+    overview += [f"- [{entry['title']}]({site}{entry['path']})" + f": {entry['intro']}" * bool(entry["intro"])
+                 for entry in group["pages"]]
+overview += ["", "## More", "", f"- [Download]({site}/download/)", f"- [Performance]({site}/performance/)",
+             f"- [What leaves your machine]({site}/privacy-first/)", f"- [Changelog]({site}/changelog/)", f"- [Source code]({repo})"]
+Path("static/llms.txt").write_text("\n".join(overview) + "\n")
+
 feed_section("blog", "Blog")
 for post in sorted(Path("posts").glob("*.md")):
     date, title, summary, body = post.read_text().split("\n", 3)

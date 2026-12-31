@@ -19,6 +19,7 @@ The browser checks use the same local server. Run `node scripts/browser.cjs` wit
 
 ## Editing
 
+- `copy/agent-install.md` becomes `/install.md`, the instructions for coding agents, with the packages and checksums of the release. `/extension-skill.md` is a copy of `skills/cresoedit-extension/SKILL.md` in the app repository, and `/llms.txt` lists the documentation.
 - Edit templates, styles, `copy/` and `posts/`. The sync step replaces `content/` and writes generated files under `data/`, `static/media/` and `static/og/`. Never store original content in these generated directories.
 - In a post, put the ISO date, title and description on the first three lines, followed by Markdown. The blog and changelog each have an Atom feed.
 - The homepage previews the three newest releases from the app changelog. Optionally add a short summary keyed by version without the leading `v` in `copy/release-highlights.json`. Otherwise the preview uses the first bullet or an excerpt from the notes.

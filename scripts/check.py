@@ -126,6 +126,13 @@ assert set(guides) == {f"/docs/{p.name}/" for p in (root / "docs").iterdir() if 
 assert set(guides) <= {link for path, link in links if path == root / "docs/index.html"}
 errors.extend(f"{path}: {link} has a page on this site" for path, link in links
               if re.match(r"https://github\.com/cresohq/cresoedit/(blob|tree)/main/docs/user/", link))
+# Coding agents follow these texts word for word.
+release = json.loads(Path("data/release.json").read_text())
+install = (root / "install.md").read_text()
+assert release["tag"].removeprefix("v") in install and not re.search(r"\{\w+\}", install)
+assert all(pkg["name"] in install for arch in release["linux"] for pkg in arch["packages"])
+assert (root / "extension-skill.md").read_text().startswith("---\nname: ")
+assert all(f"https://edit.creso.dev{path}" in (root / "llms.txt").read_text() for path in guides)
 # The search index loads on the first use of the field.
 assert len(gzip.compress((root / "search_index.en.json").read_bytes())) <= 400_000
 if errors:

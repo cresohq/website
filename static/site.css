@@ -88,6 +88,7 @@ em{font-style:normal}
 .command{display:inline-flex;gap:16px;justify-content:space-between;border:1px solid var(--border);padding:0 6px 0 16px;min-height:52px;background:var(--panel);border-radius:10px;text-align:left;max-width:100%}
 .command code{font-size:.88rem;overflow-wrap:anywhere;line-height:1.45;padding:10px 0}
 .command code:before{content:"$ ";color:var(--primary)}
+.prompt code:before{content:none}
 .copy{position:relative;padding:10px;color:var(--muted);display:grid;place-items:center}
 .copy:hover{color:var(--primary)}
 .copy[data-result]:after{content:attr(data-result);position:absolute;bottom:95%;border-radius:6px;padding:3px 8px;background:var(--fg);color:var(--bg);font-size:.8rem;white-space:nowrap}

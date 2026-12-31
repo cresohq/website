@@ -5,6 +5,9 @@
 /static/media/
 /static/og/
 /static/_redirects
+/static/install.md
+/static/extension-skill.md
+/static/llms.txt
 /static/processed_images/
 /public/
 /.sass-cache/

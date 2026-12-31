@@ -13,6 +13,10 @@
 <div class="command"><code>{{ text }}</code><button hidden class="copy" aria-label="Copy command">{{ self::icon(name="copy") }}</button></div>
 {% endmacro %}
 
+{% macro prompt(text) %}
+<div class="command prompt"><code>{{ text }}</code><button hidden class="copy" aria-label="Copy prompt">{{ self::icon(name="copy") }}</button></div>
+{% endmacro %}
+
 {% macro install(release,brew) %}
 <div class="install">
 <a class="button direct" href="/download/" data-mac="{{ release.mac.url }}" data-linux="/download/#linux" data-windows="{% if release.windows %}{{ release.windows.setup.url }}{% else %}/download/#windows{% endif %}">{{ self::icon(name="download") }} Download<span> for Linux, macOS &amp; Windows</span></a>
