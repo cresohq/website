@@ -12,7 +12,11 @@ from pathlib import Path
 
 app = Path(sys.argv[1])
 repo = "https://github.com/cresohq/cresoedit"
-readme = (app / "README.md").read_text()
+# The long texts about each topic, with links relative to docs/. The app's README only links here.
+texts = (app / "docs/website.md").read_text()
+texts = re.sub(r"\]\((?!https?://|/|#)([^)]+)\)",
+                lambda match: f"]({posixpath.normpath(posixpath.join('docs', match[1]))})", texts)
+texts = texts.replace('src="media/', 'src="docs/media/')
 if Path.cwd() != Path(__file__).resolve().parents[1]:
     raise SystemExit("Run from the website root")
 content = Path("content")
@@ -73,9 +77,9 @@ for system, label, route, name in [
     if name in assets and name + ".sha256" in assets:
         cli.append(dict(os=system, **package(label, name, route)))
 shutil.copytree("assets/cli", "static/media/cli", dirs_exist_ok=True)
-# The app moves its README links in a separate job, which can finish after this build.
-readme = re.sub(rf"\[`([^`]*?)(\d+\.\d+\.\d+)([^`]*)`\]\({re.escape(repo)}/releases/download/v\2/\1\2\3\)",
-                rf"[`\g<1>{v}\g<3>`]({repo}/releases/download/v{v}/\g<1>{v}\g<3>)", readme)
+# The download links in the app's texts name the version they were written for.
+texts = re.sub(rf"\[`([^`]*?)(\d+\.\d+\.\d+)([^`]*)`\]\({re.escape(repo)}/releases/download/v\2/\1\2\3\)",
+                rf"[`\g<1>{v}\g<3>`]({repo}/releases/download/v{v}/\g<1>{v}\g<3>)", texts)
 delegation = tuple(map(int, v.split("."))) > (3, 6, 0)
 demo = Path("static/media/delegation")
 if demo.exists():
@@ -94,7 +98,7 @@ save("data/release.json", dict(tag=tag, delegation=delegation, date=release["pub
 Path("static/_redirects").write_text("".join(
     f"{route} {target} 302\n" for route, target in redirects.items()))
 for route, target in redirects.items():
-    readme = readme.replace(f"]({target})", f"]({route})")
+    texts = texts.replace(f"]({target})", f"]({route})")
 
 themes = []
 icons = []
@@ -139,7 +143,7 @@ save("data/icons.json", icons)
 def section(name, level="##"):
     lines = []
     fenced = False
-    for line in readme.split(f"\n{level} {name}\n", 1)[1].splitlines():
+    for line in texts.split(f"\n{level} {name}\n", 1)[1].splitlines():
         if line.startswith("```"):
             fenced = not fenced
         # A shell comment inside a code block is not a heading.
@@ -161,7 +165,7 @@ def release_summary(version, changes):
 
 
 def gallery(match):
-    """Turn the README's row of phone screenshots into a responsive gallery."""
+    """Turn the row of phone screenshots into a responsive gallery."""
     labels = match[1].strip("|").split("|")
     images = re.findall(r"!\[([^]]*)\]\((/media/remote-mobile-[\w-]+\.webp)\)", match[2])
     if len(labels) != len(images):
@@ -449,7 +453,7 @@ for slug, title, intro, name in [
         body += f"\n\n[Browse the catalog]({repo}-addons)"
     page(slug, title, intro, body)
 
-custom = rewrite(next(line for line in readme.splitlines() if line.startswith("**Create your own theme.")))
+custom = rewrite(next(line for line in texts.splitlines() if line.startswith("**Create your own theme.")))
 page("themes", f"{len(themes)} built-in themes", "Try a theme on this website. In CresoEdit, press Ctrl+Shift+K on Linux and Windows or ⌘⇧K on macOS to change the editor and terminal together.", custom)
 agents = []
 aliases = {"OpenAI Codex": "Codex", "Google Antigravity": "Antigravity", "Cursor Agent": "Cursor",

@@ -41,7 +41,7 @@
     {"slug": "extensions", "title": "Extensions", "intro": "Install extensions and language packs and change their settings.", "source": "docs/user/extensions.md",
      "pictures": {"Finding and installing": "language-extensions"}},
     {"slug": "rust-extensions", "title": "Build a Rust extension", "intro": "Add commands, sidebar views, editors and language tools with the SDK.", "source": "docs/extension-api.md"},
-    {"slug": "package-extensions", "title": "Package extensions", "intro": "Build the official extensions, write Wasm ones and publish to the catalog.", "source": "extensions/README.md"}
+    {"slug": "package-extensions", "title": "Package extensions", "intro": "Write Wasm extensions and document providers, and publish to the catalog.", "source": "docs/extension-catalog.md"}
   ]},
   {"name": "Develop CresoEdit", "pages": [
     {"slug": "build-from-source", "title": "Build from source", "intro": "Compile the editor on Linux, macOS or Windows.", "special": "build"},
