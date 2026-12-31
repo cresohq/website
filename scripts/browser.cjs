@@ -83,14 +83,14 @@ async function mobile(p) {
   assert.equal((await p.locator('header').boundingBox()).y,0);
   await visit(p,'/remote/');
   const gallery = p.locator('.gallery');
-  assert.equal(await gallery.locator('img[src^="/captures/linen/remote-mobile-"]').count(),4);
+  assert.equal(await gallery.locator('img[src^="/captures/linen/phone-"]').count(),5);
   assert((await gallery.locator('img').first().boundingBox()).width > 145);
   await p.getByText('Next',{exact:true}).click();
   await p.waitForFunction(() => document.querySelector('.gallery').scrollLeft > 120);
   await gallery.locator('a').nth(1).click();
   assert(await p.locator('dialog').isVisible());
   const image=p.locator('dialog img');
-  assert(await image.evaluate(img=>img.src.endsWith('/linen/remote-mobile-chats.webp')));
+  assert(await image.evaluate(img=>img.src.endsWith('/linen/phone-approve.webp')));
   await image.click();
   assert(await image.evaluate(img=>img.classList.contains('actual')));
   await p.keyboard.press('Escape');

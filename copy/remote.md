@@ -1,8 +1,8 @@
-The Remote Companion is the part of CresoEdit that lets your other devices in. It is off until you turn it on. The [phone app](/phone/), any browser and CresoEdit on a second computer connect to it.
+The Remote Companion is the part of CresoEdit that lets your other devices in. It is off until you turn it on. The [phone app](/phone/) and CresoEdit on a second computer connect to it.
 
-## In any browser
+## From your phone
 
-Open **Settings → Remote**, choose **Pair Device** and scan the code or open the link. You can follow and answer chats, approve commands and plans, start new chats, check Git changes and control Creso Pilot. Nothing to install, and you can add it to your home screen over HTTPS.
+Open **Settings → Remote**, choose **Pair Device** and scan the code in the [phone app](/phone/). You can follow and answer chats, approve commands and plans, start new chats, check Git changes and control Creso Pilot.
 
 {gallery}
 
