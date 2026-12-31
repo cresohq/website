@@ -164,19 +164,6 @@ def release_summary(version, changes):
     return textwrap.shorten(f"CresoEdit {version}: {text}", 158, placeholder="…")
 
 
-def gallery(match):
-    """Turn the row of phone screenshots into a responsive gallery."""
-    labels = match[1].strip("|").split("|")
-    images = re.findall(r"!\[([^]]*)\]\((/media/remote-mobile-[\w-]+\.webp)\)", match[2])
-    if len(labels) != len(images):
-        raise ValueError("Unexpected mobile screenshot table")
-    cards = []
-    for label, (alt, src) in zip(labels, images):
-        cards.append(f'<figure><a href="{src}"><img loading="lazy" width="780" height="1688" src="{src}" '
-                     f'alt="{html.escape(alt)}"></a><figcaption>{html.escape(label.strip())}</figcaption></figure>')
-    return '<div class="gallery">' + "".join(cards) + '</div>'
-
-
 def headings(md):
     """Yield (line number, level, text) of every heading outside code blocks."""
     fence = ""
@@ -283,8 +270,6 @@ def rewrite(md, folder="", source=""):
     md = re.sub(r"\]\((?!https?://|/)([^)]+)\)", link, md)
     md = site_links(md)
     md = md.replace('src="docs/media/linux/editor.png"', 'src="/media/linux/editor.webp"')
-    md = re.sub(r"^(\|.+\|)\n\|[ :|-]+\|\n(\| !\[.*?/media/remote-mobile-.*\|)$",
-                gallery, md, flags=re.M)
     return md.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
 
 
@@ -362,7 +347,6 @@ scenes = {
 def themed_shots(body):
     for old, new in icon_urls.items():
         body = body.replace(old, new)
-    body = body.replace("/media/remote-mobile-", "/captures/espresso/remote-mobile-")
     for scene, alt in scenes.items():
         src = f"/media/{scene}.webp"
         if src not in body:
@@ -433,13 +417,14 @@ for slug, title, intro, name in [
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
     ("performance", "How fast is CresoEdit?", "CresoEdit 5.0 next to Zed and VS Code, what changed since 4.6, and how to measure it yourself.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
-    ("remote", "Remote Companion", "Reach your agents from a phone, a browser or another computer.", "Remote Companion"),
+    ("remote", "Remote Companion", "Reach your agents from a phone or another computer.", "Remote Companion"),
 ]:
     if slug in ("features", "performance", "remote"):
         body = Path("copy/" + slug.replace("features", "editor") + ".md").read_text()
         body = body.replace("{themes}", str(len(themes)))
-        body = body.replace("{gallery}", next((part for part in rewrite(section(name)).split("\n\n")
-                                               if part.startswith('<div class="gallery">')), "") if slug == "remote" else "")
+        if slug == "remote":
+            phone = Path("copy/phone.md").read_text()
+            body = body.replace("{gallery}", next(part for part in phone.split("\n\n") if part.startswith('<div class="gallery">')))
     else:
         body = rewrite(section(name, "###" if name in ("Linux", "Windows") else "##"))
     if slug == "linux":
@@ -448,7 +433,7 @@ for slug, title, intro, name in [
         body += "\n\n![Agent chat](/media/linux/agent-chat.webp)\n\n![Git](/media/linux/git.webp)\n\n![Themes](/media/linux/themes.webp)"
     if slug == "pilot":
         body = Path("copy/pilot.md").read_text() + "\n\n" + body
-        body += "\n\n![Creso Pilot on a phone](/media/remote-mobile-pilot.webp)"
+        body += "\n\n![Creso Pilot on a phone](/captures/espresso/phone-pilot.webp)"
     if slug == "extensions":
         body += f"\n\n[Browse the catalog]({repo}-addons)"
     page(slug, title, intro, body)
