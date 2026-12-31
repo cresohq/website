@@ -192,6 +192,9 @@ async function desktop(p) {
   await visit(p,'/download/');
   await p.locator('header .button').focus();
   await p.keyboard.press('Tab');
+  assert(await p.evaluate(()=>!!document.activeElement.closest('#agent')));
+  await p.locator('#agent a').last().focus();
+  await p.keyboard.press('Tab');
   assert(await p.evaluate(()=>!!document.activeElement.closest('#linux')));
   await visit(p,'/linux/');
   assert(!await p.locator('.prose').getByText('Contributing',{exact:true}).count());
