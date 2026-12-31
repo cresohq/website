@@ -22,6 +22,7 @@ The browser checks use the same local server. Run `node scripts/browser.cjs` wit
 - Edit templates, styles, `copy/` and `posts/`. The sync step replaces `content/` and writes generated files under `data/`, `static/media/` and `static/og/`. Never store original content in these generated directories.
 - In a post, put the ISO date, title and description on the first three lines, followed by Markdown. The blog and changelog each have an Atom feed.
 - The homepage previews the three newest releases from the app changelog. Optionally add a short summary keyed by version without the leading `v` in `copy/release-highlights.json`. Otherwise the preview uses the first bullet or an excerpt from the notes.
+- The pages about Creso Pilot, agents, themes, extensions, privacy, Linux, Windows and building from source take their text from `docs/website.md` in the app repository.
 - `/docs/` shows the user guides of the app repository. `copy/docs-nav.json` holds their groups, order, titles and intros. A new guide that is missing there appears under “More”.
 - `copy/products.json` fills the Product menu and `copy/editor.md` and `copy/remote.md` the pages `/features/` and `/remote/`.
 - Questions and answers live in `copy/faq.json`. All of them appear on `/docs/faq/`. Those with a number in `home` are also on the home page, in that order: keep them few, short and useful before a download.
