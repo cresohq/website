@@ -128,6 +128,12 @@ em{font-style:normal}
 .grid h3{margin-bottom:14px;color:var(--fg)}
 .grid a:hover h3{color:var(--link)}
 .row{display:flex;gap:7%;align-items:center;padding:62px 0;border-top:1px solid var(--border)}
+.import-flow{display:flex;align-items:center;justify-content:center;width:min(100%,520px);color:var(--primary);font-size:clamp(.85rem,1.8vw,1.15rem)}
+.import-flow div{display:grid;gap:1em}
+.import-flow span,.import-flow strong{display:block;text-align:center;padding:0 1em;line-height:2.6;border-radius:.65em}
+.import-flow span{background:var(--panel);color:var(--fg);box-shadow:inset 0 0 0 1px var(--border)}
+.import-flow svg{width:7.2em;min-width:0}
+.import-flow strong{background:var(--primary);color:var(--on);font-size:1.15em}
 .row>div:first-child{flex:1;min-width:0}
 .row:nth-child(even){flex-direction:row-reverse}
 .row h2{margin:12px 0 20px}

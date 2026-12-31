@@ -32,6 +32,17 @@
 </section>
 <div class="wrap">
 <section class="partners"><h2>Works with</h2><div class="chips">{% for a in agents %}<a href="/agents/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}</div></section>
+<section class="row" id="switch">
+<div><h2>Switch to CresoEdit.</h2>
+<p>Bring your projects and chat history from Claude Code, Codex, and Antigravity. Pick up right where you left off.</p>
+<a class="package-link" href="/features/#switch-to-cresoedit">See how to switch →</a></div>
+<div class="import-flow" aria-hidden="true">
+<div><span>Claude Code</span><span>Codex</span><span>Antigravity</span></div>
+<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M0 10 C50 10 30 60 65 60 M0 110 C50 110 30 60 65 60 M0 60 H96 M86 50 L96 60 86 70"/>
+</svg>
+<strong>CresoEdit</strong>
+</div></section>
 {% for feature in load_data(path="copy/features.json") %}
 <section class="row"><div><a class="label" href="/{{ feature.0 }}/">{{ feature.1 }}</a><h2>{{ feature.2 }}</h2><p>{{ feature.3 }}</p>
 {% if feature.0 == "agents" %}<a class="package-link" href="/guides/claude-code-and-codex/">Try two agents together →</a>

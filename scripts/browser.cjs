@@ -152,7 +152,8 @@ async function positioning(p) {
   assert(await p.locator('.faq a[href="/docs/faq/"]').isVisible());
   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' '),'Your coding agents. Wherever you work.');
   for(const route of ['/features/','/cli/','/phone/'])assert(await p.locator('.paths a[href="'+route+'"]').isVisible(),route);
-  assert.equal(await p.locator('.row').count(),4);
+  assert.equal(await p.locator('.row').count(),5);
+  assert(await p.locator('#switch a[href="/features/#switch-to-cresoedit"]').isVisible());
 }
 
 async function documentation(p) {

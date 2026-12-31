@@ -1,5 +1,13 @@
 ![The editor with a project and an agent chat](/media/workspace.webp)
 
+## Switch to CresoEdit
+
+1. [Download CresoEdit](/download/) and open it. On the **Project** step, select the local projects you want to bring over from Claude Code, Codex, or Antigravity.
+2. Finish setup. CresoEdit imports earlier chats into each project's archive in the background. Your original chats stay where they are.
+3. Click **Show** in the import notice. Restore a chat from the archive and continue with any agent you’ve enabled.
+
+Already set up? Choose **Help → Run Setup Again** to find projects. For a project already in CresoEdit, click **Import chats** beside its name in the **Projects** sidebar and choose the conversations you want.
+
 ## Find your way
 
 - **Quick Open:** press `Ctrl+T` on Linux and Windows or `⌘T` on macOS and type part of a file name. `:42` jumps to a line, `@name` to a symbol in the file, `#name` to a symbol in the project and `>` runs a command.
