@@ -45,7 +45,6 @@ header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}
 .bar nav{margin:auto;gap:clamp(14px,1.5vw,24px)}
 @media(1060px<width<=1200px){
  .bar{gap:14px}
- .github span{display:none}
 }
 .github{gap:7px}
 .github span{font-size:.82rem}
