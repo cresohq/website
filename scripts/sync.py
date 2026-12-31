@@ -431,7 +431,7 @@ for slug, title, intro, name in [
     ("windows", "CresoEdit on Windows", "The native editor for Windows x64, with a setup program that needs no admin rights.", "Windows"),
     ("features", "Inside the editor", "Write code, run tests, review changes and work on remote machines in one native window.", "Editor"),
     ("privacy-first", "What leaves your machine?", "A guide to every network connection the editor makes.", "Privacy"),
-    ("performance", "How fast is CresoEdit?", "What CresoEdit 5.0 needs, what changed since 4.6, and how to measure it yourself.", "Performance"),
+    ("performance", "How fast is CresoEdit?", "CresoEdit 5.0 next to Zed and VS Code, what changed since 4.6, and how to measure it yourself.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
     ("remote", "Remote Companion", "Reach your agents from a phone, a browser or another computer.", "Remote Companion"),
 ]:
