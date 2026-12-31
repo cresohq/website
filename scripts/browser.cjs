@@ -287,7 +287,7 @@ async function desktop(p) {
         assert(await p.locator(area+' .meta .windows').isVisible());
       }
       await visit(p,'/download/');
-      assert.equal(await p.locator('.platforms section').first().getAttribute('id'),'windows');
+      assert.deepEqual(await p.locator('.platforms section').evaluateAll(all=>all.slice(0,2).map(card=>card.id)),['agent','windows']);
       await visit(p,'/windows/');
     });
     await test(browser,{javaScriptEnabled:false,viewport:{width:320,height:680}},async p=>{
