@@ -12,8 +12,8 @@
 
 ## How it connects
 
-The phone app connects to [CresoEdit on your computer](/download/) through the [Remote Companion](/remote/). Enable **Settings → Remote** in CresoEdit, click **Pair Device**, and scan the one-time QR code with the app. It works out of the box on your Wi-Fi, or from anywhere over HTTPS with Tailscale Serve or nginx. The [setup guide](/docs/remote/) shows how. On macOS and Linux, the phone stays connected while an agent works, even after you close CresoEdit.
+The phone app connects to [CresoEdit on your computer](/download/) through the [Remote Companion](/remote/). Enable **Settings → Remote** in CresoEdit, click **Pair Device**, and scan the one-time QR code with the app. It works out of the box on your Wi-Fi. From anywhere else, use Smart Connect (beta, on Android for now), or HTTPS with Tailscale Serve or nginx. The [setup guide](/docs/remote/) shows how. On macOS and Linux, the phone stays connected while an agent works, even after you close CresoEdit.
 
 ## Free, open source, and private
 
-The app is free, has no user account, no ads, and no analytics or tracking. Your messages, photos, and approvals go directly to the computers you pair, and access tokens stay encrypted on your device. Optional notifications while the app is closed are end-to-end encrypted between your computer and your phone. Read the [privacy policy](/legal/privacy/) or inspect the [source code on GitHub](https://github.com/cresohq/cresoedit/tree/main/mobile) (GPL-3.0-or-later with app store permissions).
+The app is free, has no user account, no ads, and no analytics or tracking. Your messages, photos, and approvals go only to the computers you pair, and access tokens stay encrypted on your device. Optional notifications while the app is closed are end-to-end encrypted between your computer and your phone. So is Smart Connect, which uses our relay only where no straight connection works. Read the [privacy policy](/legal/privacy/) or inspect the [source code on GitHub](https://github.com/cresohq/cresoedit/tree/main/mobile) (GPL-3.0-or-later with app store permissions).

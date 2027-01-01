@@ -91,7 +91,11 @@
     },
     {
       "q": "Can I work on a remote server?",
-      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup. If the other computer runs CresoEdit too, choose **Connect to another computer…** in the Projects sidebar to work with its agent chats."
+      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup. If the other computer runs CresoEdit too, choose **Connect to another computer…** in **All projects** to work with its agent chats."
+    },
+    {
+      "q": "Can I reach my computer from another network without a VPN?",
+      "a": "Yes, with [Smart Connect](/docs/remote/#smart-connect-beta) (beta). Turn it on under **Settings → Remote** on each computer and pair your devices once more. They connect straight to each other where that works, otherwise through our relay, which cannot read your data. You need no account, and you can [run your own relay](/docs/own-relay/). It works between computers and with the Android app. On an iPhone, use Tailscale or HTTPS for now."
     }
   ]
 }

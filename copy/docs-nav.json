@@ -30,6 +30,9 @@
     {"slug": "cli", "title": "cresocli", "intro": "Chat with your agents in the terminal, with or without the editor.", "source": "docs/user/cli.md"},
     {"slug": "remote", "title": "Remote Companion", "intro": "Follow and answer your chats from a phone or another computer.", "source": "docs/user/remote-companion.md",
      "pictures": {"Turning it on": "remote-desktop"}},
+    {"slug": "smart-connect", "title": "How Smart Connect works", "intro": "How your devices find each other in different networks, and what to do when they do not.", "source": "docs/smart-connect.md"},
+    {"slug": "own-relay", "title": "A relay of your own", "intro": "What a relay of your own is for, and how to run one.", "source": "docs/user/own-relay.md"},
+    {"slug": "smart-relay", "title": "The relay", "intro": "What the relay of Smart Connect sees and stores, its limits, and how to deploy it.", "source": "smart-relay/README.md"},
     {"slug": "remote-server", "title": "Reverse proxy and API", "intro": "Put the Remote Companion behind nginx or Tailscale, and see how its API works.",
      "source": "docs/remote-companion.md", "sections": {
        "Option 2: Behind a Local nginx Reverse Proxy (Custom Domain + HTTPS + PWA Install)": "nginx",
