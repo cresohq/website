@@ -2,6 +2,8 @@
   ["features", "Editor", "Write, search and commit in a native workspace"],
   ["cli", "Terminal", "cresocli: the same agent chats, also over SSH"],
   ["phone", "Phone app", "Follow and answer your agents on iPhone and Android"],
+  ["smart-connect", "Smart Connect", "Reach your agents from anywhere without a VPN or account"],
+  ["remote", "Remote Companion", "Link your phone and computers to your coding agents"],
   ["pilot", "Creso Pilot", "Turn GitHub issues into pull requests"],
   ["agents", "Agents", "Claude Code, Codex and seven more, with your accounts"],
   ["extensions", "Extensions", "Languages, tables, PDFs or your own tools in Rust"]

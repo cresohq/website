@@ -40,7 +40,7 @@ cresocli --continue            # go on with the last chat of this project
 cresocli remote
 ```
 
-This shows a QR code in the terminal. Scan it with your phone to follow and answer the chats of that computer, also on a server without a display. Your phone has to reach the computer, over your own network or a VPN. It stays on after you close the terminal, until `cresocli remote off` or a restart. On Windows it needs an open `cresocli` or CresoEdit.
+This shows a QR code in the terminal. Scan it with your phone to follow and answer the chats of that computer, also on a server without a display. It works on your own network, over a VPN, or from anywhere with [Smart Connect](/smart-connect/) (beta) enabled, in which case the QR code and terminal output include the one-time invitation. It stays on after you close the terminal, until `cresocli remote off` or a restart. On Windows it needs an open `cresocli` or CresoEdit.
 
 ## Good to know
 

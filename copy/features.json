@@ -1,6 +1,6 @@
 [
   ["agents", "Agents", "One window for all your agents.", "Give Claude Code the fix and Codex the test. Each agent has its own chat, shows what it changed and asks before it runs a command. Undo a single reply, or switch to another agent and keep the conversation.", "agents"],
   ["cli", "Terminal", "The same chats, without the editor.", "cresocli brings your agents to any terminal on macOS, Linux and Windows, also over SSH. On macOS and Linux, they keep working when you close the terminal or the editor."],
-  ["phone", "Phone app", "Approve the next step from your phone.", "Scan a QR code once. Then read replies, approve commands and plans, and start new chats on your iPhone, iPad or Android phone while your computer does the work.", "phone-approve"],
+  ["phone", "Phone app", "Approve the next step from your phone.", "Scan a QR code once. Then read replies, approve commands and plans, and start new chats on your iPhone, iPad or Android phone while your computer does the work — on your Wi-Fi, or from anywhere with Smart Connect.", "phone-approve"],
   ["pilot", "Creso Pilot", "Turn a GitHub issue into a pull request.", "Label an issue you trust and press Play. Pilot starts an agent in its own Git worktree and opens a pull request. You review it and decide when to merge.", "creso-pilot"]
 ]

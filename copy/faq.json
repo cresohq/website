@@ -90,8 +90,12 @@
       "a": "Yes. The native [CresoEdit phone app](/phone/) is free, with no account and no ads. Get it on the [App Store](https://apps.apple.com/app/id6852706717) for iPhone and iPad, or join the open [Google Play test](/phone/#android) on Android. It pairs with CresoEdit on your computer. A demo works without one."
     },
     {
+      "q": "Can I reach my computer from another network without a VPN?",
+      "a": "Yes, with [Smart Connect](/smart-connect/) (beta). Turn on **Use Smart Connect** under **Settings → Remote** and pair again. Paired devices connect straight to each other where the networks allow it, and otherwise fall back to our end-to-end encrypted relay `relay.creso.dev` — or [a relay of your own](/docs/own-relay/). It works between computers and with the Android app; on iPhone and iPad, use your local network or [Tailscale](/docs/remote/#using-it-away-from-home) for now."
+    },
+    {
       "q": "Can I work on a remote server?",
-      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup. If the other computer runs CresoEdit too, choose **Connect to another computer…** in the Projects sidebar to work with its agent chats."
+      "a": "Yes. Choose **File → Connect to SSH Host…** to open a remote folder. Terminals, Git and agents run on the host using your existing SSH setup. If the other computer runs CresoEdit too, open **All projects** and choose **Connect to another computer…** (on the same network, over a VPN, or across networks with [Smart Connect](/smart-connect/))."
     }
   ]
 }

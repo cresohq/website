@@ -418,8 +418,9 @@ for slug, title, intro, name in [
     ("performance", "How fast is CresoEdit?", "CresoEdit 5.0 next to Zed and VS Code, what changed since 4.6, and how to measure it yourself.", "Performance"),
     ("extensions", "Extensions", "Add languages, edit documents or build your own tools.", "Extensions"),
     ("remote", "Remote Companion", "Reach your agents from a phone or another computer.", "Remote Companion"),
+    ("smart-connect", "Smart Connect", "Reach your coding agents from anywhere without a VPN or an account.", "Smart Connect"),
 ]:
-    if slug in ("features", "performance", "remote"):
+    if slug in ("features", "performance", "remote", "smart-connect"):
         body = Path("copy/" + slug.replace("features", "editor") + ".md").read_text()
         body = body.replace("{themes}", str(len(themes)))
         if slug == "remote":
@@ -529,8 +530,9 @@ for group in doc_groups:
     overview += ["", f"## {group['name']}", ""]
     overview += [f"- [{entry['title']}]({site}{entry['path']})" + f": {entry['intro']}" * bool(entry["intro"])
                  for entry in group["pages"]]
-overview += ["", "## More", "", f"- [Download]({site}/download/)", f"- [Performance]({site}/performance/)",
-             f"- [What leaves your machine]({site}/privacy-first/)", f"- [Changelog]({site}/changelog/)", f"- [Source code]({repo})"]
+overview += ["", "## More", "", f"- [Download]({site}/download/)", f"- [Smart Connect]({site}/smart-connect/)",
+             f"- [Performance]({site}/performance/)", f"- [What leaves your machine]({site}/privacy-first/)",
+             f"- [Changelog]({site}/changelog/)", f"- [Source code]({repo})"]
 Path("static/llms.txt").write_text("\n".join(overview) + "\n")
 
 feed_section("blog", "Blog")

@@ -37,7 +37,7 @@ async function tables(p) {
 }
 
 async function workflows(p) {
-  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/', '/cli/']) {
+  for (const route of ['/alternatives/conductor/', '/guides/claude-code-and-codex/', '/pilot/', '/phone/', '/cli/', '/smart-connect/']) {
     await visit(p, route);
     assert.equal(await p.locator('article h1').count(), 1);
     assert.equal(await p.locator('.download-cta a[href="/download/"]').count(), 1);

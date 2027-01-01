@@ -8,11 +8,15 @@ Open **Settings → Remote**, choose **Pair Device** and scan the code in the [p
 
 ## From another computer
 
-Choose **Connect to another computer…** in the Projects sidebar. The agent chats, Creso Pilot and routines of the other computer then appear in your editor, while the agents keep working over there. [What works and what doesn’t](/docs/remote/#open-projects-of-another-computer)
+Open **All projects** (`⌘⇧P`, `Ctrl+Shift+P` on Linux and Windows) and choose **Connect to another computer…**. The agent chats, Creso Pilot and routines of the other computer then appear in your editor, while the agents keep working over there. With **Automatically connect my devices** enabled, pairing two computers with your phone connects the two computers with each other as well. [What works and what doesn’t](/docs/remote/#open-projects-of-another-computer)
+
+## From anywhere with Smart Connect (beta)
+
+Turn on **Use Smart Connect** under **Settings → Remote** to reach your computer across different networks without a VPN or a public URL. Paired devices connect straight to each other where the networks allow it, and otherwise fall back to our end-to-end encrypted relay `relay.creso.dev` — or [a relay of your own](/docs/own-relay/). It works between computers and with the Android app; on iPhone and iPad, use your local network or Tailscale for now. [See how Smart Connect works](/smart-connect/)
 
 ## From a server without a display
 
-`cresocli remote` turns the Companion on from a terminal and shows the pairing code. [More about cresocli](/cli/)
+`cresocli remote` turns the Companion on from a terminal and shows the pairing code — including the Smart Connect invitation when Smart Connect is enabled. [More about cresocli](/cli/)
 
 ## When CresoEdit is closed
 
@@ -22,9 +26,9 @@ On macOS and Linux, your devices stay connected while an agent works. To reach y
 
 ## How it is protected
 
-- Pairing codes expire after two minutes and work once.
+- Pairing codes and Smart Connect invitations expire after two minutes and work once.
 - Every device gets its own access, which you can revoke at any time.
-- It works in your Wi-Fi right away. From elsewhere, use Tailscale or your own HTTPS proxy.
-- There is no CresoEdit account, and your chats don’t pass through a server of ours.
+- There is no CresoEdit account. In your local network, over Tailscale or behind your own HTTPS proxy, your chats never touch a server of ours.
+- With optional [Smart Connect](/smart-connect/), traffic that cannot go straight passes through `relay.creso.dev` (or your own relay) encrypted from device to device, so the relay cannot read it.
 
-[Remote Companion guide](/docs/remote/) · [Reverse proxy and API](/docs/remote-server/)
+[Smart Connect](/smart-connect/) · [Remote Companion guide](/docs/remote/) · [Run a relay of your own](/docs/own-relay/) · [Reverse proxy and API](/docs/remote-server/)
