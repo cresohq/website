@@ -31,7 +31,7 @@ If you already paired a device with a local address before turning Smart Connect
 
 ## Our relay, or yours
 
-Leave **Settings → Remote → Smart Connect → Your own relay** empty and CresoEdit uses `relay.creso.dev`. It is free, requires no sign-up and runs on Cloudflare Workers with fair daily limits per computer (200,000 messages and 1 GiB a day). It keeps no user list and no logs; it only counts how much each computer sent during the day and clears those counters after midnight UTC.
+Leave **Settings → Remote → Smart Connect → Your own relay** empty and CresoEdit uses `relay.creso.dev`. It is free, requires no sign-up and runs on Cloudflare Workers with fair daily limits per computer (200,000 messages and 1 GiB a day). It keeps no user list and no logs. It stores only how much each computer and each paired device sent during the day, with its public key, and deletes that after midnight UTC.
 
 If you want your own daily limit, or do not want our server to see your devices’ IP addresses and byte counts, you can deploy the exact same open-source relay to your own free Cloudflare account in a few minutes — no server and no custom domain required.
 

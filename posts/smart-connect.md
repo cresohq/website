@@ -20,9 +20,9 @@ We did not want Smart Connect to require a CresoEdit account, a login database o
 
 Every computer signs short-lived tickets with its own key: a two-minute ticket inside the pairing invitation, and a renewable ticket for each paired device. A ticket only opens that computer’s Durable Object, so two devices never reach each other, and a computer refuses any revoked device directly.
 
-To keep the shared relay fair and free, each computer gets up to 200,000 messages and 1 GiB of relayed data per day, and each IP address is limited to 60 new connections a minute. Counters reset at midnight UTC. The Worker keeps no logs, no user list and no chat data — only the daily byte and message counts while the day is running.
+To keep the shared relay fair and free, each computer gets up to 200,000 messages and 1 GiB of relayed data per day, and each IP address is limited to 60 new connections a minute. Counters reset at midnight UTC. The Worker keeps no logs, no user list and no chat data — only how many bytes and messages each computer and each paired device sent, while the day is running.
 
-We are honest about the trade-off: Cloudflare’s free plan caps the whole account at 100,000 Durable Object requests a day (enough for roughly 300 idle connected computers, fewer under heavy use). If the cap is reached or someone abuses it, Cloudflare simply stops answering until midnight UTC instead of running up a bill. Direct connections keep working the whole time.
+We are honest about the trade-off: Cloudflare’s free plan caps the whole account at 100,000 Durable Object requests a day (enough for roughly 300 computers that wait for a device, or about 30 that stay connected to one through the relay all day). If the cap is reached or someone abuses it, Cloudflare simply stops answering until midnight UTC instead of running up a bill. Direct connections keep working the whole time.
 
 ## No third-party discovery, and your own relay in five minutes
 
