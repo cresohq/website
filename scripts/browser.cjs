@@ -59,9 +59,10 @@ async function mobile(p) {
   await p.keyboard.press('Escape');
   assert(await toggle.evaluate(el => el === document.activeElement && !el.parentElement.open));
   await toggle.click();
-  // Chrome moves a tap to a link near the finger, so stay clear of the download button.
-  const button=await p.locator('.intro .direct').boundingBox();
-  await p.touchscreen.tap(12,button.y-45);
+  // Stay below both the open mobile menu and the hero links so Chrome does not retarget the tap.
+  const menuBox=await p.locator('.menu nav').boundingBox();
+  const filmBox=await p.locator('#film').boundingBox();
+  await p.touchscreen.tap(12,Math.max(menuBox.y+menuBox.height+20,filmBox.y+20));
   assert.equal(new URL(p.url()).pathname,'/');
   assert.equal(await p.locator('.menu nav').isVisible(),false);
   assert.equal(await p.locator('.picker strong').innerText(),'Linen');
