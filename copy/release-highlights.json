@@ -1,4 +1,6 @@
 {
+  "5.2.0": "All your projects and chats in one window with Agent and Editor views, Smart Connect (beta) to reach paired computers across networks without a VPN, automatic device pairing, instant project switching on Linux, and pause/resume when listening to replies.",
+  "5.1.0": "Import existing projects and chats from Claude Code, Codex, and Antigravity, install new languages through Extensions without an editor update, and see every skipped version in What's Changed.",
   "5.0.0": "Agents keep working when you close CresoEdit on macOS and Linux, cresocli shows the same chats in the terminal, and CresoEdit needs about half the memory. You can also open projects of another computer.",
   "4.6.0": "Chat with your agents in the terminal with the new creso command (now cresocli), let CresoEdit read replies aloud, dictate faster on Linux and Windows with your graphics card, and work in a calmer AI workspace. Windows is no longer a preview.",
   "4.5.0": "CresoEdit keeps your computer awake while agents work, lets you mark chats to come back to, offers missing language packs when you open a file, and keeps the Remote Companion up to date on slow connections.",
